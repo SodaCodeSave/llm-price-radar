@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T02:30:00+08:00",
+  "note": "各套餐按官方币种展示，美元套餐不做汇率折算；额度仅在权益里描述，不做跨套餐等价换算。免费档不纳入对比（无法衡量单位价格）。",
+  "plans": [
+    {
+      "id": "glm-lite",
+      "vendorId": "zhipu",
+      "vendorName": "智谱 GLM Coding Plan",
+      "icon": "Zhipu",
+      "plan": "Lite",
+      "audience": "日常使用",
+      "currency": "CNY",
+      "monthly": 118,
+      "quarterlyMonthly": 94.4,
+      "yearlyMonthly": 82.6,
+      "benefits": [
+        "每周 10,000 积分（5 小时 2,000）",
+        "逐步开放最新旗舰模型及功能",
+        "支持 20+ 编程工具",
+        "含 GLM in Excel (Beta)"
+      ],
+      "models": [
+        "GLM-5.4",
+        "GLM-5.3",
+        "GLM-5.3-Flash"
+      ],
+      "tools": [
+        "ZCode",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Qoder",
+        "CodeBuddy",
+        "WorkBuddy"
+      ],
+      "note": "连续包季 8 折、连续包年 7 折；非高峰时段积分按 50% 抵扣。",
+      "sourceUrl": "https://bigmodel.cn/claude-code",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-pro",
+      "vendorId": "zhipu",
+      "vendorName": "智谱 GLM Coding Plan",
+      "icon": "Zhipu",
+      "plan": "Pro",
+      "audience": "高频使用",
+      "currency": "CNY",
+      "monthly": 538,
+      "quarterlyMonthly": 430.4,
+      "yearlyMonthly": 376.6,
+      "benefits": [
+        "6 倍 Lite 用量额度（周 60,000 积分）",
+        "Lite 全部权益",
+        "优先体验最新旗舰模型",
+        "覆盖多款精选 MCP 工具",
+        "更快生成速度"
+      ],
+      "models": [
+        "GLM-5.4",
+        "GLM-5.3",
+        "GLM-5.3-Flash"
+      ],
+      "tools": [
+        "ZCode",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Qoder",
+        "CodeBuddy",
+        "WorkBuddy"
+      ],
+      "badge": "最受欢迎",
+      "sourceUrl": "https://bigmodel.cn/claude-code",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-max",
+      "vendorId": "zhipu",
+      "vendorName": "智谱 GLM Coding Plan",
+      "icon": "Zhipu",
+      "plan": "Max",
+      "audience": "深度使用",
+      "currency": "CNY",
+      "monthly": 1078,
+      "quarterlyMonthly": 862.4,
+      "yearlyMonthly": 754.6,
+      "benefits": [
+        "14 倍 Lite 用量额度（周 140,000 积分）",
+        "Pro 全部权益",
+        "首发接入最新旗舰模型",
+        "高峰期专属资源优先保障"
+      ],
+      "models": [
+        "GLM-5.4",
+        "GLM-5.3",
+        "GLM-5.3-Flash"
+      ],
+      "tools": [
+        "ZCode",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Qoder",
+        "CodeBuddy",
+        "WorkBuddy"
+      ],
+      "sourceUrl": "https://bigmodel.cn/claude-code",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "kimi-go",
+      "vendorId": "kimi",
+      "vendorName": "Kimi 会员",
+      "icon": "Kimi",
+      "plan": "Go",
+      "audience": "文档 / PPT / 研究",
+      "currency": "CNY",
+      "monthly": 49,
+      "yearlyMonthly": 39,
+      "yearlyTotal": 468,
+      "benefits": [
+        "Agent 额度：基础",
+        "Agent 并行 1 个",
+        "定时任务 / 小组件任务各 2 个",
+        "项目 2 个 · 存储 500MB",
+        "不含 Kimi Code"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.6"
+      ],
+      "tools": [
+        "Kimi 网页 / App"
+      ],
+      "note": "Go 档不含 Kimi Code，编程需 Plus 起。",
+      "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "kimi-plus",
+      "vendorId": "kimi",
+      "vendorName": "Kimi 会员",
+      "icon": "Kimi",
+      "plan": "Plus",
+      "audience": "需要 Kimi Code",
+      "currency": "CNY",
+      "monthly": 99,
+      "yearlyMonthly": 79,
+      "yearlyTotal": 948,
+      "benefits": [
+        "Kimi Code 可用（K3 模型）",
+        "Agent 额度 2×",
+        "Agent 并行 2 个 · 优先队列 4× speed",
+        "含 Swarm 与梦境记忆",
+        "项目 20 个 · 存储 20GB"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code"
+      ],
+      "tools": [
+        "Kimi Code CLI",
+        "VS Code",
+        "桌面端"
+      ],
+      "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "kimi-pro",
+      "vendorId": "kimi",
+      "vendorName": "Kimi 会员",
+      "icon": "Kimi",
+      "plan": "Pro",
+      "audience": "重度编程",
+      "currency": "CNY",
+      "monthly": 199,
+      "yearlyMonthly": 159,
+      "yearlyTotal": 1908,
+      "benefits": [
+        "Kimi Code 可用",
+        "Agent 额度 4×",
+        "目标模式 / Kimi Claw",
+        "集群并发子任务 4 个",
+        "项目 20 个 · 存储 20GB"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code"
+      ],
+      "tools": [
+        "Kimi Code CLI",
+        "VS Code",
+        "桌面端",
+        "Kimi Claw"
+      ],
+      "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "kimi-max",
+      "vendorId": "kimi",
+      "vendorName": "Kimi 会员",
+      "icon": "Kimi",
+      "plan": "Max",
+      "audience": "高强度开发",
+      "currency": "CNY",
+      "monthly": 699,
+      "yearlyMonthly": 559,
+      "yearlyTotal": 6708,
+      "benefits": [
+        "Agent 额度 14×",
+        "Agent 并行 4 个",
+        "定时任务 / 小组件任务各 20 个",
+        "项目 100 个 · 存储 50GB",
+        "Kimi Claw 群聊 10 个"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code"
+      ],
+      "tools": [
+        "Kimi Code CLI",
+        "VS Code",
+        "桌面端",
+        "Kimi Claw"
+      ],
+      "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "kimi-ultra",
+      "vendorId": "kimi",
+      "vendorName": "Kimi 会员",
+      "icon": "Kimi",
+      "plan": "Ultra",
+      "audience": "企业 / 极高频",
+      "currency": "CNY",
+      "monthly": 1399,
+      "yearlyMonthly": 1119,
+      "yearlyTotal": 13428,
+      "benefits": [
+        "Agent 额度 28×（Max 的 2 倍）",
+        "Agent 并行 4 个",
+        "定时任务 / 小组件任务各 25 个",
+        "项目 100 个 · 存储 50GB"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code"
+      ],
+      "tools": [
+        "Kimi Code CLI",
+        "VS Code",
+        "桌面端",
+        "Kimi Claw"
+      ],
+      "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "minimax-go",
+      "vendorId": "minimax",
+      "vendorName": "MiniMax M Plan",
+      "icon": "MiniMax",
+      "plan": "Go",
+      "audience": "入门 / 轻量写作与改代码",
+      "currency": "CNY",
+      "monthly": 49,
+      "yearlyMonthly": 40.83,
+      "yearlyTotal": 490,
+      "benefits": [
+        "用量 1× Go（基准）",
+        "语言模型：M4 + M3.1 Flash",
+        "M4 / H3 家族不占 5 小时窗口",
+        "多模态：H3 Image 图像 + 声音模型",
+        "不含 H3 视频",
+        "每 5 小时 & 每周双重限额",
+        "MiniMax Code 官方 Agent 应用直接登录使用",
+        "可签发 API Key 接入 Claude Code / Codex / Cursor / OpenCode 等"
+      ],
+      "models": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash",
+        "H3 Image"
+      ],
+      "modelCount": 3,
+      "tools": [
+        "MiniMax Code",
+        "Claude Code",
+        "Codex CLI",
+        "Cursor",
+        "OpenCode",
+        "Grok CLI",
+        "Kilo Code",
+        "Droid",
+        "TRAE",
+        "Pi",
+        "Hermes Agent",
+        "OpenClaw"
+      ],
+      "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
+      "updatedAt": "2026-12-05",
+      "note": "价格取官方「连续包月 / 连续包年」页面：包年 ¥490（立省 2 个月），包月 ¥49。"
+    },
+    {
+      "id": "minimax-explore",
+      "vendorId": "minimax",
+      "vendorName": "MiniMax M Plan",
+      "icon": "MiniMax",
+      "plan": "Explore",
+      "audience": "日常编程与多模态",
+      "currency": "CNY",
+      "monthly": 119,
+      "yearlyMonthly": 99.17,
+      "yearlyTotal": 1190,
+      "benefits": [
+        "用量 3× Go",
+        "语言模型：M4 + M3.1 Flash",
+        "M4 / H3 家族不占 5 小时窗口",
+        "多模态：H3 视频 + H3 Image Highspeed + 声音",
+        "定时任务 20 / 网站部署 100 / 项目 100",
+        "每 5 小时 & 每周双重限额",
+        "MiniMax Code 官方 Agent 应用直接登录使用",
+        "可签发 API Key 接入 Claude Code / Codex / Cursor / OpenCode 等"
+      ],
+      "models": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash",
+        "H3 Image",
+        "H3 Image Highspeed",
+        "H3 视频"
+      ],
+      "modelCount": 5,
+      "tools": [
+        "MiniMax Code",
+        "Claude Code",
+        "Codex CLI",
+        "Cursor",
+        "OpenCode",
+        "Grok CLI",
+        "Kilo Code",
+        "Droid",
+        "TRAE",
+        "Pi",
+        "Hermes Agent",
+        "OpenClaw"
+      ],
+      "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
+      "updatedAt": "2026-12-05",
+      "badge": "日常主力"
+    },
+    {
+      "id": "minimax-build",
+      "vendorId": "minimax",
+      "vendorName": "MiniMax M Plan",
+      "icon": "MiniMax",
+      "plan": "Build",
+      "audience": "高频长上下文开发",
+      "currency": "CNY",
+      "monthly": 469,
+      "yearlyMonthly": 390.83,
+      "yearlyTotal": 4690,
+      "benefits": [
+        "用量 12× Go",
+        "语言模型：M4 + M3.1 Flash",
+        "M4 / H3 家族不占 5 小时窗口",
+        "多模态：H3 视频 + H3 Image Highspeed + 声音",
+        "高峰时段优先通行、抢先体验新功能",
+        "定时任务 50 / 网站部署 200 / 项目 200",
+        "MiniMax Code 官方 Agent 应用直接登录使用",
+        "可签发 API Key 接入 Claude Code / Codex / Cursor / OpenCode 等"
+      ],
+      "models": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash",
+        "H3 Image",
+        "H3 Image Highspeed",
+        "H3 视频"
+      ],
+      "modelCount": 5,
+      "tools": [
+        "MiniMax Code",
+        "Claude Code",
+        "Codex CLI",
+        "Cursor",
+        "OpenCode",
+        "Grok CLI",
+        "Kilo Code",
+        "Droid",
+        "TRAE",
+        "Pi",
+        "Hermes Agent",
+        "OpenClaw"
+      ],
+      "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "minimax-scale",
+      "vendorId": "minimax",
+      "vendorName": "MiniMax M Plan",
+      "icon": "MiniMax",
+      "plan": "Scale",
+      "audience": "重度 / 大型项目",
+      "currency": "CNY",
+      "monthly": 1299,
+      "yearlyMonthly": 1082.5,
+      "yearlyTotal": 12990,
+      "benefits": [
+        "用量 33× Go",
+        "语言模型：M4 + M3.1 Flash",
+        "全部模型仅受周额度限制，无 5 小时窗口",
+        "多模态：H3 视频 + H3 Image Highspeed + 声音",
+        "无 5 小时限额，仅按周结算",
+        "高峰时段优先通行、抢先体验新功能",
+        "定时任务 100 / 网站部署 500 / 项目 500",
+        "MiniMax Code 官方 Agent 应用直接登录使用",
+        "可签发 API Key 接入 Claude Code / Codex / Cursor / OpenCode 等"
+      ],
+      "models": [
+        "MiniMax M4",
+        "MiniMax M3.1 Flash",
+        "H3 Image",
+        "H3 Image Highspeed",
+        "H3 视频"
+      ],
+      "modelCount": 5,
+      "tools": [
+        "MiniMax Code",
+        "Claude Code",
+        "Codex CLI",
+        "Cursor",
+        "OpenCode",
+        "Grok CLI",
+        "Kilo Code",
+        "Droid",
+        "TRAE",
+        "Pi",
+        "Hermes Agent",
+        "OpenClaw"
+      ],
+      "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
+      "updatedAt": "2026-12-05",
+      "note": "国际站同档为 $2,400/年（$200/月），国内 ¥12,990/年；两地档位倍率不同（国际 Build 为 7.5×）。"
+    },
+    {
+      "id": "opencode-free",
+      "vendorId": "opencode",
+      "vendorName": "OpenCode",
+      "icon": "OpenCode",
+      "plan": "Free",
+      "audience": "自带 Key / 本地模型",
+      "currency": "USD",
+      "monthly": 0,
+      "benefits": [
+        "MIT 开源，CLI + 桌面端 + IDE 插件",
+        "自带任意 provider 的 API Key（200+）",
+        "限时轮换的免费模型",
+        "可用 GitHub Copilot / ChatGPT 订阅登录"
+      ],
+      "models": [
+        "限时免费轮换模型",
+        "自带 Key 的任意模型"
+      ],
+      "modelCount": 1,
+      "tools": [
+        "OpenCode TUI",
+        "桌面端",
+        "IDE 插件"
+      ],
+      "sourceUrl": "https://opencode.ai/go",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "opencode-go",
+      "vendorId": "opencode",
+      "vendorName": "OpenCode",
+      "icon": "OpenCode",
+      "plan": "Go",
+      "audience": "低成本编程",
+      "currency": "USD",
+      "monthly": 10,
+      "benefits": [
+        "29+ 款精选开源模型",
+        "按模型给月度美元额度（$15–$200）",
+        "5 小时窗口 20% / 每周 50% 上限",
+        "超额可转按量余额"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code",
+        "GLM-5.3-Flash",
+        "DeepSeek V4.1 Flash",
+        "MiniMax M3",
+        "Qwen3.7 Plus",
+        "Claude Haiku 5.5",
+        "GPT-6 Luna",
+        "Step 5 Preview",
+        "MiMo-V2.6-Flash",
+        "Gemini 4 Argon",
+        "LongCat 2.5 Preview"
+      ],
+      "modelCount": 29,
+      "tools": [
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "OpenClaw",
+        "Kilo Code"
+      ],
+      "sourceUrl": "https://opencode.ai/go",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "opencode-go-plus",
+      "vendorId": "opencode",
+      "vendorName": "OpenCode",
+      "icon": "OpenCode",
+      "plan": "Go Plus",
+      "audience": "更大额度",
+      "currency": "USD",
+      "monthly": 40,
+      "benefits": [
+        "与 Go 相同的模型与单价",
+        "每模型月度额度提升到 $60–$400",
+        "更少中断，适合大项目",
+        "单成员工作空间"
+      ],
+      "models": [
+        "Kimi K3",
+        "Kimi K2.7 Code",
+        "GLM-5.3-Flash",
+        "DeepSeek V4.1 Flash",
+        "MiniMax M3",
+        "Qwen3.7 Plus",
+        "Claude Haiku 5.5",
+        "GPT-6 Luna",
+        "Step 5 Preview",
+        "MiMo-V2.6-Flash",
+        "Gemini 4 Argon",
+        "LongCat 2.5 Preview"
+      ],
+      "modelCount": 29,
+      "tools": [
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "OpenClaw",
+        "Kilo Code"
+      ],
+      "sourceUrl": "https://opencode.ai/go",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "opencode-teams",
+      "vendorId": "opencode",
+      "vendorName": "OpenCode",
+      "icon": "OpenCode",
+      "plan": "Go Teams",
+      "audience": "团队（2 人起）",
+      "currency": "USD",
+      "monthly": 20,
+      "perSeat": true,
+      "benefits": [
+        "每人独立额度，比 Go 每模型多 $5",
+        "共享账单与工作空间管理",
+        "默认开启超额按量兜底",
+        "2 人起订，$40/月起"
+      ],
+      "models": [
+        "同 Go 的全部模型"
+      ],
+      "modelCount": 29,
+      "tools": [
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "OpenClaw"
+      ],
+      "sourceUrl": "https://opencode.ai/go",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-go",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "Go",
+      "audience": "每天小任务",
+      "currency": "USD",
+      "monthly": 1,
+      "benefits": [
+        "含 $10 额度（约 9K 请求）",
+        "开源模型为主",
+        "用额度支付享折扣价（最高 -70%）",
+        "无 API 访问"
+      ],
+      "models": [
+        "GLM-5.3-Flash",
+        "DeepSeek V4.1 Flash",
+        "Kimi K3",
+        "MiniMax M3",
+        "Qwen 3.8 27B"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端"
+      ],
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-goat",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "GOAT",
+      "audience": "个人主力",
+      "currency": "USD",
+      "monthly": 10,
+      "benefits": [
+        "含最高 $100 额度（约 75K 请求）",
+        "开源 + 部分付费模型",
+        "含 API 访问",
+        "taste-1 风格模型"
+      ],
+      "models": [
+        "GLM-5.3",
+        "GLM-5.3-Flash",
+        "Kimi K3",
+        "DeepSeek V4.1 Flash",
+        "MiniMax M3",
+        "Tencent Hy3",
+        "Qwen 3.7 Max"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "badge": "最超值",
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-pro",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "Pro",
+      "audience": "专业开发",
+      "currency": "USD",
+      "monthly": 20,
+      "benefits": [
+        "含最高 $110 额度（约 100K 请求）",
+        "新增 Claude / GPT / Gemini 等闭源模型",
+        "含 API 访问",
+        "taste-1 风格模型"
+      ],
+      "models": [
+        "Claude 系列",
+        "GPT-5.6",
+        "Gemini 系列",
+        "GLM-5.3",
+        "Kimi K3",
+        "MiniMax M3"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-max10",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "Max 10×",
+      "audience": "高频",
+      "currency": "USD",
+      "monthly": 100,
+      "benefits": [
+        "含 $150 额度（约 219K 请求）",
+        "更高频率上限",
+        "全部模型",
+        "优先支持"
+      ],
+      "models": [
+        "Claude 系列",
+        "GPT-5.6",
+        "Gemini 系列",
+        "GLM-5.3",
+        "Kimi K3",
+        "MiniMax M3"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端",
+        "API"
+      ],
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-max20",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "Max 20×",
+      "audience": "最高频率",
+      "currency": "USD",
+      "monthly": 200,
+      "benefits": [
+        "含 $300 额度（约 437K 请求）",
+        "最高频率上限",
+        "全部模型",
+        "优先支持"
+      ],
+      "models": [
+        "Claude 系列",
+        "GPT-5.6",
+        "Gemini 系列",
+        "GLM-5.3",
+        "Kimi K3",
+        "MiniMax M3"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端",
+        "API"
+      ],
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "cc-teams",
+      "vendorId": "commandcode",
+      "vendorName": "Command Code",
+      "icon": "CommandCode",
+      "plan": "Teams",
+      "audience": "团队共享",
+      "currency": "USD",
+      "monthly": 40,
+      "benefits": [
+        "共享额度池（约 35K 请求）",
+        "共享账单",
+        "中央管理",
+        "全部模型"
+      ],
+      "models": [
+        "Claude 系列",
+        "GPT-5.6",
+        "Gemini 系列",
+        "GLM-5.3",
+        "Kimi K3",
+        "MiniMax M3"
+      ],
+      "tools": [
+        "Command Code CLI",
+        "桌面端",
+        "API"
+      ],
+      "sourceUrl": "https://commandcode.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "od-free",
+      "vendorId": "opendesign",
+      "vendorName": "OpenDesign",
+      "icon": "OpenDesign",
+      "plan": "Free",
+      "audience": "BYOK 试用",
+      "currency": "USD",
+      "monthly": 0,
+      "benefits": [
+        "本机 CLI 代理 + BYOK",
+        "不限成员数的工作空间",
+        "不含周期性模型额度",
+        "可用 DeepSeek V4.1 Flash（有余额时）"
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash（BYOK / 余额）"
+      ],
+      "modelCount": 1,
+      "tools": [
+        "OpenDesign CLI",
+        "OpenDesign API"
+      ],
+      "sourceUrl": "https://open-design.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "od-go",
+      "vendorId": "opendesign",
+      "vendorName": "OpenDesign",
+      "icon": "OpenDesign",
+      "plan": "Go",
+      "audience": "设计 + 编程起步",
+      "currency": "USD",
+      "monthly": 10,
+      "yearlyMonthly": 7,
+      "yearlyTotal": 84,
+      "benefits": [
+        "Coding Plan 额度最高 $220/月",
+        "共享并发 10 个",
+        "14 款模型（不含旗舰额度）",
+        "不限成员数，共享额度"
+      ],
+      "models": [
+        "MiniMax M4",
+        "GPT-6 Luna",
+        "Claude Haiku 5.5",
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4.1 Flash Eco",
+        "DeepSeek V4 Pro"
+      ],
+      "modelCount": 14,
+      "tools": [
+        "OpenDesign",
+        "OpenDesign API"
+      ],
+      "sourceUrl": "https://open-design.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "od-plus",
+      "vendorId": "opendesign",
+      "vendorName": "OpenDesign",
+      "icon": "OpenDesign",
+      "plan": "Go Plus",
+      "audience": "多模态需求",
+      "currency": "USD",
+      "monthly": 20,
+      "yearlyMonthly": 14,
+      "yearlyTotal": 168,
+      "benefits": [
+        "Coding Plan 额度最高 $290/月 + 旗舰额度 $20",
+        "共享并发 20 个",
+        "31 款模型",
+        "解锁全部 16 款多模态模型"
+      ],
+      "models": [
+        "MiniMax M4",
+        "GPT-6.2 Sol",
+        "Claude Sonnet 5.5",
+        "GLM-5.3 Flash-X",
+        "Hunyuan 4 Preview",
+        "MiniMax M3.1 Flash"
+      ],
+      "modelCount": 31,
+      "tools": [
+        "OpenDesign",
+        "OpenDesign API"
+      ],
+      "sourceUrl": "https://open-design.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "od-pro",
+      "vendorId": "opendesign",
+      "vendorName": "OpenDesign",
+      "icon": "OpenDesign",
+      "plan": "Go Pro",
+      "audience": "重度设计与开发",
+      "currency": "USD",
+      "monthly": 100,
+      "yearlyMonthly": 60,
+      "yearlyTotal": 720,
+      "benefits": [
+        "总额度最高 $780/月（含旗舰 $120）",
+        "共享并发 30 个",
+        "36 款模型",
+        "Claude / GPT 系列 9 折"
+      ],
+      "models": [
+        "GPT-6.2 Astra",
+        "Claude 系列",
+        "MiniMax M4",
+        "Magi-2",
+        "Seedream 5.5",
+        "Seedance 2.5"
+      ],
+      "modelCount": 36,
+      "tools": [
+        "OpenDesign",
+        "OpenDesign API"
+      ],
+      "sourceUrl": "https://open-design.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "od-max",
+      "vendorId": "opendesign",
+      "vendorName": "OpenDesign",
+      "icon": "OpenDesign",
+      "plan": "Go Max",
+      "audience": "团队 / 最高额度",
+      "currency": "USD",
+      "monthly": 200,
+      "yearlyMonthly": 100,
+      "yearlyTotal": 1200,
+      "benefits": [
+        "总额度最高 $1,410/月（含旗舰 $300）",
+        "共享并发 50 个",
+        "全部模型",
+        "Claude / GPT 系列 8 折"
+      ],
+      "models": [
+        "全量模型（含 Claude / GPT / 多模态）"
+      ],
+      "modelCount": 36,
+      "tools": [
+        "OpenDesign",
+        "OpenDesign API"
+      ],
+      "sourceUrl": "https://open-design.ai/zh/pricing",
+      "updatedAt": "2026-12-05"
+    }
+  ]
+}

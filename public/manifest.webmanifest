@@ -1,0 +1,18 @@
+{
+  "name": "国内大模型价格速查",
+  "short_name": "模型价格",
+  "description": "硅基流动、DeepSeek、千问、智谱等国内大模型 API 价格对比",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8ff",
+  "theme_color": "#4a50b8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

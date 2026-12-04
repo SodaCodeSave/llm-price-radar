@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+.DS_Store
+*.local
+src-tauri/target/
+src-tauri/gen/schemas/
+scripts/.cache/
+.workbuddy/

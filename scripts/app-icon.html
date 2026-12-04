@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1024px;
+        height: 1024px;
+        overflow: hidden;
+        background: #464cc0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6A70E8" />
+          <stop offset="100%" stop-color="#3B41A6" />
+        </linearGradient>
+      </defs>
+      <rect width="1024" height="1024" fill="url(#g)" />
+      <g fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round">
+        <path d="M288 704V512" />
+        <path d="M448 704V352" />
+        <path d="M608 704V448" />
+        <path d="M768 704V256" />
+      </g>
+      <circle cx="768" cy="256" r="52" fill="#FFD8EE" />
+    </svg>
+  </body>
+</html>

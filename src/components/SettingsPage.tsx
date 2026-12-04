@@ -1,0 +1,210 @@
+import { useState } from 'react';
+import { Icon } from './Icons';
+import { FilledButton, FilterChip, OutlinedTextField } from '../ui/md';
+import { formatDateTime, THEME_LABEL } from '../lib/pricing';
+import type { AppSettings } from '../lib/storage';
+import type { DisplayUnit, ThemeMode } from '../types';
+
+interface SettingsPageProps {
+  settings: AppSettings;
+  origin: 'builtin' | 'cache';
+  modelCount: number;
+  vendorCount: number;
+  datasetGeneratedAt: string;
+  aaModelCount: number;
+  aaFetchedAt: string;
+  onPatch: (patch: Partial<AppSettings>) => void;
+  onClear: () => void;
+  onToast: (message: string) => void;
+}
+
+const ORIGIN_LABEL = {
+  builtin: '站点内置数据',
+  cache: '本地缓存',
+};
+
+/** 公测版：数据随站点一起发布，由 GitHub Actions 定时抓取，本地不再发起任何请求 */
+export function SettingsPage({
+  settings,
+  origin,
+  modelCount,
+  vendorCount,
+  datasetGeneratedAt,
+  aaModelCount,
+  aaFetchedAt,
+  onPatch,
+  onClear,
+  onToast,
+}: SettingsPageProps) {
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  return (
+    <div>
+      <div className="page-head">
+        <p>
+          显示偏好与数据说明。本页不涉及任何账号或密钥：价格数据由仓库的 GitHub Actions 定时抓取后随站点发布，
+          打开即用，不会向第三方发起请求。
+        </p>
+      </div>
+
+      {/* 外观 */}
+      <section className="settings-group">
+        <div className="settings-group__title">
+          <Icon name="tune" size={16} className="ic--sm" />
+          外观与显示
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">主题模式</div>
+          <div className="segmented-row">
+            {(['system', 'light', 'dark'] as ThemeMode[]).map((mode) => (
+              <FilterChip
+                key={mode}
+                label={THEME_LABEL[mode]}
+                selected={settings.theme === mode}
+                onClick={() => onPatch({ theme: mode })}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">价格计量单位</div>
+          <div className="segmented-row">
+            {(
+              [
+                { value: 'per_1m_tokens', label: '元 / 百万 tokens' },
+                { value: 'per_1k_tokens', label: '元 / 千 tokens' },
+              ] as { value: DisplayUnit; label: string }[]
+            ).map((item) => (
+              <FilterChip
+                key={item.value}
+                label={item.label}
+                selected={settings.displayUnit === item.value}
+                onClick={() => onPatch({ displayUnit: item.value })}
+              />
+            ))}
+          </div>
+          <div className="setting-block__hint">
+            各家官方定价单位不一致，这里统一换算后展示；切换单位不会改动原始数据。
+          </div>
+        </div>
+      </section>
+
+      {/* 数据来源 */}
+      <section className="settings-group">
+        <div className="settings-group__title">
+          <Icon name="cloud" size={16} className="ic--sm" />
+          数据来源与更新
+        </div>
+        <div className="setting-row">
+          <div className="setting-row__text">
+            <strong>
+              {modelCount} 条模型价格 · {vendorCount} 家平台
+            </strong>
+            <span>
+              当前读取 {ORIGIN_LABEL[origin]}
+              {datasetGeneratedAt ? ` · 数据集生成于 ${formatDateTime(datasetGeneratedAt)}` : ''}
+            </span>
+            <span>
+              GitHub Actions 每天 03:00（UTC+8）抓取官方定价页与 AA 排行榜，提交后自动重新部署；页面本身是纯静态站点。
+            </span>
+          </div>
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__hint" style={{ marginTop: 0 }}>
+            想立刻更新？在仓库 Actions 页手动运行 <code>update-data</code> 工作流，或本地执行
+            <code> npm run data:siliconflow</code> / <code>npm run data:aa</code> 后提交 JSON 变更。
+          </div>
+        </div>
+      </section>
+
+      {/* 排行榜口径 */}
+      <section className="settings-group">
+        <div className="settings-group__title">
+          <Icon name="pricing" size={16} className="ic--sm" />
+          Artificial Analysis 排行榜
+        </div>
+        <div className="setting-row">
+          <div className="setting-row__text">
+            <strong>{aaModelCount} 个模型 · 内置快照</strong>
+            <span>快照抓取于 {formatDateTime(aaFetchedAt)}</span>
+            <span>
+              排行榜数据与价格库同批抓取，随站点发布；不提供在线 Key 配置，避免公网分发密钥。
+            </span>
+          </div>
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">美元汇率</div>
+          <OutlinedTextField
+            type="number"
+            value={String(settings.usdCnyRate)}
+            onInput={(event: Event) => {
+              const value = Number((event.target as HTMLInputElement).value);
+              if (value > 0) onPatch({ usdCnyRate: value });
+            }}
+            label="1 美元 = 人民币"
+            supportingText="AA 用美元标价，折算后与本地价格放在同一口径比较"
+            style={{ width: 220 }}
+          />
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">性价比排名口径</div>
+          <div className="setting-block__hint" style={{ marginTop: 0 }}>
+            性价比 = <code>智能指数 ÷ 综合价</code>。一张卡片有输入、输出两个价格，综合价按 3:1 加权折算成单一数值；
+            默认排序即该比值从高到低的名次，没有 AA 数据的模型排在后面、按价格升序。
+          </div>
+        </div>
+      </section>
+
+      {/* 关于 */}
+      <section className="settings-group">
+        <div className="settings-group__title">
+          <Icon name="info" size={16} className="ic--sm" />
+          关于与扩展
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">新增厂商</div>
+          <div className="setting-block__hint" style={{ marginTop: 0 }}>
+            编辑 <code>src/data/pricing.json</code>：在 <code>vendors</code> 里追加厂商（<code>icon</code> 填 LobeHub
+            Icons 图标名），再在 <code>models</code> 里追加模型条目，界面、筛选与搜索会自动收录，无需改代码。
+          </div>
+        </div>
+        <div className="setting-row">
+          <div className="setting-row__text">
+            <strong>版本</strong>
+            <span>LLM Price Radar v0.4.0 · 公测静态版 · Material Design 3（@material/web）</span>
+          </div>
+        </div>
+        <div className="setting-row">
+          <div className="setting-row__text">
+            <strong>价格仅供参考</strong>
+            <span>实际计费以厂商官方账单为准；发现调价欢迎提 Issue 或直接改数据集。</span>
+          </div>
+        </div>
+        <div className="setting-row">
+          <div className="setting-row__text">
+            <strong>清空本地数据</strong>
+            <span>删除本地缓存的价格数据与显示偏好，下次打开会重新读取站点内置数据。</span>
+          </div>
+          <FilledButton
+            style={{
+              ['--md-filled-button-container-color' as string]: 'var(--md-sys-color-error-container)',
+              ['--md-filled-button-label-text-color' as string]: 'var(--md-sys-color-on-error-container)',
+            }}
+            onClick={() => {
+              if (!confirmClear) {
+                setConfirmClear(true);
+                onToast('再次点击确认清空本地数据');
+                return;
+              }
+              onClear();
+              setConfirmClear(false);
+            }}
+          >
+            <Icon slot="icon" name="trash" size={18} className="ic--18" />
+            {confirmClear ? '确认清空' : '清空'}
+          </FilledButton>
+        </div>
+      </section>
+    </div>
+  );
+}

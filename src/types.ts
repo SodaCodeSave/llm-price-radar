@@ -1,0 +1,180 @@
+/** 价格计费单位 */
+export type PriceUnit = 'per_1m_tokens' | 'per_1k_tokens' | 'per_call';
+
+/** 模型分类 */
+export type ModelCategory = 'chat' | 'reasoning' | 'code' | 'vision' | 'multimodal' | 'embedding';
+
+/** 分档价格：区间条件 + 该区间单价 */
+export interface PriceTier {
+  condition: string;
+  input?: number | null;
+  cachedInput?: number | null;
+  output?: number | null;
+  unit?: PriceUnit;
+}
+
+/** 厂商元信息 */
+export interface Vendor {
+  id: string;
+  name: string;
+  shortName: string;
+  color: string;
+  homepage: string;
+  pricingUrl: string;
+  apiKeysUrl?: string;
+  keyHint?: string;
+  note?: string;
+  /** LobeHub Icons 图标名 */
+  icon?: string;
+  /** 平台性质标签，如「官方直营」「聚合平台」 */
+  badge?: string;
+}
+
+/** 单个模型的价格条目 */
+export interface ModelEntry {
+  id: string;
+  vendorId: string;
+  name: string;
+  modelId: string;
+  aliases?: string[];
+  originVendor?: string;
+  /** 图标品牌名，优先于厂商图标 */
+  iconBrand?: string;
+  contextLength?: number | null;
+  maxOutput?: number | null;
+  category?: ModelCategory;
+  input: number | null;
+  cachedInput?: number | null;
+  output: number | null;
+  unit?: PriceUnit;
+  free?: boolean;
+  tiers?: PriceTier[];
+  tags?: string[];
+  note?: string;
+  sourceUrl?: string;
+  updatedAt: string;
+}
+
+/** 整份价格数据集 */
+export interface PricingDataset {
+  schemaVersion: number;
+  generatedAt: string;
+  currency: string;
+  vendors: Vendor[];
+  models: ModelEntry[];
+}
+
+/** 供 UI 使用的合并视图 */
+export interface ModelView extends ModelEntry {
+  vendor: Vendor;
+  inputPerM: number | null;
+  outputPerM: number | null;
+  cachedPerM: number | null;
+  blendedPerM: number | null;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
+/** 跨平台合并后的同款模型分组 */
+export interface ModelGroup {
+  key: string;
+  /** 组内最低价条目，作为卡片主展示 */
+  primary: ModelView;
+  /** 组内全部条目，按综合价升序 */
+  entries: ModelView[];
+  /** 每个平台只保留最便宜的一条，按综合价升序 */
+  perVendor: ModelView[];
+  /** 覆盖的平台数 */
+  vendorCount: number;
+  /** 组内最高综合价，用于展示跨平台价差 */
+  maxBlended: number | null;
+}
+
+export type SortKey = 'value' | 'blended' | 'input' | 'output' | 'context' | 'updated';
+export type DisplayUnit = 'per_1m_tokens' | 'per_1k_tokens';
+export type RefreshInterval = 'off' | 'daily' | 'weekly' | 'monthly';
+export type ThemeMode = 'system' | 'light' | 'dark';
+
+/** AA 排行榜中的单个模型 */
+export interface AAEntry {
+  id: string;
+  name: string;
+  shortName: string;
+  creator: string;
+  slug: string | null;
+  intelligenceIndex: number | null;
+  codingIndex?: number | null;
+  mathIndex?: number | null;
+  contextWindow: number | null;
+  price1mInput: number | null;
+  price1mOutput: number | null;
+  cacheHitPrice?: number | null;
+  outputSpeed: number | null;
+  latencyFirstToken?: number | null;
+  isReasoning: boolean;
+  openWeights: boolean;
+  parameters?: number | null;
+}
+
+/** AA 排行榜数据集（快照或实时） */
+export interface AADataset {
+  schemaVersion: number;
+  source: string;
+  sourceUrl: string;
+  fetchedAt: string;
+  models: AAEntry[];
+}
+
+/** 合并到价格模型上的 AA 指标 */
+export interface AAMetric {
+  entry: AAEntry;
+  /** 性价比指数 = 智能指数 / 综合价（美元/百万 tokens） */
+  valueIndex: number | null;
+  /** 在全部可匹配模型中的性价比名次（1 为最高） */
+  valueRank: number | null;
+  /** 智能指数在全部 AA 模型中的名次 */
+  intelligenceRank: number | null;
+}
+
+export type LeaderboardSort = 'intelligence' | 'value' | 'price' | 'context';
+
+/** 订阅套餐条目（Plan 价格对比） */
+export interface PlanEntry {
+  id: string;
+  vendorId: string;
+  vendorName: string;
+  /** LobeHub 图标名，缺省时用字母兜底 */
+  icon?: string;
+  /** 档位名，如 Lite / Pro / Max */
+  plan: string;
+  /** 面向人群的一句话描述 */
+  audience?: string;
+  currency: 'CNY' | 'USD';
+  /** 标准月付价 */
+  monthly: number;
+  /** 季付折算月价 */
+  quarterlyMonthly?: number;
+  /** 年付折算月价 */
+  yearlyMonthly?: number;
+  /** 年付一次性总额 */
+  yearlyTotal?: number;
+  /** 是否按席位计价 */
+  perSeat?: boolean;
+  benefits: string[];
+  models: string[];
+  /** 可用模型总数（列表只展示代表项时用） */
+  modelCount?: number;
+  tools?: string[];
+  badge?: string;
+  note?: string;
+  sourceUrl: string;
+  updatedAt: string;
+}
+
+/** 套餐数据集 */
+export interface PlanDataset {
+  schemaVersion: number;
+  generatedAt: string;
+  note?: string;
+  plans: PlanEntry[];
+}

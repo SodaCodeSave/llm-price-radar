@@ -1,0 +1,68 @@
+name: update-data
+
+# 价格与排行榜数据每天自动刷新：抓取 → 校验 → 提交回仓库 → 触发部署
+on:
+  schedule:
+    # 03:00 (UTC+8)，即 19:00 UTC
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '跑哪些抓取'
+        type: choice
+        default: all
+        options: [all, siliconflow, aa]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 准备 headless 浏览器
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - run: npm ci
+
+      # 站点改版时抓取会失败，用 continue-on-error 保住上一次的数据继续发布
+      - name: 抓硅基流动全量价格
+        if: ${{ github.event.inputs.target != 'aa' }}
+        continue-on-error: true
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run data:siliconflow
+
+      - name: 抓 Artificial Analysis 排行榜
+        if: ${{ github.event.inputs.target != 'siliconflow' }}
+        continue-on-error: true
+        run: npm run data:aa
+
+      - name: 同步运行时数据
+        run: npm run sync:data
+
+      - name: 提交数据变更
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "没有数据变化，跳过提交"
+            exit 0
+          fi
+          git add src/data public/data
+          git commit -m "chore(data): 自动更新价格与排行榜数据"
+          git push

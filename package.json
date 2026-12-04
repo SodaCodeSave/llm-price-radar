@@ -1,0 +1,41 @@
+{
+  "name": "llm-price-radar",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "国内大模型价格速查 - MD3",
+  "scripts": {
+    "sync:data": "node scripts/sync-data.mjs",
+    "predev": "npm run sync:data",
+    "dev": "vite",
+    "prebuild": "npm run sync:data",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build",
+    "icons": "tauri icon scripts/app-icon.png -o src-tauri/icons",
+    "data:siliconflow": "node scripts/scrape-siliconflow.mjs && node scripts/build-siliconflow.mjs",
+    "data:aa": "node scripts/fetch-aa.mjs",
+    "data:page": "node scripts/grab.mjs",
+    "data:all": "npm run data:siliconflow && npm run data:aa && npm run sync:data"
+  },
+  "dependencies": {
+    "@lit/react": "^1.0.8",
+    "@lobehub/icons": "^6.21.0",
+    "@material/web": "^2.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

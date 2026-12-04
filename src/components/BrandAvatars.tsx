@@ -1,0 +1,212 @@
+import type { ComponentType } from 'react';
+
+import Anthropic from '@lobehub/icons/es/Anthropic/components/Mono';
+import Alibaba from '@lobehub/icons/es/Alibaba/components/Color';
+import BAAI from '@lobehub/icons/es/BAAI/components/Mono';
+import Baidu from '@lobehub/icons/es/Baidu/components/Color';
+import Baichuan from '@lobehub/icons/es/Baichuan/components/Color';
+import ByteDance from '@lobehub/icons/es/ByteDance/components/Color';
+import DeepSeek from '@lobehub/icons/es/DeepSeek/components/Color';
+import Doubao from '@lobehub/icons/es/Doubao/components/Color';
+import Google from '@lobehub/icons/es/Google/components/Color';
+import Hunyuan from '@lobehub/icons/es/Hunyuan/components/Color';
+import InternLM from '@lobehub/icons/es/InternLM/components/Color';
+import Kimi from '@lobehub/icons/es/Kimi/components/Color';
+import Ling from '@lobehub/icons/es/Ling/components/Color';
+import LongCat from '@lobehub/icons/es/LongCat/components/Color';
+import Meta from '@lobehub/icons/es/Meta/components/Color';
+import MiniMax from '@lobehub/icons/es/MiniMax/components/Color';
+import Mistral from '@lobehub/icons/es/Mistral/components/Color';
+import Moonshot from '@lobehub/icons/es/Moonshot/components/Mono';
+import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
+import Qwen from '@lobehub/icons/es/Qwen/components/Color';
+import SiliconCloud from '@lobehub/icons/es/SiliconCloud/components/Color';
+import Spark from '@lobehub/icons/es/Spark/components/Color';
+import Stepfun from '@lobehub/icons/es/Stepfun/components/Mono';
+import Tencent from '@lobehub/icons/es/Tencent/components/Color';
+import Wenxin from '@lobehub/icons/es/Wenxin/components/Color';
+import Yi from '@lobehub/icons/es/Yi/components/Color';
+import Zhipu from '@lobehub/icons/es/Zhipu/components/Color';
+import OpenCode from '@lobehub/icons/es/OpenCode/components/Mono';
+import CommandCode from '@lobehub/icons/es/CommandCode/components/Color';
+
+export type BrandGlyphProps = {
+  size?: number | string;
+  className?: string;
+  style?: React.CSSProperties;
+  color?: string;
+};
+
+/**
+ * 品牌图形注册表：键为 LobeHub Icons 的图标名
+ * 统一使用无底色变体（Color 彩色 / Mono 单色），不再叠圆形或圆角底板
+ */
+export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
+  Anthropic,
+  Alibaba,
+  BAAI,
+  Baidu,
+  Baichuan,
+  ByteDance,
+  DeepSeek,
+  Doubao,
+  Google,
+  Hunyuan,
+  InternLM,
+  Kimi,
+  Ling,
+  LongCat,
+  Meta,
+  MiniMax,
+  Mistral,
+  Moonshot,
+  OpenAI,
+  Qwen,
+  SiliconCloud,
+  Spark,
+  Stepfun,
+  Tencent,
+  Wenxin,
+  Yi,
+  Zhipu,
+  OpenCode,
+  CommandCode,
+};
+
+/** 单色图标品牌的主色，彩色图标忽略此表 */
+export const BRAND_TINT: Record<string, string> = {
+  BAAI: '#1A73E8',
+  Stepfun: '#0F62FE',
+  Anthropic: '#D97757',
+  Moonshot: '#111111',
+  OpenAI: '#111111',
+  OpenCode: '#111111',
+};
+
+/** 名称到图标名的别名映射，覆盖中文厂商名与常见写法 */
+export const BRAND_ALIASES: Record<string, string> = {
+  deepseek: 'DeepSeek',
+  深度求索: 'DeepSeek',
+  qwen: 'Qwen',
+  '通义千问': 'Qwen',
+  千问: 'Qwen',
+  通义: 'Qwen',
+  alibaba: 'Alibaba',
+  阿里云: 'Alibaba',
+  aliyun: 'Alibaba',
+  zhipu: 'Zhipu',
+  智谱: 'Zhipu',
+  智谱ai: 'Zhipu',
+  glm: 'Zhipu',
+  chatglm: 'Zhipu',
+  siliconcloud: 'SiliconCloud',
+  siliconflow: 'SiliconCloud',
+  硅基流动: 'SiliconCloud',
+  kimi: 'Kimi',
+  moonshot: 'Moonshot',
+  月之暗面: 'Moonshot',
+  minimax: 'MiniMax',
+  abab: 'MiniMax',
+  hunyuan: 'Hunyuan',
+  混元: 'Hunyuan',
+  腾讯混元: 'Hunyuan',
+  tencent: 'Tencent',
+  doubao: 'Doubao',
+  豆包: 'Doubao',
+  bytedance: 'ByteDance',
+  字节跳动: 'ByteDance',
+  火山方舟: 'ByteDance',
+  baidu: 'Baidu',
+  百度: 'Baidu',
+  百度千帆: 'Baidu',
+  wenxin: 'Wenxin',
+  文心: 'Wenxin',
+  文心一言: 'Wenxin',
+  ernie: 'Wenxin',
+  spark: 'Spark',
+  xfyun: 'Spark',
+  iflytek: 'Spark',
+  讯飞: 'Spark',
+  讯飞星火: 'Spark',
+  星火: 'Spark',
+  stepfun: 'Stepfun',
+  阶跃星辰: 'Stepfun',
+  阶跃: 'Stepfun',
+  baichuan: 'Baichuan',
+  百川智能: 'Baichuan',
+  百川: 'Baichuan',
+  baai: 'BAAI',
+  智源: 'BAAI',
+  智源研究院: 'BAAI',
+  北京智源人工智能研究院: 'BAAI',
+  longcat: 'LongCat',
+  美团: 'LongCat',
+  ling: 'Ling',
+  蚂蚁百灵: 'Ling',
+  百灵: 'Ling',
+  yi: 'Yi',
+  '01.ai': 'Yi',
+  零一万物: 'Yi',
+  internlm: 'InternLM',
+  书生: 'InternLM',
+  meta: 'Meta',
+  llama: 'Meta',
+  mistral: 'Mistral',
+  mixtral: 'Mistral',
+  google: 'Google',
+  gemma: 'Google',
+  gemini: 'Google',
+  openai: 'OpenAI',
+  opencode: 'OpenCode',
+  'open code': 'OpenCode',
+  commandcode: 'CommandCode',
+  'command code': 'CommandCode',
+  anthropic: 'Anthropic',
+  claude: 'Anthropic',
+};
+
+/** 模型名里出现这些特征就判定归属品牌，顺序即优先级 */
+const NAME_RULES: Array<[RegExp, string]> = [
+  [/deepseek/i, 'DeepSeek'],
+  [/qwen|通义|千问/i, 'Qwen'],
+  [/glm|chatglm|zhipu|智谱/i, 'Zhipu'],
+  [/kimi|moonshot|月之暗面/i, 'Kimi'],
+  [/minimax|abab|hailuo|海螺/i, 'MiniMax'],
+  [/hunyuan|混元|tencent\s*hy|tencent-hy/i, 'Hunyuan'],
+  [/doubao|豆包/i, 'Doubao'],
+  [/ernie|wenxin|文心/i, 'Wenxin'],
+  [/spark|xfyun|讯飞|星火/i, 'Spark'],
+  [/step-?\d|stepfun|阶跃/i, 'Stepfun'],
+  [/baai|智源|aquila|bge-|flagembedding/i, 'BAAI'],
+  [/baichuan|百川/i, 'Baichuan'],
+  [/(^|[^a-z])ling([^a-z]|$)|百灵|inclusion/i, 'Ling'],
+  [/longcat|龙猫/i, 'LongCat'],
+  [/(^|[^a-z0-9])yi[-.\s]|零一万物|01\.ai/i, 'Yi'],
+  [/internlm|书生/i, 'InternLM'],
+  [/llama|meta-/i, 'Meta'],
+  [/mistral|mixtral|devstral/i, 'Mistral'],
+  [/gemma|gemini/i, 'Google'],
+  [/gpt|openai|(^|[^a-z])o[13](-|$)/i, 'OpenAI'],
+  [/claude|anthropic/i, 'Anthropic'],
+  [/siliconcloud|siliconflow/i, 'SiliconCloud'],
+];
+
+/** 直接按图标名或别名取注册表键 */
+export function resolveBrandKey(name: string | null | undefined): string | null {
+  if (!name) return null;
+  const raw = name.trim();
+  if (!raw) return null;
+  if (BRAND_GLYPHS[raw]) return raw;
+  const direct = BRAND_ALIASES[raw] ?? BRAND_ALIASES[raw.toLowerCase()] ?? BRAND_ALIASES[raw.replace(/\s+/g, '')];
+  if (direct) return direct;
+  return null;
+}
+
+/** 从模型名推断品牌，取不到返回 null */
+export function inferBrandKey(text: string | null | undefined): string | null {
+  if (!text) return null;
+  for (const [pattern, key] of NAME_RULES) {
+    if (pattern.test(text)) return key;
+  }
+  return null;
+}
