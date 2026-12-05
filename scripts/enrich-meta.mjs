@@ -1,5 +1,5 @@
 /**
- * 用 DeepSeek 搜索与可配置的 OpenAI 兼容模型补充模型元数据。
+ * 用 Tavily / DuckDuckGo 搜索与可配置的 OpenAI 兼容模型补充模型元数据。
  *
  * 用法：node scripts/enrich-meta.mjs [--limit N] [--refresh] [--dry-run] [--only vendorId]
  */
@@ -23,17 +23,52 @@ const arg = (name, fallback) => {
 const config = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'));
 const taxonomy = config.taxonomy;
 const runtime = config.runtime;
+const search = config.search ?? {};
 const searchCfg = {
-  ...config.search,
-  baseUrl: process.env.DEEPSEEK_SEARCH_BASE_URL ?? config.search.baseUrl,
-  apiKey: process.env.DEEPSEEK_API_KEY ?? '',
+  provider: String(process.env.SEARCH_PROVIDER ?? search.provider ?? 'auto').toLowerCase(),
+  order: Array.isArray(search.order) ? search.order : ['tavily', 'duckduckgo'],
+  count: Number(process.env.SEARCH_COUNT ?? search.count) || 6,
+  query: search.query,
+  tavily: {
+    ...search.tavily,
+    baseUrl: process.env.TAVILY_BASE_URL ?? search.tavily?.baseUrl ?? 'https://api.tavily.com',
+    apiKey: process.env.TAVILY_API_KEY ?? '',
+  },
+  duckduckgo: {
+    ...search.duckduckgo,
+    baseUrl: process.env.DUCKDUCKGO_BASE_URL ?? search.duckduckgo?.baseUrl ?? 'https://html.duckduckgo.com',
+    endpoints: Array.isArray(search.duckduckgo?.endpoints) ? search.duckduckgo.endpoints : ['/html/', '/lite/'],
+  },
+  deepseek: {
+    ...search.deepseek,
+    baseUrl: process.env.DEEPSEEK_SEARCH_BASE_URL ?? search.deepseek?.baseUrl ?? '',
+    apiKey: process.env.DEEPSEEK_API_KEY ?? '',
+  },
 };
 const llmCfg = {
   ...config.llm,
-  baseUrl: process.env.LLM_BASE_URL ?? config.llm.baseUrl,
-  apiKey: process.env.LLM_API_KEY ?? process.env.DEEPSEEK_API_KEY ?? '',
-  model: process.env.LLM_MODEL ?? config.llm.model,
+  baseUrl: process.env.LLM_BASE_URL ?? config.llm.baseUrl ?? '',
+  apiKey: process.env.LLM_API_KEY ?? '',
+  model: process.env.LLM_MODEL ?? config.llm.model ?? '',
 };
+
+/** 各家搜索源的就绪判断：DuckDuckGo 免密钥，其余需要对应 API Key */
+const SEARCH_PROVIDERS = {
+  tavily: { key: () => searchCfg.tavily.apiKey },
+  duckduckgo: { key: () => 'anonymous' },
+  deepseek: { key: () => searchCfg.deepseek.apiKey },
+};
+
+function providerChain() {
+  const order = searchCfg.provider === 'auto' ? searchCfg.order : [searchCfg.provider];
+  const chain = [];
+  for (const name of order.map((item) => String(item).toLowerCase())) {
+    if (!SEARCH_PROVIDERS[name] || chain.includes(name)) continue;
+    if (!SEARCH_PROVIDERS[name].key()) continue;
+    chain.push(name);
+  }
+  return chain;
+}
 
 const dataset = JSON.parse(readFileSync(TARGET, 'utf8'));
 const cache = existsSync(CACHE_PATH)
@@ -74,6 +109,7 @@ if (limit) candidates = candidates.slice(0, limit);
 
 if (has('dry-run')) {
   console.log(`[dry-run] 唯一模型 ${seen.size} 个，待增强 ${candidates.length} 个`);
+  console.log(`[dry-run] 搜索源 ${providerChain().join(' → ') || '(无可用搜索源)'}`);
   for (const { key, model } of candidates.slice(0, 8)) {
     console.log(`  ${key} <- ${model.name} (${model.vendorId})`);
     console.log(`    query: ${buildQuery(model)}`);
@@ -81,9 +117,16 @@ if (has('dry-run')) {
   process.exit(0);
 }
 
-if (!searchCfg.apiKey || !llmCfg.apiKey) {
+const searchChain = providerChain();
+const missing = [
+  ...(searchChain.length ? [] : ['搜索源（TAVILY_API_KEY 或 DuckDuckGo，也可改用 SEARCH_PROVIDER=deepseek 配 DEEPSEEK_API_KEY）']),
+  ...(llmCfg.apiKey ? [] : ['LLM_API_KEY']),
+  ...(llmCfg.baseUrl ? [] : ['LLM_BASE_URL']),
+  ...(llmCfg.model ? [] : ['LLM_MODEL']),
+];
+if (missing.length) {
   applyCache();
-  console.log('[skip] 未配置 DEEPSEEK_API_KEY 或 LLM_API_KEY，仅从缓存恢复标签。');
+  console.log(`[skip] 缺少 ${missing.join('、')}，仅从缓存恢复标签。`);
   console.log('       配置后可运行：npm run data:meta -- --limit 5');
   process.exit(0);
 }
@@ -169,19 +212,168 @@ function parseJsonObject(text) {
   return JSON.parse(value.slice(start, end + 1));
 }
 
-async function searchModel(model) {
+/* ---------- 搜索源：Tavily / DuckDuckGo / DeepSeek ---------- */
+
+const DDG_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+function decodeEntities(text) {
+  return String(text ?? '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (match, code) => {
+      if (code[0] === '#') {
+        const point =
+          code[1].toLowerCase() === 'x' ? Number.parseInt(code.slice(2), 16) : Number.parseInt(code.slice(1), 10);
+        return Number.isFinite(point) ? String.fromCodePoint(point) : match;
+      }
+      return ENTITIES[code.toLowerCase()] ?? match;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function decodeDuckDuckGoUrl(href) {
+  const raw = String(href ?? '');
+  const redirect = raw.match(/[?&]uddg=([^&]+)/);
+  if (redirect) {
+    try {
+      return decodeURIComponent(redirect[1]);
+    } catch {
+      return '';
+    }
+  }
+  if (raw.startsWith('//')) return `https:${raw}`;
+  return raw;
+}
+
+/** 兼容 html / lite 两套页面：结果链接与摘要的 class 名不同 */
+function parseDuckDuckGo(html) {
+  const hits = [];
+  const anchors = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let match;
+  while (hits.length < searchCfg.count && (match = anchors.exec(String(html)))) {
+    const attrs = match[1];
+    if (!/class=["'][^"']*(?:result__a|result-link)[^"']*["']/i.test(attrs)) continue;
+    const url = decodeDuckDuckGoUrl(attrs.match(/href=["']([^"']*)["']/i)?.[1]);
+    if (!/^https?:\/\//i.test(url) || /^https?:\/\/([a-z0-9-]+\.)*duckduckgo\.com\//i.test(url)) continue;
+    const tail = String(html).slice(match.index + match[0].length, match.index + match[0].length + 2000);
+    const snippet = tail.match(
+      /class=["'][^"']*(?:result__snippet|result-snippet)[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|td)>/i,
+    )?.[1];
+    hits.push({ title: decodeEntities(match[2]), url, summary: decodeEntities(snippet ?? '') });
+  }
+  return hits;
+}
+
+async function searchTavily(query) {
+  const cfg = searchCfg.tavily;
   const data = await withRetry(() =>
     postJson(
-      `${searchCfg.baseUrl}${searchCfg.endpoint}`,
+      `${cfg.baseUrl.replace(/\/$/, '')}${cfg.endpoint}`,
       {
-        query: buildQuery(model).slice(0, 128),
-        count: searchCfg.count,
-        need_content: searchCfg.needContent,
+        query,
+        max_results: searchCfg.count,
+        search_depth: cfg.searchDepth ?? 'basic',
+        include_answer: Boolean(cfg.includeAnswer),
+        include_raw_content: false,
       },
-      { Authorization: `Bearer ${searchCfg.apiKey}` },
+      { Authorization: `Bearer ${cfg.apiKey}` },
     ),
   );
-  return Array.isArray(data?.results) ? data.results : [];
+  const results = Array.isArray(data?.results) ? data.results : [];
+  return results.map((hit) => ({
+    title: hit.title,
+    url: hit.url,
+    summary: hit.content ?? hit.snippet ?? '',
+    authority: Number.isFinite(Number(hit.score)) ? `tavily ${Number(hit.score).toFixed(2)}` : undefined,
+  }));
+}
+
+async function fetchDuckDuckGo(endpoint, query) {
+  const cfg = searchCfg.duckduckgo;
+  const form = new URLSearchParams({ q: query });
+  if (cfg.region) form.set('kl', cfg.region);
+  if (cfg.safeSearch) {
+    form.set('kp', cfg.safeSearch === 'strict' ? '1' : cfg.safeSearch === 'off' ? '-1' : '-2');
+  }
+  const response = await fetch(`${cfg.baseUrl.replace(/\/$/, '')}${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'User-Agent': DDG_USER_AGENT,
+      'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+    },
+    body: form.toString(),
+    signal: AbortSignal.timeout(runtime.timeoutMs),
+  });
+  if (!response.ok) throw new HttpError(response.status, await response.text());
+  return response.text();
+}
+
+async function searchDuckDuckGo(query) {
+  let lastError;
+  for (const endpoint of searchCfg.duckduckgo.endpoints) {
+    try {
+      const hits = parseDuckDuckGo(await withRetry(() => fetchDuckDuckGo(endpoint, query)));
+      if (hits.length) return hits;
+      lastError = new Error(`${endpoint} 无结果`);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError ?? new Error('无结果');
+}
+
+async function searchDeepSeek(query) {
+  const cfg = searchCfg.deepseek;
+  const data = await withRetry(() =>
+    postJson(
+      `${cfg.baseUrl.replace(/\/$/, '')}${cfg.endpoint}`,
+      { query, count: searchCfg.count, need_content: Boolean(cfg.needContent) },
+      { Authorization: `Bearer ${cfg.apiKey}` },
+    ),
+  );
+  const results = Array.isArray(data?.results) ? data.results : [];
+  return results.map((hit) => ({
+    title: hit.title,
+    url: hit.url,
+    summary: hit.summary ?? hit.snippet ?? '',
+    authority: hit.authority,
+  }));
+}
+
+const SEARCHERS = { tavily: searchTavily, duckduckgo: searchDuckDuckGo, deepseek: searchDeepSeek };
+const providerUsage = new Map();
+
+function dedupeHits(hits) {
+  const unique = new Map();
+  for (const hit of hits) {
+    const url = String(hit?.url ?? '').trim();
+    if (!/^https?:\/\//i.test(url) || unique.has(url)) continue;
+    unique.set(url, { ...hit, url });
+  }
+  return [...unique.values()].slice(0, searchCfg.count);
+}
+
+/** 按配置顺序逐个尝试搜索源，前面失败自动回退到下一个 */
+async function searchModel(model) {
+  const query = buildQuery(model).slice(0, 128);
+  const failures = [];
+  for (const name of providerChain()) {
+    try {
+      const hits = dedupeHits(await SEARCHERS[name](query));
+      if (!hits.length) {
+        failures.push(`${name} 无结果`);
+        continue;
+      }
+      providerUsage.set(name, (providerUsage.get(name) ?? 0) + 1);
+      return hits;
+    } catch (error) {
+      failures.push(`${name} ${String(error?.message ?? error)}`);
+    }
+  }
+  throw new Error(`搜索失败：${failures.join('；') || '没有可用搜索源'}`);
 }
 
 async function extractMeta(model, evidence) {
@@ -404,7 +596,9 @@ async function enrich({ key, model }) {
   };
 }
 
-console.log(`[meta] 待增强唯一模型 ${candidates.length} 个，模型 ${llmCfg.model} @ ${llmCfg.baseUrl}`);
+console.log(
+  `[meta] 待增强唯一模型 ${candidates.length} 个，模型 ${llmCfg.model} @ ${llmCfg.baseUrl}，搜索源 ${searchChain.join(' → ')}`,
+);
 let completed = 0;
 let succeeded = 0;
 let failed = 0;
@@ -429,4 +623,7 @@ if (signature(cache.entries) !== entriesBefore) cache.generatedAt = new Date().t
 writeJsonIfChanged(CACHE_PATH, cache, 'meta');
 
 applyCache();
-console.log(`[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条，耗时 ${formatDuration(Date.now() - startedAt)}`);
+const usage = [...providerUsage.entries()].map(([name, count]) => `${name} ${count}`).join('，');
+console.log(
+  `[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条，耗时 ${formatDuration(Date.now() - startedAt)}${usage ? `，搜索源 ${usage}` : ''}`,
+);

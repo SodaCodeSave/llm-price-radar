@@ -145,6 +145,44 @@ function originOf(view: ModelView): string {
   return VENDOR_ORIGIN[view.vendorId] ?? '未标注';
 }
 
+/** 模型名识别系列，顺序即优先级 */
+const FAMILY_RULES: { label: string; pattern: RegExp }[] = [
+  { label: 'DeepSeek', pattern: /deepseek|深度求索/i },
+  { label: '千问', pattern: /qwen|qwq|通义|千问/i },
+  { label: '智谱', pattern: /chatglm|glm|zhipu|智谱/i },
+  { label: 'Kimi', pattern: /kimi|moonshot|月之暗面/i },
+  { label: 'MiniMax', pattern: /minimax|abab|hailuo|海螺/i },
+  { label: '腾讯混元', pattern: /hunyuan|混元|tencent[\s-]?hy|(^|[^a-z])hy[-\s]?(mt[-\s]?)?\d/i },
+  { label: '豆包', pattern: /doubao|豆包|seed[-\s]/i },
+  { label: '百度', pattern: /ernie|wenxin|文心|qianfan|paddleocr|百度/i },
+  { label: '讯飞星火', pattern: /spark|xfyun|讯飞|星火/i },
+  { label: '阶跃星辰', pattern: /step[-\s]?\d|stepfun|stepaudio|阶跃/i },
+  { label: '智源研究院', pattern: /baai|智源|aquila|bge[-_]|flagembedding/i },
+  { label: '百川智能', pattern: /baichuan|百川/i },
+  { label: '蚂蚁百灵', pattern: /(^|[^a-z])ling([^a-z]|$)|百灵|inclusion/i },
+  { label: '美团', pattern: /longcat|龙猫/i },
+  { label: '零一万物', pattern: /(^|[^a-z0-9])yi[-.\s]|零一万物|01\.ai/i },
+  { label: 'InternLM', pattern: /internlm|书生/i },
+  { label: 'Meta', pattern: /llama|meta[-/]/i },
+  { label: 'Mistral', pattern: /mistral|mixtral|devstral/i },
+  { label: 'Google', pattern: /gemma|gemini/i },
+  { label: 'OpenAI', pattern: /gpt|openai|(^|[^a-z])o[13](-|$)/i },
+  { label: '小米', pattern: /mimo|小米/i },
+  { label: '商汤', pattern: /sensenova|sensechat|商汤|日日新/i },
+  { label: '京东云', pattern: /joyai|jdcloud|京东/i },
+  { label: '华为云', pattern: /pangu|华为/i },
+  { label: '天翼 AI', pattern: /xing\d|天翼|中国电信/i },
+];
+
+/** 按模型名、模型 ID 与别名识别系列，识别不出时返回兜底厂家 */
+function familyOf(view: ModelView): string {
+  const text = [view.name, view.modelId, ...(view.aliases ?? [])].join(' ');
+  for (const rule of FAMILY_RULES) {
+    if (rule.pattern.test(text)) return rule.label;
+  }
+  return originOf(view);
+}
+
 /** 标签特性分组，命中任一关键词即算匹配 */
 const TAG_GROUPS: { value: string; label: string; keywords: string[] }[] = [
   { value: 'flagship', label: '旗舰', keywords: ['旗舰'] },
@@ -175,7 +213,7 @@ interface RouteState {
   query: string;
   vendorFilter: string[];
   category: ModelCategory | 'all';
-  originFilter: string[];
+  familyFilter: string[];
   priceBands: string[];
   sizeBands: string[];
   tagFilter: string[];
@@ -205,7 +243,7 @@ function readRoute(hash: string): RouteState {
     query: params.get('q') ?? '',
     vendorFilter: list('vendor'),
     category: CATEGORIES.some((item) => item.value === category) ? (category as ModelCategory | 'all') : 'all',
-    originFilter: list('origin'),
+    familyFilter: list('origin'),
     priceBands: list('price').filter((value) => PRICE_BANDS.some((band) => band.value === value)),
     sizeBands: list('size').filter((value) => SIZE_BANDS.some((band) => band.value === value)),
     tagFilter: list('tag').filter((value) => TAG_GROUPS.some((group) => group.value === value)),
@@ -221,7 +259,7 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
   if (route.query.trim()) params.set('q', route.query.trim());
   if (route.vendorFilter.length) params.set('vendor', route.vendorFilter.join(','));
   if (route.category !== 'all') params.set('cat', route.category);
-  if (route.originFilter.length) params.set('origin', route.originFilter.join(','));
+  if (route.familyFilter.length) params.set('origin', route.familyFilter.join(','));
   if (route.priceBands.length) params.set('price', route.priceBands.join(','));
   if (route.sizeBands.length) params.set('size', route.sizeBands.join(','));
   if (route.tagFilter.length) params.set('tag', route.tagFilter.join(','));
@@ -294,7 +332,7 @@ export default function App() {
     INITIAL_ROUTE.hasQuery ? INITIAL_ROUTE.vendorFilter : settings.vendorFilter,
   );
   const [category, setCategory] = useState<ModelCategory | 'all'>(INITIAL_ROUTE.category);
-  const [originFilter, setOriginFilter] = useState<string[]>(INITIAL_ROUTE.originFilter);
+  const [familyFilter, setFamilyFilter] = useState<string[]>(INITIAL_ROUTE.familyFilter);
   const [priceBands, setPriceBands] = useState<string[]>(INITIAL_ROUTE.priceBands);
   const [sizeBands, setSizeBands] = useState<string[]>(INITIAL_ROUTE.sizeBands);
   const [tagFilter, setTagFilter] = useState<string[]>(INITIAL_ROUTE.tagFilter);
@@ -315,7 +353,7 @@ export default function App() {
     setQuery(route.query);
     setVendorFilter(route.vendorFilter);
     setCategory(route.category);
-    setOriginFilter(route.originFilter);
+    setFamilyFilter(route.familyFilter);
     setPriceBands(route.priceBands);
     setSizeBands(route.sizeBands);
     setTagFilter(route.tagFilter);
@@ -348,7 +386,7 @@ export default function App() {
       query,
       vendorFilter,
       category,
-      originFilter,
+      familyFilter,
       priceBands,
       sizeBands,
       tagFilter,
@@ -366,7 +404,7 @@ export default function App() {
     } else {
       window.history.replaceState(null, '', next);
     }
-  }, [page, query, vendorFilter, category, originFilter, priceBands, sizeBands, tagFilter, sort, mergeSame]);
+  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, mergeSame]);
 
   useEffect(() => {
     const onHash = () => {
@@ -423,17 +461,17 @@ export default function App() {
     });
   };
 
-  const originStats = useMemo(() => {
+  const familyStats = useMemo(() => {
     const counts = new Map<string, number>();
     for (const view of views) {
-      const origin = originOf(view);
-      counts.set(origin, (counts.get(origin) ?? 0) + 1);
+      const family = familyOf(view);
+      counts.set(family, (counts.get(family) ?? 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
   }, [views]);
 
-  const toggleOrigin = (origin: string) => {
-    setOriginFilter((prev) => (prev.includes(origin) ? prev.filter((item) => item !== origin) : [...prev, origin]));
+  const toggleFamily = (family: string) => {
+    setFamilyFilter((prev) => (prev.includes(family) ? prev.filter((item) => item !== family) : [...prev, family]));
   };
 
   const togglePriceBand = (value: string) => {
@@ -461,14 +499,14 @@ export default function App() {
     const list = views.filter((view) => {
       if (vendorFilter.length && !vendorFilter.includes(view.vendorId)) return false;
       if (category !== 'all' && view.category !== category) return false;
-      if (originFilter.length && !originFilter.includes(originOf(view))) return false;
+      if (familyFilter.length && !familyFilter.includes(familyOf(view))) return false;
       if (priceBands.length && !priceBands.some((value) => PRICE_BANDS.find((band) => band.value === value)?.test(view))) return false;
       if (sizeBands.length && !sizeBands.some((value) => SIZE_BANDS.find((band) => band.value === value)?.test(view))) return false;
       if (tagFilter.length && !tagFilter.some((value) => matchTagGroup(view, value))) return false;
       return matchQuery(view, query);
     });
     return [...list].sort((a, b) => compareModels(a, b, sort, aaMetrics));
-  }, [views, vendorFilter, category, originFilter, priceBands, sizeBands, tagFilter, query, sort, aaMetrics]);
+  }, [views, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, query, sort, aaMetrics]);
 
   /* 未指定厂商时按同款合并，组内展示最低价 */
   const merged = mergeSame && vendorFilter.length === 0;
@@ -513,7 +551,7 @@ export default function App() {
     setQuery('');
     setVendorFilter([]);
     setCategory('all');
-    setOriginFilter([]);
+    setFamilyFilter([]);
     setPriceBands([]);
     setSizeBands([]);
     setTagFilter([]);
@@ -521,9 +559,9 @@ export default function App() {
   };
 
   const hasFilter =
-    vendorFilter.length > 0 || category !== 'all' || originFilter.length > 0 || priceBands.length > 0 || sizeBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
+    vendorFilter.length > 0 || category !== 'all' || familyFilter.length > 0 || priceBands.length > 0 || sizeBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
   const activeFilterCount =
-    vendorFilter.length + (category === 'all' ? 0 : 1) + originFilter.length + priceBands.length + sizeBands.length + tagFilter.length + (query.trim() ? 1 : 0);
+    vendorFilter.length + (category === 'all' ? 0 : 1) + familyFilter.length + priceBands.length + sizeBands.length + tagFilter.length + (query.trim() ? 1 : 0);
 
   return (
     <div className="app">
@@ -685,23 +723,23 @@ export default function App() {
                     <section className="filter-group" aria-label="模型厂家筛选">
                       <h3 className="filter-group__title">
                         模型厂家
-                        <small>按出品方筛选 · 多选</small>
+                        <small>按模型名识别系列 · 多选</small>
                       </h3>
                       <div className="filter-group__chips">
                         <FilterChip
                           label="全部"
-                          selected={originFilter.length === 0}
-                          onClick={() => setOriginFilter([])}
+                          selected={familyFilter.length === 0}
+                          onClick={() => setFamilyFilter([])}
                         />
-                        {originStats.map(([origin, count]) => (
+                        {familyStats.map(([family, count]) => (
                           <FilterChip
-                            key={origin}
-                            label={`${origin} ${count}`}
-                            selected={originFilter.includes(origin)}
-                            onClick={() => toggleOrigin(origin)}
+                            key={family}
+                            label={`${family} ${count}`}
+                            selected={familyFilter.includes(family)}
+                            onClick={() => toggleFamily(family)}
                           >
-                            <ChipBrand slot="icon" icon={origin} name={origin} fallbackLabel={origin.slice(0, 2)} />
-                            <ChipBrand slot="selected-icon" icon={origin} name={origin} fallbackLabel={origin.slice(0, 2)} />
+                            <ChipBrand slot="icon" icon={family} name={family} fallbackLabel={family.slice(0, 2)} />
+                            <ChipBrand slot="selected-icon" icon={family} name={family} fallbackLabel={family.slice(0, 2)} />
                           </FilterChip>
                         ))}
                       </div>

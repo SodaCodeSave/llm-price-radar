@@ -164,14 +164,33 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: AI 模型画像增量增强
+      # workflow 的 if 不能直接读 secrets，先落到 GITHUB_OUTPUT 再判断：配了 AI 密钥就自动跑
+      - name: 检查 AI 密钥
+        id: ai
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'meta'
-        continue-on-error: true
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          if [ -n "$LLM_API_KEY" ] && [ -n "$LLM_BASE_URL" ] && [ -n "$LLM_MODEL" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "已检测到 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，执行 AI 画像增强"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "未配置 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，跳过 AI 画像增强"
+          fi
+
+      - name: AI 模型画像增量增强
+        if: steps.ai.outputs.enabled == 'true'
+        continue-on-error: true
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          # 搜索源：有 TAVILY_API_KEY 走 Tavily，否则自动回退到免密钥的 DuckDuckGo
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: npm run data:meta
 
       - name: 校验数据（不通过则不提交）

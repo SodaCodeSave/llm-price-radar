@@ -42,7 +42,7 @@
 **价格速查**
 
 - 搜索：模型名、model id、别名（如 `deepseek-chat`）、厂商、标签，多关键词空格分隔
-- 筛选：厂商（带官方 Logo）/ 类型 / 仅看免费 / 同款合并，可与搜索叠加
+- 筛选：模型厂家（按模型名 / ID / 别名识别系列，如 `Qwen`、`QwQ` 都归入千问）/ 官方直营 / 聚合平台 / 类型 / 价格 / 参数规模 / 标签，可与搜索叠加
 - 同款合并：未指定厂商时，跨平台的同一款模型合并成一张卡片，只显示最低价，并标注「N 平台在售」；点开详情有跨平台比价表与「省 X%」提示。判定规则见下文
 - 图标：模型图标优先按模型名推断品牌（`GLM-5.4` → 智谱、`Qwen3.5-27B` → 千问），推断不出才用渠道图标；全部为无底色彩色 Logo
 - 排序：性价比排名（AA）、按价格估算、输入价、输出价、上下文、最近更新
@@ -168,8 +168,8 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  └─ build-mimo.mjs
 │  ├─ lib/                     # 浏览器探测 / 幂等写入 / HTML 网格 / Markdown 表格
 │  ├─ assets/                  # app-icon.{html,png} 图标源文件
-│  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
-│  └─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
+│  ├─ enrich-meta.mjs          # Tavily / DuckDuckGo 搜索 + OpenAI 兼容模型补模型画像
+│  └─ ai-meta.config.json      # 标签词表、搜索源顺序与并发配置（不含密钥）
 ├─ src/
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
@@ -309,20 +309,26 @@ npm run data:page -- <url>           # 渲染任意客户端渲染页，导出�
 美团 LongCat 的文档整站是客户端渲染的 SPA，本地无头浏览器只能拿到空白页，暂未接入。
 
 `data:meta` 给价格数据补模型画像。先按模型名归一化去重（跨平台的同款模型只处理一次），
-再用 DeepSeek Search API 取官方文档、社区资料的摘要，交给可配置的 OpenAI 兼容模型抽取 JSON。
-搜索固定用 DeepSeek，抽取模型可换：`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` 三个环境变量任选供应商，
-默认 DeepSeek `deepseek-flash`。结果含参数规模（MoE 分总参数与激活参数）、深度思考、擅长领域、
-能力与来源 URL，每个字段带置信度。`src/data/model-meta.json` 是长期缓存，已增强的模型不再重复调用；
-每次运行都会从缓存恢复标签，因此每周价格抓取不会冲掉画像。无密钥时只做缓存恢复并跳过 API 调用。
+再用搜索源取官方文档、社区资料的摘要，交给 OpenAI 兼容模型抽取 JSON。
+搜索源按 `tavily → duckduckgo` 顺序尝试：配了 `TAVILY_API_KEY` 先用 Tavily，失败或没配就自动回退到免密钥的
+DuckDuckGo（结果页 + lite 页双端点兜底）；也可用 `SEARCH_PROVIDER=deepseek` + `DEEPSEEK_API_KEY` 换回旧接口。
+抽取模型由 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` 指定任意 OpenAI 兼容服务。结果含参数规模
+（MoE 分总参数与激活参数）、深度思考、擅长领域、能力与来源 URL，每个字段带置信度。
+`src/data/model-meta.json` 是长期缓存，已增强的模型不再重复调用；每次运行都会从缓存恢复标签，
+因此每周价格抓取不会冲掉画像。无密钥时只做缓存恢复并跳过 API 调用。
 运行时终端会重绘进度条，每个唯一模型完成后立即输出成功 / 失败、耗时、摘要与派生标签；非交互终端按 10% 里程碑输出进度。
 
-受控词表与默认端点在 `scripts/ai-meta.config.json`，`tags` 只从词表派生，旧的「支持思考 / 视觉 / Agent」
+GitHub Actions 上把密钥配到仓库 Settings → Secrets and variables → Actions，定时任务会自动执行画像增强：
+`LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL` 必填，`TAVILY_API_KEY` 可选。三者任一缺失时工作流会跳过该步骤，
+价格抓取与发布不受影响。
+
+受控词表与搜索源顺序在 `scripts/ai-meta.config.json`，`tags` 只从词表派生，旧的「支持思考 / 视觉 / Agent」
 等同义标签会被清理。社区来源可以填参数，但置信度标 `low`，详情面板里显示为「社区信息」。
 
 ```bash
-DEEPSEEK_API_KEY=... LLM_MODEL=gpt-4o-mini LLM_BASE_URL=https://api.openai.com/v1 LLM_API_KEY=... \
+LLM_BASE_URL=https://api.openai.com/v1 LLM_API_KEY=... LLM_MODEL=gpt-4o-mini TAVILY_API_KEY=... \
   npm run data:meta -- --limit 5
-node scripts/enrich-meta.mjs --dry-run    # 只看待处理清单和 query，不调 API
+node scripts/enrich-meta.mjs --dry-run    # 只看待处理清单、搜索源和 query，不调 API
 node scripts/enrich-meta.mjs --refresh    # 强制重跑已缓存的模型
 ```
 

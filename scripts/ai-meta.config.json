@@ -1,15 +1,31 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "search": {
-    "baseUrl": "https://api.deepseek.com",
-    "endpoint": "/v1/tools/search",
+    "provider": "auto",
+    "order": ["tavily", "duckduckgo"],
     "count": 6,
-    "needContent": false,
-    "query": "\"{name}\" 大模型 参数量 上下文长度 能力 深度思考 lang:zh,en"
+    "query": "\"{name}\" 大模型 参数量 上下文长度 深度思考 能力",
+    "tavily": {
+      "baseUrl": "https://api.tavily.com",
+      "endpoint": "/search",
+      "searchDepth": "basic",
+      "includeAnswer": false
+    },
+    "duckduckgo": {
+      "baseUrl": "https://html.duckduckgo.com",
+      "endpoints": ["/html/", "/lite/"],
+      "region": "cn-zh",
+      "safeSearch": "moderate"
+    },
+    "deepseek": {
+      "baseUrl": "https://api.deepseek.com",
+      "endpoint": "/v1/tools/search",
+      "needContent": false
+    }
   },
   "llm": {
-    "baseUrl": "https://api.deepseek.com/v1",
-    "model": "deepseek-flash",
+    "baseUrl": "",
+    "model": "",
     "temperature": 0.1,
     "maxTokens": 1600
   },
