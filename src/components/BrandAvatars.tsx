@@ -15,7 +15,7 @@ import Kimi from '@lobehub/icons/es/Kimi/components/Color';
 import Ling from '@lobehub/icons/es/Ling/components/Color';
 import LongCat from '@lobehub/icons/es/LongCat/components/Color';
 import Meta from '@lobehub/icons/es/Meta/components/Color';
-import MiniMax from '@lobehub/icons/es/MiniMax/components/Color';
+import Minimax from '@lobehub/icons/es/Minimax/components/Color';
 import Mistral from '@lobehub/icons/es/Mistral/components/Color';
 import Moonshot from '@lobehub/icons/es/Moonshot/components/Mono';
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
@@ -57,7 +57,7 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Ling,
   LongCat,
   Meta,
-  MiniMax,
+  Minimax,
   Mistral,
   Moonshot,
   OpenAI,
@@ -105,8 +105,8 @@ export const BRAND_ALIASES: Record<string, string> = {
   kimi: 'Kimi',
   moonshot: 'Moonshot',
   月之暗面: 'Moonshot',
-  minimax: 'MiniMax',
-  abab: 'MiniMax',
+  minimax: 'Minimax',
+  abab: 'Minimax',
   hunyuan: 'Hunyuan',
   混元: 'Hunyuan',
   腾讯混元: 'Hunyuan',
@@ -171,7 +171,7 @@ const NAME_RULES: Array<[RegExp, string]> = [
   [/qwen|通义|千问/i, 'Qwen'],
   [/glm|chatglm|zhipu|智谱/i, 'Zhipu'],
   [/kimi|moonshot|月之暗面/i, 'Kimi'],
-  [/minimax|abab|hailuo|海螺/i, 'MiniMax'],
+  [/minimax|abab|hailuo|海螺/i, 'Minimax'],
   [/hunyuan|混元|tencent\s*hy|tencent-hy/i, 'Hunyuan'],
   [/doubao|豆包/i, 'Doubao'],
   [/ernie|wenxin|文心/i, 'Wenxin'],
