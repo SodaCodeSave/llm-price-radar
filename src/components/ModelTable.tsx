@@ -20,16 +20,17 @@ interface SortableHeadProps {
   current: SortKey;
   onSort: (sort: SortKey) => void;
   align?: 'right';
+  className?: string;
 }
 
 /** 可排序表头：点击切换排序，方向由全局排序规则决定 */
-function SortableHead({ label, sortKey, current, onSort, align }: SortableHeadProps) {
+function SortableHead({ label, sortKey, current, onSort, align, className }: SortableHeadProps) {
   const active = current === sortKey;
   return (
     <th
       scope="col"
       aria-sort={active ? 'ascending' : 'none'}
-      className={align === 'right' ? 'is-num' : undefined}
+      className={[align === 'right' ? 'is-num' : '', className].filter(Boolean).join(' ') || undefined}
     >
       <button type="button" className={`mtable__sort${active ? ' is-active' : ''}`} onClick={() => onSort(sortKey)}>
         {label}
@@ -52,8 +53,15 @@ export function ModelTable({
 }: ModelTableProps) {
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
   const price = (value: number | null) => (value === null ? '—' : formatPrice(fromPerMillion(value, unit)));
+  const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  /* 模型名与 model id 一致时只保留一行，避免表格里重复占位 */
+  const showModelId = (group: ModelGroup, model: ModelGroup['display']) =>
+    Boolean(model.modelId) &&
+    normalizeName(model.modelId) !== normalizeName(group.label) &&
+    normalizeName(model.modelId) !== normalizeName(model.name ?? '');
 
   return (
+    <>
     <div className="mtable-wrap">
       <table className="mtable">
         <thead>
@@ -64,16 +72,29 @@ export function ModelTable({
             <th scope="col">平台</th>
             <SortableHead label={`输入 ${unitShort}`} sortKey="input" current={sort} onSort={onSort} />
             <SortableHead label={`输出 ${unitShort}`} sortKey="output" current={sort} onSort={onSort} />
-            <th scope="col" className="is-num">
+            <th scope="col" className="is-num mtable__col--cache">
               缓存 {unitShort}
             </th>
             <SortableHead label="上下文" sortKey="context" current={sort} onSort={onSort} />
-            <SortableHead label="参数" sortKey="params" current={sort} onSort={onSort} />
+            <SortableHead
+              label="参数"
+              sortKey="params"
+              current={sort}
+              onSort={onSort}
+              className="mtable__col--params"
+            />
             <SortableHead label="AA 智能" sortKey="value" current={sort} onSort={onSort} />
-            <th scope="col" className="is-num">
+            <th scope="col" className="is-num mtable__col--platforms">
               平台数
             </th>
-            <SortableHead label="更新" sortKey="updated" current={sort} onSort={onSort} />
+            <SortableHead
+              label="更新"
+              sortKey="updated"
+              current={sort}
+              onSort={onSort}
+              align="right"
+              className="mtable__col--updated"
+            />
             <th scope="col" className="mtable__cmp-col">
               对比
             </th>
@@ -103,7 +124,7 @@ export function ModelTable({
                         {model.free ? <span className="tag tag--free">免费</span> : null}
                         {model.tiers?.length ? <span className="tag tag--warn">{model.tiers.length + 1} 档</span> : null}
                       </span>
-                      <span className="mtable__id">{model.modelId}</span>
+                      {showModelId(group, model) ? <span className="mtable__id">{model.modelId}</span> : null}
                     </span>
                   </button>
                 </td>
@@ -115,9 +136,9 @@ export function ModelTable({
                 </td>
                 <td className="is-num">{model.free ? '免费' : price(model.inputPerM)}</td>
                 <td className="is-num">{model.free ? '免费' : price(model.outputPerM)}</td>
-                <td className="is-num">{model.cachedPerM ? price(model.cachedPerM) : '—'}</td>
+                <td className="is-num mtable__col--cache">{model.cachedPerM ? price(model.cachedPerM) : '—'}</td>
                 <td className="is-num">{model.contextLength ? formatContext(model.contextLength) : '—'}</td>
-                <td className="is-num">{model.aiMeta?.params?.totalB ? `${model.aiMeta.params.totalB}B` : '—'}</td>
+                <td className="is-num mtable__col--params">{model.aiMeta?.params?.totalB ? `${model.aiMeta.params.totalB}B` : '—'}</td>
                 <td className="is-num">
                   {metric?.entry.intelligenceIndex !== null && metric ? (
                     <span className="mtable__aa">
@@ -128,8 +149,8 @@ export function ModelTable({
                     '—'
                   )}
                 </td>
-                <td className="is-num">{group.vendorCount}</td>
-                <td className="is-num">{model.updatedAt}</td>
+                <td className="is-num mtable__col--platforms">{group.vendorCount}</td>
+                <td className="is-num mtable__col--updated">{model.updatedAt}</td>
                 <td className="mtable__cmp-col">
                   <button
                     type="button"
@@ -147,5 +168,82 @@ export function ModelTable({
         </tbody>
       </table>
     </div>
+
+      {/* 窄屏下表格改为紧凑卡片，避免横向滚动丢列 */}
+      <div className="tcards">
+        {groups.map((group) => {
+          const model = group.display;
+          const metric = metrics.get(group.primary.id);
+          const inCompare = compareIds.includes(group.primary.id);
+          return (
+            <article
+              key={group.key}
+              className="tcard"
+              style={{ ['--vendor' as string]: model.vendor.color }}
+            >
+              <div className="tcard__head">
+                <BrandIcon
+                  name={group.label}
+                  icon={model.iconBrand}
+                  vendorIcon={model.vendor.icon}
+                  vendorName={model.vendor.name}
+                  size={22}
+                  fallbackColor={model.vendor.color}
+                  fallbackLabel={model.vendor.shortName}
+                />
+                <div className="tcard__title">
+                  <button
+                    type="button"
+                    className="tcard__name"
+                    aria-label={`查看 ${group.label} 详情`}
+                    onClick={() => onOpen(group)}
+                  >
+                    {group.label}
+                    {model.free ? <span className="tag tag--free">免费</span> : null}
+                    {model.tiers?.length ? <span className="tag tag--warn">{model.tiers.length + 1} 档</span> : null}
+                  </button>
+                  <span className="tcard__meta">
+                    {model.vendor.name}
+                    {group.vendorCount > 1 ? ` 等 ${group.vendorCount} 家` : ''}
+                    {model.contextLength ? ` · ${formatContext(model.contextLength)}` : ''}
+                    {model.aiMeta?.params?.totalB ? ` · ${model.aiMeta.params.totalB}B` : ''}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className={`card__cmp tcard__cmp${inCompare ? ' card__cmp--on' : ''}`}
+                  aria-pressed={inCompare}
+                  aria-label={`${inCompare ? '移出对比清单' : '加入对比清单'}：${group.label}`}
+                  onClick={() => onToggleCompare(group)}
+                >
+                  <Icon name={inCompare ? 'check' : 'plus'} size={13} className="ic--sm" />
+                </button>
+              </div>
+              <div className="tcard__stats">
+                <span className="tcard__stat">
+                  <span>输入</span>
+                  <strong>{model.free ? '免费' : price(model.inputPerM)}<small>{unitShort}</small></strong>
+                </span>
+                <span className="tcard__stat">
+                  <span>输出</span>
+                  <strong>{model.free ? '免费' : price(model.outputPerM)}<small>{unitShort}</small></strong>
+                </span>
+                <span className="tcard__stat">
+                  <span>缓存</span>
+                  <strong>{model.free ? '免费' : model.cachedPerM ? price(model.cachedPerM) : '—'}<small>{model.cachedPerM ? unitShort : ''}</small></strong>
+                </span>
+                <span className="tcard__stat">
+                  <span>AA 智能</span>
+                  <strong>
+                    {metric?.entry.intelligenceIndex !== null && metric ? metric.entry.intelligenceIndex.toFixed(1) : '—'}
+                    {metric?.valueRank ? <small>#{metric.valueRank}</small> : null}
+                  </strong>
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </>
   );
 }

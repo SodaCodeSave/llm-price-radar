@@ -30,6 +30,9 @@ on:
           - sensenova
           - ppio
           - mimo
+          - qiniu
+          - ucloud
+          - scnet
           - aa
           - meta
 
@@ -149,6 +152,21 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run data:mimo
+
+      - name: 抓七牛云 AI 大模型广场价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'qiniu'
+        continue-on-error: true
+        run: npm run data:qiniu
+
+      - name: 抓优刻得优云智算价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ucloud'
+        continue-on-error: true
+        run: npm run data:ucloud
+
+      - name: 抓国家超算互联网模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'scnet'
+        continue-on-error: true
+        run: npm run data:scnet
 
       - name: 抓 Artificial Analysis 排行榜
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'

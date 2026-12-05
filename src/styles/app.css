@@ -345,6 +345,40 @@ a {
   display: block;
 }
 
+/* 移动端筛选面板底部操作条，桌面端不出现 */
+.filter-sidebar__foot {
+  display: none;
+}
+
+@media (max-width: 999px) {
+  .filter-sidebar--open .filter-sidebar__inner {
+    /* 面板内部滚动，底部「查看结果」始终可见 */
+    max-height: min(56dvh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .filter-sidebar--open .filter-sidebar__foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+  }
+
+  .filter-sidebar__foot-count {
+    flex: 1;
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .filter-sidebar__foot-count strong {
+    font-size: 15px;
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
 .filter-sidebar__head {
   display: flex;
   align-items: center;
@@ -354,6 +388,20 @@ a {
   color: var(--md-sys-color-on-surface);
   font-size: 15px;
   line-height: 20px;
+}
+
+@media (max-width: 999px) {
+  /* 展开按钮已承担标题，内部只保留「重置」 */
+  .filter-sidebar__head {
+    justify-content: flex-end;
+    padding: 4px 2px 6px;
+    border-bottom: 0;
+  }
+
+  .filter-sidebar__head > svg,
+  .filter-sidebar__head > strong {
+    display: none;
+  }
 }
 
 .filter-group {
@@ -631,9 +679,10 @@ md-filter-chip {
 
 /* 窄屏把提示文案放到第二行，保证「数量 + 排序」在同一行 */
 @media (max-width: 719px) {
-  .result-bar--slim .result-bar__hint {
-    flex-basis: 100%;
-    order: 9;
+  /* 移动端工具栏只保留数量与排序/视图切换，说明文字收起 */
+  .result-bar--slim .result-bar__hint,
+  .result-bar--slim .result-bar__sub {
+    display: none;
   }
 }
 
@@ -642,6 +691,13 @@ md-filter-chip {
   line-height: 20px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+
+.result-bar__sub {
+  margin-left: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .result-bar__hint {
@@ -926,18 +982,19 @@ md-filter-chip {
   align-items: baseline;
   gap: 4px;
   margin-top: 2px;
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 21px;
+  line-height: 27px;
   font-weight: 600;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.4px;
   font-variant-numeric: tabular-nums;
   color: var(--md-sys-color-on-surface);
 }
 
 .price-cell__value small {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.78;
 }
 
 .price-cell__value--free {
@@ -960,6 +1017,30 @@ md-filter-chip {
   border-radius: inherit;
   background: var(--vendor);
   opacity: 0.75;
+}
+
+/* 卡片价格区补充：综合价与缓存命中价 */
+.card__extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-top: -4px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.card__extra {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card__extra strong {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
 }
 
 .card__tags {
@@ -1016,6 +1097,14 @@ button.tag:hover {
   font-size: 11px;
   line-height: 16px;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+/* 卡片变窄时日期与「详情」保持单行，超长来源用省略号 */
+.card__foot .status-dot,
+.card__open,
+.card__foot > .ic {
+  flex: none;
+  white-space: nowrap;
 }
 
 .card__foot .spacer {
@@ -2509,11 +2598,14 @@ button.tag:hover {
   border-radius: 16px;
   background: var(--md-sys-color-surface-container-low);
   scrollbar-width: thin;
+  /* 按实际可用宽度裁列，避免桌面端也出现横向滚动 */
+  container-type: inline-size;
 }
 
 .mtable {
   width: 100%;
-  min-width: 920px;
+  /* 不再写死最小宽度：可见列变化后由内容决定实际宽度，窄屏仍由外层横向滚动 */
+  min-width: 100%;
   border-collapse: collapse;
   font-size: 12px;
   line-height: 18px;
@@ -2655,6 +2747,189 @@ button.tag:hover {
 
 .mtable__cmp-col .card__cmp {
   padding: 0 5px;
+}
+
+/* 窄屏表格的卡片替代视图 */
+.tcards {
+  display: none;
+}
+
+.tcard {
+  --vendor: var(--md-sys-color-primary);
+  position: relative;
+  padding: 12px 14px 11px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-low);
+  cursor: pointer;
+  transition: border-color var(--app-dur-short), background var(--app-dur-short);
+}
+
+.tcard:hover {
+  border-color: color-mix(in srgb, var(--vendor) 40%, var(--md-sys-color-outline-variant));
+}
+
+.tcard:focus-within {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.tcard__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tcard__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tcard__name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: hidden;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* 让整张卡片都成为详情入口，同时不挡住右上角的对比按钮 */
+.tcard__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tcard__cmp {
+  position: relative;
+  z-index: 1;
+}
+
+.tcard__name .tag {
+  flex: none;
+  height: 18px;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.tcard__meta {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tcard__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.tcard__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tcard__stat > span {
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.tcard__stat strong {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tcard__stat strong small {
+  margin-left: 2px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 719px) {
+  .mtable-wrap {
+    display: none;
+  }
+
+  .tcards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* 表格按容器宽度逐级收起低优先级列，宽屏仍保留全部信息 */
+@container (max-width: 1100px) {
+  .mtable th,
+  .mtable td {
+    padding: 9px 10px;
+  }
+
+  .mtable__col--platforms {
+    display: none;
+  }
+}
+
+@container (max-width: 1000px) {
+  .mtable__col--updated {
+    display: none;
+  }
+
+  .mtable__model-col {
+    min-width: 200px;
+  }
+}
+
+@container (max-width: 940px) {
+  .mtable__col--cache {
+    display: none;
+  }
+}
+
+@container (max-width: 900px) {
+  .mtable__col--params {
+    display: none;
+  }
+
+  .mtable th,
+  .mtable td {
+    padding: 9px 8px;
+  }
+
+  .mtable__model-col {
+    min-width: 180px;
+  }
 }
 
 /* 对比托盘 */
@@ -3006,5 +3281,67 @@ button.tag:hover {
     gap: 8px;
     padding: 12px 8px 10px;
   }
+}
+
+/* 分批渲染的加载入口 */
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 6px;
+}
+
+.load-more__button {
+  height: 36px;
+  padding: 0 22px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--app-dur-short) var(--app-ease-standard),
+    border-color var(--app-dur-short);
+}
+
+.load-more__button:hover {
+  background: var(--md-sys-color-surface-container-high);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 36%, var(--md-sys-color-outline-variant));
+}
+
+.load-more__hint {
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 深色模式：提高价格块、价格条与次要文字的对比度 */
+:root[data-theme='dark'] .price-cell {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+:root[data-theme='dark'] .price-cell--in {
+  background: color-mix(in srgb, var(--vendor) 18%, var(--md-sys-color-surface-container-high));
+}
+
+:root[data-theme='dark'] .price-bar {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 16%, transparent);
+}
+
+:root[data-theme='dark'] .price-bar i {
+  opacity: 0.95;
+}
+
+:root[data-theme='dark'] .card__modelid,
+:root[data-theme='dark'] .stat__sub,
+:root[data-theme='dark'] .result-bar__hint {
+  opacity: 0.95;
+}
+
+:root[data-theme='dark'] .filter-group__title small {
+  opacity: 0.9;
 }
 

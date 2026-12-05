@@ -11,13 +11,15 @@
 - **排行榜**：AA 智能指数 ÷ 综合价 = 性价比，直接告诉你「谁更能打、谁更划算」
 - **套餐对比**：Coding Plan 订阅横评，只比价格与权益，列出可用模型
 
-当前收录 **419 个模型 / 19 家平台**：
+当前收录 **573 个模型 / 22 家平台**：
 
 | 平台 | 模型数 | 说明 |
 | --- | --- | --- |
+| 七牛云 AI | 93 | 聚合平台，价格按元/千 tokens 公示并折算；含闲时（18:00–次日 08:00）价、批量推理与长度分档，数据由抓取脚本生成 |
 | 硅基流动 SiliconCloud | 69 | 聚合平台，价格页按厂商折叠、含 2:00–8:00 错峰价，数据由抓取脚本生成 |
 | PPIO 派欧云 | 57 | 开源模型聚合平台，￥/百万 tokens，缓存写入单独计价，数据由抓取脚本生成 |
 | 阿里云百炼 · 千问 | 51 | 通义千问官方平台，按单次请求输入长度分档，只收录「全球」地域，数据由抓取脚本生成 |
+| 优刻得 UCloud | 50 | 旗下优云智算 ModelVerse，按量后付费，按单次请求输入长度分档，数据由抓取脚本生成 |
 | 讯飞星火 | 37 | 讯飞星辰 MaaS 推理定价，含 Spark X2 系列与托管的 GLM / Kimi / DeepSeek，数据由抓取脚本生成 |
 | 腾讯云 TokenHub | 37 | 腾讯云 MaaS 聚合平台，一个 OpenAI 兼容端点调多家模型；广州地域刊例价，DeepSeek 分峰谷，数据由抓取脚本生成 |
 | 京东云 JoyBuilder | 37 | 京东云模型开发平台 2.0，官方价按元/千 token 公示，此处统一折算；含第三方供给模型，数据由抓取脚本生成 |
@@ -25,6 +27,7 @@
 | 百度千帆 · 文心 | 18 | ERNIE 系列 + 托管的 GLM / Kimi / Qwen3.5，官方按元/千 tokens 公示，数据由抓取脚本生成 |
 | 火山方舟 · 豆包 | 17 | 豆包 Seed 系列 + 托管的 GLM / Kimi / DeepSeek，含缓存存储费说明，数据由抓取脚本生成 |
 | 百川智能 | 12 | Baichuan-M / Baichuan4 / 3 / 2 系列，部分模型输入输出合并计价，数据由抓取脚本生成 |
+| 国家超算互联网 | 11 | 国家级算力平台，价格按元/百万 tokens 原价公示，部分模型标注限时优惠，数据由抓取脚本生成 |
 | 商汤日日新 | 8 | SenseNova V6 / V6.5 与 SenseChat 系列，元/千 tokens 折算，数据由抓取脚本生成 |
 | 阶跃星辰 | 11 | Step 系列 + 语音模型，缓存命中价约为输入价 1/10，数据由抓取脚本生成 |
 | 腾讯混元 | 7 | 刊例价，HY 2.0 按 32K / 128K 分档；官方价格表为图片，暂为手工维护 |
@@ -268,6 +271,9 @@ npm run data:xfyun                   # 只抓讯飞星辰 MaaS（纯 fetch）
 npm run data:sensenova               # 只抓商汤日日新（纯 fetch）
 npm run data:ppio                    # 只抓 PPIO 派欧云（纯 fetch）
 npm run data:mimo                    # 只抓小米 MiMo（需要本机 Edge / Chrome）
+npm run data:qiniu                   # 只抓七牛云 AI 大模型广场（纯 fetch）
+npm run data:ucloud                  # 只抓优刻得优云智算 ModelVerse（纯 fetch）
+npm run data:scnet                   # 只抓国家超算互联网模型计费表（纯 fetch）
 npm run data:aa                      # 只刷 AA 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
@@ -303,6 +309,9 @@ npm run data:page -- <url>           # 渲染任意客户端渲染页，导出�
 | `data:sensenova` | 静态 HTML 表格 | 元/千 tokens 折算；表头只有「计费项」，按数据行识别输入 / 输出列 |
 | `data:ppio` | 静态 HTML 表格 | 取第一个 ￥ 价；多阶梯进 `tiers`，向量模型表只有一列价格 |
 | `data:mimo` | 无头浏览器渲染 | 复用 `grab.mjs --json`；只取人民币表，实时推理为基准、批量推理进 `tiers` |
+| `data:qiniu` | Next.js `__NEXT_DATA__` | 直接读页面内嵌的模型 JSON；元/千 tokens ×1000，峰谷价以正常时段为基准、闲时进 `tiers`，批量与长度分档同样进 `tiers` |
+| `data:ucloud` | Nextra 静态表格 | 价格列是自然语言，按「输入 / 输出」逐段配对；`输入<=32k` 这类长度条件解析成 `tiers`，非 token 计费的行跳过 |
+| `data:scnet` | VitePress 静态表格 | 语言模型取输入 / 输出原价列，向量模型只有输入价；OCR 等按次服务不并入 |
 
 腾讯混元的价格表在文档里是图片，Kimi 的表格由前端组件渲染（`.md` 里表格为空），
 两家的 `curl` 与 Markdown 都拿不到价格，因此仍是手工维护；页面改版后重跑脚本或直接改 `pricing.json`。

@@ -10,7 +10,7 @@ import { ModelTable } from './components/ModelTable';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
-import { FilterChip, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
+import { FilterChip, FilledButton, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
 import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey, Vendor } from './types';
 
 /* 非首屏页面按需加载，避免首包带上排行榜与套餐页代码 */
@@ -230,6 +230,9 @@ interface RouteState {
 
 const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'plans', 'settings'];
 
+/** 列表首屏渲染条数，滚动到末尾再按批追加，避免一次性创建上千个节点 */
+const PAGE_SIZE = 48;
+
 /** 从 hash 解析页面名（忽略筛选参数） */
 function parsePage(hash: string): Page {
   const name = hash.replace(/^#\/?/, '').split('?')[0];
@@ -363,12 +366,14 @@ export default function App() {
     INITIAL_ROUTE.compare.length ? INITIAL_ROUTE.compare : settings.compareIds,
   );
   const [catalogView, setCatalogView] = useState<'card' | 'table' | 'icon'>(settings.catalogView);
+  const [renderLimit, setRenderLimit] = useState(PAGE_SIZE);
   const [activeGroup, setActiveGroup] = useState<ModelGroup | null>(null);
   const [routeModel, setRouteModel] = useState<string | null>(INITIAL_ROUTE.model);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [snack, setSnack] = useState<{ id: number; message: string } | null>(null);
   const searchRef = useRef<MdOutlinedTextField | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const lastHashRef = useRef(window.location.hash);
 
   const toast = useCallback((message: string) => {
@@ -590,6 +595,31 @@ export default function App() {
     [views, mergeSame],
   );
 
+  /* 筛选、排序或展示方式变化后回到首批结果 */
+  useEffect(() => {
+    setRenderLimit(PAGE_SIZE);
+  }, [query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, mergeSame, catalogView]);
+
+  const visibleGroups = useMemo(() => groups.slice(0, renderLimit), [groups, renderLimit]);
+  const hasMore = groups.length > visibleGroups.length;
+
+  /* 滚动到列表底部附近时自动追加下一批，按钮作为无 IO 环境的兜底 */
+  useEffect(() => {
+    if (!hasMore) return;
+    const node = loadMoreRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRenderLimit((prev) => prev + PAGE_SIZE);
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, visibleGroups.length]);
+
   /* 深链/分享链接里的 model → 打开对应详情 */
   useEffect(() => {
     if (!ready || !routeModel) return;
@@ -793,7 +823,7 @@ export default function App() {
                     : '国内大模型价格速查'}
             </h1>
             <span>
-              {dataset.models.length} 个模型 · {dataset.vendors.length} 家厂商 · 数据 {formatDateTime(dataset.generatedAt).slice(0, 10)}
+              价格数据更新于 {formatDateTime(dataset.generatedAt).slice(0, 10)} · 每周自动抓取
             </span>
           </div>
           <div className="topbar__actions">
@@ -1055,6 +1085,13 @@ export default function App() {
                       </div>
                     </section>
                   </div>
+
+                  <div className="filter-sidebar__foot">
+                    <span className="filter-sidebar__foot-count">
+                      共 <strong>{groups.length}</strong> 款匹配
+                    </span>
+                    <FilledButton onClick={() => setFilterOpen(false)}>查看结果</FilledButton>
+                  </div>
                 </aside>
 
                 <div className="catalog-main">
@@ -1127,7 +1164,10 @@ export default function App() {
 
               <div className="result-bar result-bar--slim">
                 <span className="result-bar__count">
-                  共 {groups.length} 款{merged && groups.length !== filtered.length ? `（${filtered.length} 个在售条目）` : ''}
+                  共 {groups.length} 款
+                  {merged && groups.length !== filtered.length ? (
+                    <span className="result-bar__sub">（{filtered.length} 个在售条目）</span>
+                  ) : null}
                 </span>
                 {hasFilter ? (
                   <TextButton onClick={resetFilters}>
@@ -1196,7 +1236,7 @@ export default function App() {
                 </div>
               ) : catalogView === 'table' ? (
                 <ModelTable
-                  groups={groups}
+                  groups={visibleGroups}
                   unit={settings.displayUnit}
                   metrics={aaMetrics}
                   compareIds={compareIds}
@@ -1206,10 +1246,10 @@ export default function App() {
                   onToggleCompare={toggleCompare}
                 />
               ) : catalogView === 'icon' ? (
-                <ModelIconGrid groups={groups} unit={settings.displayUnit} onOpen={setActiveGroup} />
+                <ModelIconGrid groups={visibleGroups} unit={settings.displayUnit} onOpen={setActiveGroup} />
               ) : (
                 <div className="grid">
-                  {groups.map((group) => (
+                  {visibleGroups.map((group) => (
                     <ModelCard
                       key={group.key}
                       group={group}
@@ -1227,6 +1267,21 @@ export default function App() {
                   ))}
                 </div>
               )}
+
+              {hasMore ? (
+                <div className="load-more" ref={loadMoreRef}>
+                  <button
+                    type="button"
+                    className="load-more__button"
+                    onClick={() => setRenderLimit((prev) => prev + PAGE_SIZE)}
+                  >
+                    加载更多
+                  </button>
+                  <span className="load-more__hint">
+                    已显示 {visibleGroups.length} / {groups.length} 款
+                  </span>
+                </div>
+              ) : null}
                 </div>
               </div>
             </>

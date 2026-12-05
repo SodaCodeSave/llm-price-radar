@@ -62,6 +62,13 @@ export function ModelCard({
   const outputPct = barWidth(model.outputPerM, minOutput, maxOutput);
   const params = model.aiMeta?.params;
   const sizeLabel = params?.totalB ? `${params.totalB}B` : null;
+  /* 卡片标题已展示模型名，model id 与标题一致时不再重复占一行 */
+  const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const modelId = model.modelId?.trim() ?? '';
+  const showModelId =
+    modelId !== '' &&
+    normalizeName(modelId) !== normalizeName(group.label) &&
+    normalizeName(modelId) !== normalizeName(model.name ?? '');
 
   return (
     <article
@@ -102,9 +109,11 @@ export function ModelCard({
                 </>
               ) : null}
             </div>
-            <div className="card__meta">
-              <span className="card__modelid">{model.modelId}</span>
-            </div>
+            {showModelId ? (
+              <div className="card__meta">
+                <span className="card__modelid">{modelId}</span>
+              </div>
+            ) : null}
           </div>
           <div className="card__actions">
             <button
@@ -120,9 +129,6 @@ export function ModelCard({
             >
               <Icon name={inCompare ? 'check' : 'plus'} size={14} className="ic--sm" />
             </button>
-            <span className="card__chevron" aria-hidden="true">
-              <Icon name="chevron-right" size={20} className="ic--20" />
-            </span>
           </div>
         </div>
 
@@ -168,6 +174,21 @@ export function ModelCard({
             </div>
           </div>
         </div>
+
+        {!isFree && (model.blendedPerM !== null || model.cachedPerM !== null) ? (
+          <div className="card__extras">
+            {model.blendedPerM !== null ? (
+              <span className="card__extra" title="按输入 3 : 输出 1 加权折算的综合价">
+                综合 <strong>{formatPrice(fromPerMillion(model.blendedPerM, unit))}</strong> {unitShort}
+              </span>
+            ) : null}
+            {model.cachedPerM !== null ? (
+              <span className="card__extra" title="缓存命中价">
+                缓存 <strong>{formatPrice(fromPerMillion(model.cachedPerM, unit))}</strong> {unitShort}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
 
         {(model.tags?.length ?? 0) > 0 || (model.tiers?.length ?? 0) > 0 || metric || multi || sizeLabel ? (
           <div className="card__tags">

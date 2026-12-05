@@ -20,11 +20,13 @@ import Mistral from '@lobehub/icons/es/Mistral/components/Color';
 import Moonshot from '@lobehub/icons/es/Moonshot/components/Mono';
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
 import Qwen from '@lobehub/icons/es/Qwen/components/Color';
+import Qiniu from '@lobehub/icons/es/Qiniu/components/Color';
 import PPIO from '@lobehub/icons/es/PPIO/components/Color';
 import SenseNova from '@lobehub/icons/es/SenseNova/components/Color';
 import SiliconCloud from '@lobehub/icons/es/SiliconCloud/components/Color';
 import Spark from '@lobehub/icons/es/Spark/components/Color';
 import Stepfun from '@lobehub/icons/es/Stepfun/components/Mono';
+import StateCloud from '@lobehub/icons/es/StateCloud/components/Color';
 import Tencent from '@lobehub/icons/es/Tencent/components/Color';
 import TencentCloud from '@lobehub/icons/es/TencentCloud/components/Color';
 import HuaweiCloud from '@lobehub/icons/es/HuaweiCloud/components/Color';
@@ -88,11 +90,13 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Moonshot,
   OpenAI,
   Qwen,
+  Qiniu,
   PPIO,
   SenseNova,
   SiliconCloud,
   Spark,
   Stepfun,
+  StateCloud,
   Tencent,
   TencentCloud,
   HuaweiCloud,
@@ -103,7 +107,9 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   XiaomiMiMo,
   CommandCode,
   JDCloud: GenericCloud,
-  Tianyi: GenericCloud,
+  Tianyi: StateCloud,
+  UCloud: GenericCloud,
+  SCNet: GenericCloud,
   Unbranded: GenericCloud,
 };
 
@@ -116,7 +122,8 @@ export const BRAND_TINT: Record<string, string> = {
   OpenAI: '#111111',
   OpenCode: '#111111',
   JDCloud: '#e1251b',
-  Tianyi: '#0a6ed1',
+  UCloud: '#0057FF',
+  SCNet: '#1B57C7',
   Unbranded: '#777680',
 };
 
@@ -222,6 +229,17 @@ export const BRAND_ALIASES: Record<string, string> = {
   ppio: 'PPIO',
   派欧: 'PPIO',
   派欧云: 'PPIO',
+  qiniu: 'Qiniu',
+  七牛: 'Qiniu',
+  七牛云: 'Qiniu',
+  ucloud: 'UCloud',
+  优刻得: 'UCloud',
+  优云智算: 'UCloud',
+  compshare: 'UCloud',
+  scnet: 'SCNet',
+  超算: 'SCNet',
+  超算互联网: 'SCNet',
+  国家超算互联网: 'SCNet',
   未标注: 'Unbranded',
   未知: 'Unbranded',
 };
