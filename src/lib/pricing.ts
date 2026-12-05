@@ -68,22 +68,140 @@ export function formatDateTime(iso: string | null | undefined): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+/** 单个时段区间，单位为当天分钟数 */
+interface TimeWindow {
+  start: number;
+  end: number;
+}
+
+/** 一条分档条件解析出的时段规则 */
+interface TimeRule {
+  windows: TimeWindow[];
+  /** 条件为「上述时段之外」时取反 */
+  invert: boolean;
+  /** 周末全天命中 */
+  weekendAllDay: boolean;
+  /** 法定节假日全天命中 */
+  holidayAllDay: boolean;
+}
+
+/** 中国法定节假日（2026–2027，依据国务院办公厅节假日安排通知） */
+const CN_HOLIDAYS = new Set([
+  '2026-01-01', '2026-01-02', '2026-01-03',
+  '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19',
+  '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
+  '2026-04-04', '2026-04-05', '2026-04-06',
+  '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',
+  '2026-06-19', '2026-06-20', '2026-06-21',
+  '2026-09-25', '2026-09-26', '2026-09-27',
+  '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05', '2026-10-06', '2026-10-07',
+  '2027-01-01', '2027-01-02', '2027-01-03',
+  '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+  '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
+  '2027-04-03', '2027-04-04', '2027-04-05',
+  '2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05',
+  '2027-06-09',
+  '2027-09-15',
+  '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05', '2027-10-06', '2027-10-07',
+]);
+
+/** 调休上班的周末，按工作日计算 */
+const CN_MAKEUP_WORKDAYS = new Set([
+  '2026-01-04', '2026-02-14', '2026-02-28', '2026-05-09', '2026-09-20', '2026-10-10',
+  '2027-01-31', '2027-02-14', '2027-05-08', '2027-09-26', '2027-10-09',
+]);
+
+function localDateKey(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** 把「9点」「2点～8点」等写法统一成时钟格式 */
+function normalizeClockText(condition: string): string {
+  return condition
+    .replace(/：/g, ':')
+    .replace(/(\d{1,2})\s*[点時时]\s*(?:(\d{1,2})\s*分?)?/g, (_, hour: string, minute?: string) => `${hour}:${minute ?? '00'}`)
+    .replace(/[–—~～−]/g, '-')
+    .replace(/次日/g, '');
+}
+
+/** 解析分档条件中的时段；纯长度/批量档位返回 null */
+function parseTimeRule(condition: string): TimeRule | null {
+  if (!condition) return null;
+  const text = normalizeClockText(condition);
+  const marks = [...text.matchAll(/(\d{1,2}):(\d{2})/g)]
+    .map((match) => Number(match[1]) * 60 + Number(match[2]))
+    .filter((minutes) => minutes >= 0 && minutes < 24 * 60);
+  if (marks.length < 2) return null;
+  const windows: TimeWindow[] = [];
+  for (let index = 0; index + 1 < marks.length; index += 2) {
+    windows.push({ start: marks[index], end: marks[index + 1] });
+  }
+  return {
+    windows,
+    invert: /之外|以外/.test(condition),
+    weekendAllDay: /周末全天/.test(condition),
+    holidayAllDay: /法定节假日|节假日/.test(condition),
+  };
+}
+
+function inWindow(minutes: number, window: TimeWindow): boolean {
+  if (window.start === window.end) return true;
+  return window.start < window.end
+    ? minutes >= window.start && minutes < window.end
+    : minutes >= window.start || minutes < window.end;
+}
+
+function timeRuleMatches(rule: TimeRule, now: Date): boolean {
+  const key = localDateKey(now);
+  const holiday = CN_HOLIDAYS.has(key);
+  const makeupWorkday = CN_MAKEUP_WORKDAYS.has(key);
+  if (rule.holidayAllDay && holiday) return true;
+  const weekend = now.getDay() === 0 || now.getDay() === 6;
+  if (rule.weekendAllDay && weekend && !makeupWorkday) return true;
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const inside = rule.windows.some((window) => inWindow(minutes, window));
+  return rule.invert ? !inside : inside;
+}
+
+/** 是否为按时段计费的分档 */
+export function isTimeTier(tier: PriceTier): boolean {
+  return parseTimeRule(tier.condition) !== null;
+}
+
+/** 条目是否包含按时段计费的分档 */
+export function hasTimeTier(view: { tiers?: PriceTier[] }): boolean {
+  return Boolean(view.tiers?.some(isTimeTier));
+}
+
+/** 当前时刻命中的时间分档 */
+function pickActiveTier(tiers: PriceTier[] | undefined, now: Date): PriceTier | null {
+  for (const tier of tiers ?? []) {
+    const rule = parseTimeRule(tier.condition);
+    if (rule && timeRuleMatches(rule, now)) return tier;
+  }
+  return null;
+}
+
 /** 计算加权综合成本，用于「性价比」排序（输入:输出 按 3:1 估算） */
 export function blendedCost(inputPerM: number | null, outputPerM: number | null): number | null {
   if (inputPerM === null && outputPerM === null) return null;
   return (inputPerM ?? 0) * 0.75 + (outputPerM ?? 0) * 0.25;
 }
 
-/** 数据集 -> 含厂商信息的视图模型 */
-export function buildViews(dataset: PricingDataset): ModelView[] {
+/** 数据集 -> 含厂商信息的视图模型（价格按 now 所在时段取值） */
+export function buildViews(dataset: PricingDataset, now: Date = new Date()): ModelView[] {
   const vendorMap = new Map<string, Vendor>(dataset.vendors.map((v) => [v.id, v]));
   const views: ModelView[] = [];
   for (const model of dataset.models) {
     const vendor = vendorMap.get(model.vendorId);
     if (!vendor) continue;
-    const inputPerM = model.free ? 0 : toPerMillion(model.input, model.unit);
-    const outputPerM = model.free ? 0 : toPerMillion(model.output, model.unit);
-    const cachedPerM = model.free ? 0 : toPerMillion(model.cachedInput ?? null, model.unit);
+    const activeTier = pickActiveTier(model.tiers, now);
+    const inputPerM = model.free ? 0 : toPerMillion(activeTier?.input ?? model.input, activeTier?.unit ?? model.unit);
+    const outputPerM = model.free ? 0 : toPerMillion(activeTier?.output ?? model.output, activeTier?.unit ?? model.unit);
+    const cachedPerM = model.free
+      ? 0
+      : toPerMillion(activeTier?.cachedInput ?? model.cachedInput ?? null, activeTier?.unit ?? model.unit);
     const { displayName, variants } = splitVariantName(model.name);
     views.push({
       ...model,
@@ -96,6 +214,7 @@ export function buildViews(dataset: PricingDataset): ModelView[] {
       sourceUrl: model.sourceUrl ?? vendor.pricingUrl,
       displayName,
       variants,
+      activeTier,
     });
   }
   return views;

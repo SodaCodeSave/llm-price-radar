@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TonalButton } from '../ui/md';
@@ -7,9 +7,12 @@ import {
   formatDateTime,
   formatPrice,
   fromPerMillion,
+  hasTimeTier,
   isLowestBlended,
   isOfficialSupplier,
+  isTimeTier,
   tierPerM,
+  toPerMillion,
   unitLabel,
 } from '../lib/pricing';
 import type { AiMeta, DisplayUnit, MetaConfidence, ModelGroup } from '../types';
@@ -82,9 +85,15 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
   onCloseRef.current = onClose;
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [expandedEntryId, setExpandedEntryId] = useState<string | null>(null);
 
   if (group) lastRef.current = group;
   const shown = group ?? lastRef.current;
+
+  /* 切换模型时收起时段明细 */
+  useEffect(() => {
+    setExpandedEntryId(null);
+  }, [shown?.key]);
 
   useEffect(() => {
     if (group) {
@@ -141,12 +150,25 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
   const model = shown.display;
   const official = isOfficialSupplier(model);
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
+  const timePriced = hasTimeTier(model);
+  const standardInput = model.free ? 0 : toPerMillion(model.input, model.unit);
+  const standardOutput = model.free ? 0 : toPerMillion(model.output, model.unit);
   const rows = [
-    ...(model.tiers?.length ? [{ condition: '标准价', input: model.inputPerM, output: model.outputPerM }] : []),
+    ...(model.tiers?.length
+      ? [
+          {
+            condition: '标准价',
+            input: standardInput,
+            output: standardOutput,
+            active: timePriced && model.activeTier === null,
+          },
+        ]
+      : []),
     ...(model.tiers ?? []).map((tier) => ({
       condition: tier.condition,
       input: tierPerM(tier, 'input'),
       output: tierPerM(tier, 'output'),
+      active: tier === model.activeTier,
     })),
   ];
 
@@ -238,6 +260,13 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
             ) : null}
           </div>
 
+          {model.activeTier ? (
+            <div className="sheet__unit sheet__unit--period">
+              <Icon name="info" size={13} className="ic--sm" />
+              当前处于{model.activeTier.condition}，以上价格按该时段单价显示
+            </div>
+          ) : null}
+
           {comparable ? (
             <>
               <div className="section-label">
@@ -257,33 +286,125 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
                 <tbody>
                   {compareEntries.map((entry) => {
                     const lowest = isLowestBlended(entry, compareEntries);
+                    const expandable = hasTimeTier(entry);
+                    const expanded = expandable && expandedEntryId === entry.id;
                     return (
-                      <tr key={entry.id} className={lowest ? 'is-lowest' : undefined}>
-                        <td>
-                          <span className="compare-platform">
-                            <BrandIcon
-                              name={entry.vendor.name}
-                              icon={entry.vendor.icon}
-                              size={16}
-                              fallbackColor={entry.vendor.color}
-                              fallbackLabel={entry.vendor.shortName}
-                            />
-                            {entry.vendor.name}
-                            {isOfficialSupplier(entry) ? (
-                              <span className="compare-tag compare-tag--official">官方</span>
-                            ) : null}
-                            {entry.variants.map((variant) => (
-                              <span key={variant} className="compare-tag compare-tag--variant">
-                                {variant}
-                              </span>
-                            ))}
-                            {lowest ? <span className="compare-tag">最低</span> : null}
-                          </span>
-                        </td>
-                        <td>{price(entry.inputPerM)}</td>
-                        <td>{price(entry.outputPerM)}</td>
-                        <td>{price(entry.blendedPerM)}</td>
-                      </tr>
+                      <Fragment key={entry.id}>
+                        <tr
+                          className={[
+                            lowest ? 'is-lowest' : '',
+                            expandable ? 'is-clickable' : '',
+                            expanded ? 'is-expanded' : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ') || undefined}
+                          tabIndex={expandable ? 0 : undefined}
+                          aria-expanded={expandable ? expanded : undefined}
+                          title={expandable ? '点击查看峰谷时段与单价' : undefined}
+                          onClick={expandable ? () => setExpandedEntryId(expanded ? null : entry.id) : undefined}
+                          onKeyDown={
+                            expandable
+                              ? (event) => {
+                                  if (event.target !== event.currentTarget) return;
+                                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                                  event.preventDefault();
+                                  setExpandedEntryId(expanded ? null : entry.id);
+                                }
+                              : undefined
+                          }
+                        >
+                          <td>
+                            <span className="compare-platform">
+                              <a
+                                className="compare-vendor-link"
+                                href={entry.vendor.homepage}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                title={`打开 ${entry.vendor.name} 官网`}
+                                onClick={(event) => event.stopPropagation()}
+                              >
+                                <BrandIcon
+                                  name={entry.vendor.name}
+                                  icon={entry.vendor.icon}
+                                  size={16}
+                                  fallbackColor={entry.vendor.color}
+                                  fallbackLabel={entry.vendor.shortName}
+                                />
+                                {entry.vendor.name}
+                                <Icon name="external" size={11} className="ic--sm compare-vendor-link__icon" />
+                              </a>
+                              {isOfficialSupplier(entry) ? (
+                                <span className="compare-tag compare-tag--official">官方</span>
+                              ) : null}
+                              {entry.variants.map((variant) => (
+                                <span key={variant} className="compare-tag compare-tag--variant">
+                                  {variant}
+                                </span>
+                              ))}
+                              {expandable ? <span className="compare-tag compare-tag--period">峰谷计价</span> : null}
+                              {lowest ? <span className="compare-tag">最低</span> : null}
+                              {expandable ? (
+                                <Icon
+                                  name="chevron-down"
+                                  size={12}
+                                  className={`ic--sm compare-caret ${expanded ? 'compare-caret--open' : ''}`}
+                                />
+                              ) : null}
+                            </span>
+                          </td>
+                          <td>{price(entry.inputPerM)}</td>
+                          <td>{price(entry.outputPerM)}</td>
+                          <td>{price(entry.blendedPerM)}</td>
+                        </tr>
+                        {expanded ? (
+                          <tr className="period-row">
+                            <td colSpan={4}>
+                              <div className="period-detail">
+                                <div className="period-detail__head">
+                                  <span>{entry.vendor.name} · 峰谷计价</span>
+                                  <span className="period-detail__note">按请求完成时间所在时段计费</span>
+                                </div>
+                                <table className="detail-table">
+                                  <thead>
+                                    <tr>
+                                      <th>时段</th>
+                                      <th>输入</th>
+                                      <th>输出</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr className={entry.activeTier ? undefined : 'is-current'}>
+                                      <td>
+                                        标准价
+                                        {entry.activeTier ? null : (
+                                          <span className="compare-tag compare-tag--current">当前</span>
+                                        )}
+                                      </td>
+                                      <td>{price(toPerMillion(entry.input, entry.unit))}</td>
+                                      <td>{price(toPerMillion(entry.output, entry.unit))}</td>
+                                    </tr>
+                                    {(entry.tiers ?? []).filter(isTimeTier).map((tier) => (
+                                      <tr
+                                        key={tier.condition}
+                                        className={tier === entry.activeTier ? 'is-current' : undefined}
+                                      >
+                                        <td>
+                                          {tier.condition}
+                                          {tier === entry.activeTier ? (
+                                            <span className="compare-tag compare-tag--current">当前</span>
+                                          ) : null}
+                                        </td>
+                                        <td>{price(tierPerM(tier, 'input'))}</td>
+                                        <td>{price(tierPerM(tier, 'output'))}</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </td>
+                          </tr>
+                        ) : null}
+                      </Fragment>
                     );
                   })}
                 </tbody>
@@ -310,8 +431,11 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
                 </thead>
                 <tbody>
                   {rows.map((row) => (
-                    <tr key={row.condition}>
-                      <td>{row.condition}</td>
+                    <tr key={row.condition} className={row.active ? 'is-current' : undefined}>
+                      <td>
+                        {row.condition}
+                        {row.active ? <span className="compare-tag compare-tag--current">当前</span> : null}
+                      </td>
                       <td>{price(row.input)}</td>
                       <td>{price(row.output)}</td>
                     </tr>

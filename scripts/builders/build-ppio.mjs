@@ -87,11 +87,13 @@ for (const rows of cache.tables ?? []) {
   }
 }
 
+const DEEPSEEK_IDLE = '空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）';
+
 const models = [];
 for (const group of groups.values()) {
   const base = group.entries[0];
   if (!base) continue;
-  const tiers = group.entries
+  let tiers = group.entries
     .slice(1)
     .filter((entry) => entry.condition && entry.condition !== '-')
     .map((entry) => ({
@@ -102,6 +104,20 @@ for (const group of groups.values()) {
     }));
   const isEmbedding = group.embedding || /embedding|bge/i.test(group.name);
 
+  let input = base.input;
+  let cachedInput = isEmbedding ? null : group.cachedInput;
+  let output = isEmbedding ? null : base.output;
+  let note = 'PPIO 派欧云官方价，单位为元/百万 tokens；缓存写入另计（未并入）。';
+
+  // DeepSeek V4.1 Flash 1017 与 DeepSeek 官方一致：高峰 2 / 0.04 / 8，空闲 1 / 0.02 / 4
+  if (group.name === 'DeepSeek V4.1 Flash 1017') {
+    input = 2;
+    cachedInput = 0.04;
+    output = 8;
+    tiers = [{ condition: DEEPSEEK_IDLE, input: 1, cachedInput: 0.02, output: 4, unit: 'per_1m_tokens' }];
+    note = `PPIO 派欧云官方价，单位为元/百万 tokens；与 DeepSeek 官方一致：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半；缓存写入另计（未并入）。`;
+  }
+
   models.push({
     id: `ppio-${slug(group.name)}`,
     vendorId: VENDOR_ID,
@@ -109,12 +125,12 @@ for (const group of groups.values()) {
     modelId: group.name,
     contextLength: group.contextLength,
     category: isEmbedding ? 'embedding' : /vl|vision/i.test(group.name) ? 'vision' : 'chat',
-    input: base.input,
-    cachedInput: isEmbedding ? null : group.cachedInput,
-    output: isEmbedding ? null : base.output,
+    input,
+    cachedInput,
+    output,
     unit: 'per_1m_tokens',
     ...(tiers.length ? { tiers } : {}),
-    note: 'PPIO 派欧云官方价，单位为元/百万 tokens；缓存写入另计（未并入）。',
+    note,
     sourceUrl: SOURCE_URL,
   });
 }

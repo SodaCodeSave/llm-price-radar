@@ -94,6 +94,8 @@ export interface ModelView extends ModelEntry {
   displayName: string;
   /** 从名称中剥离的版本描述，如「经济版」「原厂直供」 */
   variants: string[];
+  /** 当前时段命中的时间分档，未命中时为 null */
+  activeTier: PriceTier | null;
 }
 
 /** 跨平台合并后的同款模型分组 */

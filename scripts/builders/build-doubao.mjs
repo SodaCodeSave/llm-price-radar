@@ -95,7 +95,9 @@ for (const group of groups) {
   if (peak) rows = [peak, ...rows.filter((row) => !/高峰/.test(row.condition))];
   const base = rows[0];
   const tiers = rows.slice(1).map((row) => ({
-    condition: row.condition || '其它档位',
+    condition: /空闲/.test(row.condition)
+      ? '空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）'
+      : row.condition || '其它档位',
     input: row.input,
     cachedInput: row.cachedInput,
     output: row.output,

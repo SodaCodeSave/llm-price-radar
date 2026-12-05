@@ -1842,6 +1842,34 @@ button.tag:hover {
   font-weight: 500;
 }
 
+/* 平台名可点击跳转官网，点击不触发整行的时段展开 */
+.compare-vendor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.compare-vendor-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.compare-vendor-link__icon {
+  opacity: 0.5;
+}
+
+.compare-vendor-link:hover .compare-vendor-link__icon {
+  opacity: 1;
+}
+
+.compare-vendor-link:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .compare-tag {
   padding: 0 5px;
   border-radius: 999px;
@@ -1856,6 +1884,91 @@ button.tag:hover {
 .compare-tag--variant {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
+}
+
+.compare-tag--period {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-tertiary) 78%, var(--md-sys-color-on-surface));
+}
+
+.compare-tag--current {
+  margin-left: 6px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* 峰谷计价：整行可点击展开时段明细 */
+.compare-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.compare-table tbody tr.is-clickable:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+}
+
+.compare-table tbody tr.is-expanded {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+}
+
+.compare-caret {
+  opacity: 0.65;
+  transition: transform 160ms ease;
+}
+
+.compare-caret--open {
+  transform: rotate(180deg);
+}
+
+.period-detail {
+  margin-top: 10px;
+  padding: 10px 12px 4px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.period-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.period-detail__note {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* 时段明细紧跟在被点击的平台行下方，跨整行展开 */
+.compare-table tbody tr.period-row td,
+.compare-table tbody tr.period-row td:first-child {
+  width: auto;
+  padding: 0 0 12px;
+  text-align: left;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.compare-table tbody tr.period-row .period-detail {
+  margin-top: 0;
+}
+
+.detail-table tbody tr.is-current {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+.detail-table tbody tr.is-current td {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.sheet__unit--period {
+  color: color-mix(in srgb, var(--md-sys-color-tertiary) 80%, var(--md-sys-color-on-surface));
 }
 
 /* 窄屏下允许卡片内部文本收缩，避免长 model id 撑开卡片 */

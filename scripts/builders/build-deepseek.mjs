@@ -74,7 +74,7 @@ modelIds.forEach((modelId, index) => {
   const tiers = [];
   if (idle !== undefined && idle !== null) {
     tiers.push({
-      condition: '空闲时段（北京时间 00:30–08:30）',
+      condition: '空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）',
       input: idle,
       cachedInput: cached['空闲时段'] ?? null,
       output: output['空闲时段'] ?? output['高峰时段'] ?? null,
@@ -94,7 +94,7 @@ modelIds.forEach((modelId, index) => {
     output: output['高峰时段'] ?? null,
     unit: 'per_1m_tokens',
     tags: contextLength ? ['1M 上下文'] : undefined,
-    note: '官方直营，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。',
+    note: '官方直营，区分高峰 / 空闲时段单价：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半。',
     sourceUrl: SOURCE_URL,
     ...(tiers.length ? { tiers } : {}),
   });

@@ -61,7 +61,7 @@ function originOf(name) {
 function conditionOf(row) {
   const period = row[3] ?? '';
   const token = row[2] ?? '';
-  if (/空闲/.test(period)) return '空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）';
+  if (/空闲/.test(period)) return '空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）';
   if (/高峰/.test(period)) return '高峰时段';
   if (token && token !== '-') return token;
   return '其它档位';

@@ -12,7 +12,7 @@
       "pricingUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "apiKeysUrl": "https://platform.deepseek.com/api_keys",
       "keyHint": "sk-...",
-      "note": "官方直营 API，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。",
+      "note": "官方直营 API，区分高峰 / 空闲时段单价：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半。",
       "icon": "DeepSeek",
       "badge": "官方直营"
     },
@@ -268,13 +268,13 @@
         "深度思考",
         "长上下文"
       ],
-      "note": "官方直营，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。",
+      "note": "官方直营，区分高峰 / 空闲时段单价：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半。",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "tiers": [
         {
-          "condition": "空闲时段（北京时间 00:30–08:30）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
-          "cachedInput": null,
+          "cachedInput": 0.02,
           "output": 4,
           "unit": "per_1m_tokens"
         }
@@ -345,13 +345,13 @@
         "MoE",
         "Function Call"
       ],
-      "note": "官方直营，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。",
+      "note": "官方直营，区分高峰 / 空闲时段单价：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半。",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "tiers": [
         {
-          "condition": "空闲时段（北京时间 00:30–08:30）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 4.5,
-          "cachedInput": null,
+          "cachedInput": 0.15,
           "output": 13.5,
           "unit": "per_1m_tokens"
         }
@@ -2646,7 +2646,7 @@
       "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "tiers": [
         {
-          "condition": "空闲时段",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -9861,7 +9861,7 @@
       "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -9933,7 +9933,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -10004,7 +10004,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 4.5,
           "cachedInput": 0.15,
           "output": 13.5,
@@ -10081,7 +10081,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -10155,7 +10155,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 4.5,
           "cachedInput": 0.15,
           "output": 13.5,
@@ -10232,7 +10232,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -10313,7 +10313,7 @@
       "updatedAt": "2026-12-05",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 1,
           "cachedInput": 0.02,
           "output": 4,
@@ -26739,7 +26739,7 @@
       "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "tiers": [
         {
-          "condition": "空闲时段",
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
           "input": 0.8,
           "cachedInput": 0.016,
           "output": 3.2,
@@ -26992,11 +26992,20 @@
       "modelId": "DeepSeek V4.1 Flash 1017",
       "contextLength": 1000000,
       "category": "chat",
-      "input": 1,
-      "cachedInput": 0.02,
-      "output": 4,
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
       "unit": "per_1m_tokens",
-      "note": "PPIO 派欧云官方价，单位为元/百万 tokens；缓存写入另计（未并入）。",
+      "note": "PPIO 派欧云官方价，单位为元/百万 tokens；与 DeepSeek 官方一致：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半；缓存写入另计（未并入）。",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天，法定节假日全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ],
       "sourceUrl": "https://ppio.com/pricing",
       "updatedAt": "2026-12-05",
       "aiMeta": {

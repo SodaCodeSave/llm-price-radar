@@ -17,17 +17,24 @@ export function useAppState() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [dataset] = useState<PricingDataset>(DATASET);
   const [aa] = useState<AADataset>(AA_SNAPSHOT);
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
     saveSettings(settings);
   }, [settings]);
+
+  /* 时段价按分钟刷新，跨过高峰 / 空闲边界时自动切换展示价 */
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const patchSettings = useMemo(
     () => (patch: Partial<AppSettings>) => setSettings((prev) => ({ ...prev, ...patch })),
     [],
   );
 
-  const views = useMemo(() => buildViews(dataset), [dataset]);
+  const views = useMemo(() => buildViews(dataset, now), [dataset, now]);
 
   const aaMetrics = useMemo(
     () => buildMetrics(aa.models, views, settings.usdCnyRate),
