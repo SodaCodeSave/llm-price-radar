@@ -74,15 +74,6 @@ export function blendedCost(inputPerM: number | null, outputPerM: number | null)
   return (inputPerM ?? 0) * 0.75 + (outputPerM ?? 0) * 0.25;
 }
 
-/** 校验远端数据集结构，避免脏数据污染界面 */
-export function isValidDataset(value: unknown): value is PricingDataset {
-  if (!value || typeof value !== 'object') return false;
-  const data = value as Partial<PricingDataset>;
-  if (!Array.isArray(data.vendors) || !Array.isArray(data.models)) return false;
-  if (data.vendors.length === 0 || data.models.length === 0) return false;
-  return data.vendors.every((v) => !!v && typeof v.id === 'string' && typeof v.name === 'string');
-}
-
 /** 数据集 -> 含厂商信息的视图模型 */
 export function buildViews(dataset: PricingDataset): ModelView[] {
   const vendorMap = new Map<string, Vendor>(dataset.vendors.map((v) => [v.id, v]));

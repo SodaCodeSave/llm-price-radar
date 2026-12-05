@@ -43,6 +43,8 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
       style={{ ['--vendor' as string]: model.vendor.color }}
       onClick={() => onOpen(group)}
       onKeyDown={(event: KeyboardEvent) => {
+        // 标签按钮和来源链接的按键会冒泡到这里，不拦会让一次回车同时触发两件事
+        if (event.target !== event.currentTarget) return;
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           onOpen(group);

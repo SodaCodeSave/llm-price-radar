@@ -1,7 +1,8 @@
-import type { DisplayUnit, RefreshInterval, ThemeMode } from '../types';
+import type { DisplayUnit, ThemeMode } from '../types';
 
 export const STORAGE_KEYS = {
   settings: 'llmradar.settings.v1',
+  /** 以下为旧版本遗留键，只在「清空本地数据」时一并删除 */
   dataset: 'llmradar.dataset.v1',
   sync: 'llmradar.sync.v1',
   aa: 'llmradar.aa.v1',
@@ -11,13 +12,7 @@ export const STORAGE_KEYS = {
 export interface AppSettings {
   theme: ThemeMode;
   displayUnit: DisplayUnit;
-  refreshInterval: RefreshInterval;
-  autoRefreshOnStart: boolean;
-  dataSourceUrl: string;
   vendorFilter: string[];
-  apiKeys: Record<string, string>;
-  /** Artificial Analysis API Key，用于实时拉取排行榜 */
-  aaApiKey: string;
   /** 人民币兑美元汇率，用于跨币种比较 */
   usdCnyRate: number;
 }
@@ -25,12 +20,7 @@ export interface AppSettings {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   displayUnit: 'per_1m_tokens',
-  refreshInterval: 'off',
-  autoRefreshOnStart: false,
-  dataSourceUrl: './data/pricing.json',
   vendorFilter: [],
-  apiKeys: {},
-  aaApiKey: '',
   usdCnyRate: 7.2,
 };
 
@@ -63,30 +53,17 @@ function remove(key: string): void {
 export function loadSettings(): AppSettings {
   const stored = read<Partial<AppSettings>>(STORAGE_KEYS.settings);
   if (!stored) return { ...DEFAULT_SETTINGS };
+  // 显式挑字段：旧版本写入的 apiKeys / aaApiKey / dataSourceUrl 等不再带进来
   return {
-    ...DEFAULT_SETTINGS,
-    ...stored,
-    apiKeys: { ...(stored.apiKeys ?? {}) },
-    aaApiKey: stored.aaApiKey ?? '',
-    usdCnyRate: Number(stored.usdCnyRate) > 0 ? Number(stored.usdCnyRate) : DEFAULT_SETTINGS.usdCnyRate,
+    theme: stored.theme ?? DEFAULT_SETTINGS.theme,
+    displayUnit: stored.displayUnit ?? DEFAULT_SETTINGS.displayUnit,
     vendorFilter: Array.isArray(stored.vendorFilter) ? stored.vendorFilter : [],
+    usdCnyRate: Number(stored.usdCnyRate) > 0 ? Number(stored.usdCnyRate) : DEFAULT_SETTINGS.usdCnyRate,
   };
 }
 
 export function saveSettings(settings: AppSettings): void {
   write(STORAGE_KEYS.settings, settings);
-}
-
-export function loadCachedDataset<T>(): { dataset: T; cachedAt: string } | null {
-  const stored = read<{ dataset: T; cachedAt: string }>(STORAGE_KEYS.dataset);
-  if (!stored || !stored.dataset) return null;
-  return stored;
-}
-
-export function saveCachedDataset<T>(dataset: T): string {
-  const cachedAt = new Date().toISOString();
-  write(STORAGE_KEYS.dataset, { dataset, cachedAt });
-  return cachedAt;
 }
 
 export function clearLocalData(): void {
@@ -95,16 +72,4 @@ export function clearLocalData(): void {
   remove(STORAGE_KEYS.aaDataset);
   remove(STORAGE_KEYS.sync);
   remove(STORAGE_KEYS.settings);
-}
-
-export function loadCachedAA<T>(): { dataset: T; cachedAt: string } | null {
-  const stored = read<{ dataset: T; cachedAt: string }>(STORAGE_KEYS.aaDataset);
-  if (!stored || !stored.dataset) return null;
-  return stored;
-}
-
-export function saveCachedAA<T>(dataset: T): string {
-  const cachedAt = new Date().toISOString();
-  write(STORAGE_KEYS.aaDataset, { dataset, cachedAt });
-  return cachedAt;
 }

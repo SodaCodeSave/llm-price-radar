@@ -1,17 +1,31 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js';
 import { BrandIcon } from './components/BrandIcon';
 import { Icon } from './components/Icons';
 import { ModelCard } from './components/ModelCard';
 import { ModelSheet } from './components/ModelSheet';
-import { LeaderboardPage } from './components/LeaderboardPage';
-import { PlansPage } from './components/PlansPage';
-import { SettingsPage } from './components/SettingsPage';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
 import { FilterChip, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
 import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey, Vendor } from './types';
+
+/* 非首屏页面按需加载，避免首包带上排行榜与套餐页代码 */
+const LeaderboardPage = lazy(() =>
+  import('./components/LeaderboardPage').then((module) => ({ default: module.LeaderboardPage })),
+);
+const PlansPage = lazy(() =>
+  import('./components/PlansPage').then((module) => ({ default: module.PlansPage })),
+);
+const SettingsPage = lazy(() =>
+  import('./components/SettingsPage').then((module) => ({ default: module.SettingsPage })),
+);
+
+const PAGE_FALLBACK = (
+  <div className="page-head">
+    <p>加载中…</p>
+  </div>
+);
 
 type Page = 'pricing' | 'leaderboard' | 'plans' | 'settings';
 
@@ -155,6 +169,70 @@ function matchTagGroup(view: ModelView, value: string): boolean {
   return tags.some((tag) => group.keywords.some((keyword) => tag.includes(keyword.toLowerCase())));
 }
 
+interface RouteState {
+  page: Page;
+  hasQuery: boolean;
+  query: string;
+  vendorFilter: string[];
+  category: ModelCategory | 'all';
+  originFilter: string[];
+  priceBands: string[];
+  sizeBands: string[];
+  tagFilter: string[];
+  sort: SortKey;
+  mergeSame: boolean;
+}
+
+const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'plans', 'settings'];
+
+/** 从 hash 解析页面名（忽略筛选参数） */
+function parsePage(hash: string): Page {
+  const name = hash.replace(/^#\/?/, '').split('?')[0];
+  return PAGE_NAMES.includes(name as Page) ? (name as Page) : 'pricing';
+}
+
+/** 从 hash 还原筛选状态，非法值回落到默认 */
+function readRoute(hash: string): RouteState {
+  const raw = hash.replace(/^#\/?/, '');
+  const qs = raw.split('?')[1] ?? '';
+  const params = new URLSearchParams(qs);
+  const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
+  const category = params.get('cat');
+  const sort = params.get('sort');
+  return {
+    page: parsePage(hash),
+    hasQuery: qs.length > 0,
+    query: params.get('q') ?? '',
+    vendorFilter: list('vendor'),
+    category: CATEGORIES.some((item) => item.value === category) ? (category as ModelCategory | 'all') : 'all',
+    originFilter: list('origin'),
+    priceBands: list('price').filter((value) => PRICE_BANDS.some((band) => band.value === value)),
+    sizeBands: list('size').filter((value) => SIZE_BANDS.some((band) => band.value === value)),
+    tagFilter: list('tag').filter((value) => TAG_GROUPS.some((group) => group.value === value)),
+    sort: SORT_OPTIONS.some((option) => option.value === sort) ? (sort as SortKey) : 'value',
+    mergeSame: params.get('merge') !== '0',
+  };
+}
+
+/** 把筛选状态写回 hash，默认值不落 URL */
+function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
+  if (route.page !== 'pricing') return `#/${route.page}`;
+  const params = new URLSearchParams();
+  if (route.query.trim()) params.set('q', route.query.trim());
+  if (route.vendorFilter.length) params.set('vendor', route.vendorFilter.join(','));
+  if (route.category !== 'all') params.set('cat', route.category);
+  if (route.originFilter.length) params.set('origin', route.originFilter.join(','));
+  if (route.priceBands.length) params.set('price', route.priceBands.join(','));
+  if (route.sizeBands.length) params.set('size', route.sizeBands.join(','));
+  if (route.tagFilter.length) params.set('tag', route.tagFilter.join(','));
+  if (route.sort !== 'value') params.set('sort', route.sort);
+  if (!route.mergeSame) params.set('merge', '0');
+  const qs = params.toString();
+  return qs ? `#/pricing?${qs}` : '#/pricing';
+}
+
+const INITIAL_ROUTE = readRoute(window.location.hash);
+
 /** 模型比较器，供条目排序与分组排序共用 */
 function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<string, AAMetric>): number {
   switch (sort) {
@@ -181,33 +259,41 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
 
 export default function App() {
   const state = useAppState();
-  const { settings, patchSettings, origin, dataset, views, vendorStats, aa, aaMetrics } = state;
+  const { settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
 
-  const pageFromHash = (hash: string): Page =>
-    hash === '#/settings'
-      ? 'settings'
-      : hash === '#/leaderboard'
-        ? 'leaderboard'
-        : hash === '#/plans'
-          ? 'plans'
-          : 'pricing';
-  const [page, setPage] = useState<Page>(() => pageFromHash(window.location.hash));
-  const [query, setQuery] = useState('');
-  const [vendorFilter, setVendorFilter] = useState<string[]>(settings.vendorFilter);
-  const [category, setCategory] = useState<ModelCategory | 'all'>('all');
-  const [originFilter, setOriginFilter] = useState<string[]>([]);
-  const [priceBands, setPriceBands] = useState<string[]>([]);
-  const [sizeBands, setSizeBands] = useState<string[]>([]);
-  const [tagFilter, setTagFilter] = useState<string[]>([]);
+  const [page, setPage] = useState<Page>(INITIAL_ROUTE.page);
+  const [query, setQuery] = useState(INITIAL_ROUTE.query);
+  const [vendorFilter, setVendorFilter] = useState<string[]>(
+    INITIAL_ROUTE.hasQuery ? INITIAL_ROUTE.vendorFilter : settings.vendorFilter,
+  );
+  const [category, setCategory] = useState<ModelCategory | 'all'>(INITIAL_ROUTE.category);
+  const [originFilter, setOriginFilter] = useState<string[]>(INITIAL_ROUTE.originFilter);
+  const [priceBands, setPriceBands] = useState<string[]>(INITIAL_ROUTE.priceBands);
+  const [sizeBands, setSizeBands] = useState<string[]>(INITIAL_ROUTE.sizeBands);
+  const [tagFilter, setTagFilter] = useState<string[]>(INITIAL_ROUTE.tagFilter);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [sort, setSort] = useState<SortKey>('value');
-  const [mergeSame, setMergeSame] = useState(true);
+  const [sort, setSort] = useState<SortKey>(INITIAL_ROUTE.sort);
+  const [mergeSame, setMergeSame] = useState(INITIAL_ROUTE.mergeSame);
   const [activeGroup, setActiveGroup] = useState<ModelGroup | null>(null);
   const [snack, setSnack] = useState<{ id: number; message: string } | null>(null);
   const searchRef = useRef<MdOutlinedTextField | null>(null);
+  const lastHashRef = useRef(window.location.hash);
 
   const toast = useCallback((message: string) => {
     setSnack({ id: Date.now(), message });
+  }, []);
+
+  /* hash -> 筛选状态：后退/前进或手动改地址时还原 */
+  const applyRoute = useCallback((route: RouteState) => {
+    setQuery(route.query);
+    setVendorFilter(route.vendorFilter);
+    setCategory(route.category);
+    setOriginFilter(route.originFilter);
+    setPriceBands(route.priceBands);
+    setSizeBands(route.sizeBands);
+    setTagFilter(route.tagFilter);
+    setSort(route.sort);
+    setMergeSame(route.mergeSame);
   }, []);
 
   /* 主题应用到根节点 */
@@ -228,16 +314,44 @@ export default function App() {
     return () => mq.removeEventListener('change', apply);
   }, [settings.theme]);
 
-  /* 路由 hash 同步 */
+  /* 页面切换压一条历史，筛选变化只替换当前记录，URL 可直接分享 */
   useEffect(() => {
-    window.location.hash = page === 'pricing' ? '#/pricing' : `#/${page}`;
-  }, [page]);
+    const next = buildHash({
+      page,
+      query,
+      vendorFilter,
+      category,
+      originFilter,
+      priceBands,
+      sizeBands,
+      tagFilter,
+      sort,
+      mergeSame,
+    });
+    if (next === window.location.hash) {
+      lastHashRef.current = next;
+      return;
+    }
+    const pageChanged = parsePage(lastHashRef.current) !== page;
+    lastHashRef.current = next;
+    if (pageChanged) {
+      window.location.hash = next;
+    } else {
+      window.history.replaceState(null, '', next);
+    }
+  }, [page, query, vendorFilter, category, originFilter, priceBands, sizeBands, tagFilter, sort, mergeSame]);
 
   useEffect(() => {
-    const onHash = () => setPage(pageFromHash(window.location.hash));
+    const onHash = () => {
+      const route = readRoute(window.location.hash);
+      lastHashRef.current = window.location.hash;
+      setPage(route.page);
+      // 只在回到价格页时还原筛选，离开时保留用户当前的筛选状态
+      if (route.page === 'pricing') applyRoute(route);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  }, [applyRoute]);
 
   /* snackbar 自动消失 */
   useEffect(() => {
@@ -466,33 +580,38 @@ export default function App() {
 
         <div className="content">
           {page === 'leaderboard' ? (
-            <LeaderboardPage
-              aa={aa}
-              aaMetrics={aaMetrics}
-              views={views}
-              onOpenModel={(model) => {
-                const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(model));
-                setActiveGroup(sameKey.length > 1 ? groupViews(sameKey)[0] : singleGroup(model));
-              }}
-            />
+            <Suspense fallback={PAGE_FALLBACK}>
+              <LeaderboardPage
+                aa={aa}
+                aaMetrics={aaMetrics}
+                views={views}
+                onOpenModel={(model) => {
+                  const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(model));
+                  setActiveGroup(sameKey.length > 1 ? groupViews(sameKey)[0] : singleGroup(model));
+                }}
+              />
+            </Suspense>
           ) : page === 'plans' ? (
-            <PlansPage />
+            <Suspense fallback={PAGE_FALLBACK}>
+              <PlansPage />
+            </Suspense>
           ) : page === 'settings' ? (
-            <SettingsPage
-              settings={settings}
-              origin={origin}
-              modelCount={dataset.models.length}
-              vendorCount={dataset.vendors.length}
-              datasetGeneratedAt={dataset.generatedAt}
-              aaModelCount={aa.models.length}
-              aaFetchedAt={aa.fetchedAt}
-              onPatch={patchSettings}
-              onClear={() => {
-                clearLocalData();
-                window.location.reload();
-              }}
-              onToast={toast}
-            />
+            <Suspense fallback={PAGE_FALLBACK}>
+              <SettingsPage
+                settings={settings}
+                modelCount={dataset.models.length}
+                vendorCount={dataset.vendors.length}
+                datasetGeneratedAt={dataset.generatedAt}
+                aaModelCount={aa.models.length}
+                aaFetchedAt={aa.fetchedAt}
+                onPatch={patchSettings}
+                onClear={() => {
+                  clearLocalData();
+                  window.location.reload();
+                }}
+                onToast={toast}
+              />
+            </Suspense>
           ) : (
             <>
               <div className="catalog-layout">

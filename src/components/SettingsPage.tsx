@@ -7,7 +7,6 @@ import type { DisplayUnit, ThemeMode } from '../types';
 
 interface SettingsPageProps {
   settings: AppSettings;
-  origin: 'builtin' | 'cache';
   modelCount: number;
   vendorCount: number;
   datasetGeneratedAt: string;
@@ -18,15 +17,9 @@ interface SettingsPageProps {
   onToast: (message: string) => void;
 }
 
-const ORIGIN_LABEL = {
-  builtin: '站点内置数据',
-  cache: '本地缓存',
-};
-
 /** 公测版：数据随站点一起发布，由 GitHub Actions 定时抓取，本地不再发起任何请求 */
 export function SettingsPage({
   settings,
-  origin,
   modelCount,
   vendorCount,
   datasetGeneratedAt,
@@ -101,11 +94,11 @@ export function SettingsPage({
               {modelCount} 条模型价格 · {vendorCount} 家平台
             </strong>
             <span>
-              当前读取 {ORIGIN_LABEL[origin]}
+              当前读取站点内置数据
               {datasetGeneratedAt ? ` · 数据集生成于 ${formatDateTime(datasetGeneratedAt)}` : ''}
             </span>
             <span>
-              GitHub Actions 每天 03:00（UTC+8）抓取官方定价页与 AA 排行榜，提交后自动重新部署；页面本身是纯静态站点。
+              GitHub Actions 每周一 03:00（UTC+8）抓取官方定价页与 AA 排行榜，提交后自动重新部署；页面本身是纯静态站点。
             </span>
           </div>
         </div>

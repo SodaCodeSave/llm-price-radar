@@ -69,6 +69,8 @@ function hostOf(url: string): string {
 export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
   const lastRef = useRef<ModelGroup | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -88,8 +90,31 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
 
   useEffect(() => {
     if (!group) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), md-filled-button, md-tonal-button, md-icon-button, md-text-button',
+        ) ?? [],
+      ).filter((element) => element.offsetParent !== null);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const list = focusables();
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || active === panelRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('scroll-lock');
@@ -98,8 +123,9 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
       document.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('scroll-lock');
       window.clearTimeout(timer);
+      previous?.focus?.();
     };
-  }, [group, onClose]);
+  }, [group]);
 
   if (!mounted || !shown) return null;
 

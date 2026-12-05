@@ -28,6 +28,9 @@ jobs:
 
       - run: npm ci
 
+      - name: 校验数据
+        run: npm run validate:data
+
       - name: 构建静态站点
         run: npm run build
 

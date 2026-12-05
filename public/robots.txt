@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sodacodesave.github.io/llm-price-radar/sitemap.xml

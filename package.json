@@ -5,19 +5,16 @@
   "type": "module",
   "description": "国内大模型价格速查 - MD3",
   "scripts": {
-    "sync:data": "node scripts/sync-data.mjs",
-    "predev": "npm run sync:data",
     "dev": "vite",
-    "prebuild": "npm run sync:data",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "tauri": "tauri",
-    "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build",
-    "android:init": "tauri android init",
-    "android:dev": "tauri android dev",
-    "android:build": "tauri android build",
-    "icons": "tauri icon scripts/assets/app-icon.png -o src-tauri/icons",
+    "tauri": "npx --yes @tauri-apps/cli@2.13.0",
+    "desktop:dev": "npx --yes @tauri-apps/cli@2.13.0 dev",
+    "desktop:build": "npx --yes @tauri-apps/cli@2.13.0 build",
+    "android:init": "npx --yes @tauri-apps/cli@2.13.0 android init",
+    "android:dev": "npx --yes @tauri-apps/cli@2.13.0 android dev",
+    "android:build": "npx --yes @tauri-apps/cli@2.13.0 android build",
+    "icons": "npx --yes @tauri-apps/cli@2.13.0 icon scripts/assets/app-icon.png -o src-tauri/icons",
     "data:siliconflow": "node scripts/scrapers/scrape-siliconflow.mjs && node scripts/builders/build-siliconflow.mjs",
     "data:huaweicloud": "node scripts/scrapers/scrape-huaweicloud.mjs && node scripts/builders/build-huaweicloud.mjs",
     "data:tokenhub": "node scripts/scrapers/scrape-tokenhub.mjs && node scripts/builders/build-tokenhub.mjs",
@@ -25,7 +22,8 @@
     "data:aa": "node scripts/scrapers/fetch-aa.mjs",
     "data:meta": "node scripts/enrich-meta.mjs",
     "data:page": "node scripts/scrapers/grab.mjs",
-    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:aa && npm run data:meta && npm run sync:data"
+    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:aa && npm run data:meta",
+    "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "@lit/react": "^1.0.8",
@@ -35,7 +33,6 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.13.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.3.4",

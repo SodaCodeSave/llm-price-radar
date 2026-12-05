@@ -9,7 +9,7 @@
   color-scheme: light;
 
   /* 字体（覆盖官方组件的 ref typeface） */
-  --md-ref-typeface-plain: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'MiSans', 'Microsoft YaHei', system-ui,
+  --md-ref-typeface-plain: 'HarmonyOS Sans SC', 'PingFang SC', 'MiSans', 'Microsoft YaHei', system-ui,
     -apple-system, 'Segoe UI', Roboto, sans-serif;
   --md-ref-typeface-brand: var(--md-ref-typeface-plain);
   --md-ref-typeface-weight-regular: 400;

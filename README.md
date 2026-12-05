@@ -44,6 +44,7 @@
 - 价格展示：输入 / 输出 / 缓存价，支持「元/百万 tokens」「元/千 tokens」实时换算
 - 分档价格：峰谷价、长度分档在详情面板里列成表
 - 来源与时效：每条价格独立记录官方来源 URL 与核对日期
+- 分享：搜索词、筛选、排序会写进 URL，复制地址即可还原同一组条件
 
 **AA 排行榜**
 
@@ -109,16 +110,18 @@ npm install
 npm run dev        # http://127.0.0.1:5183
 npm run build      # 产物在 dist/
 npm run preview
+npm run validate:data   # 校验数据规模、id 与价格合法性
 ```
 
-`predev` / `prebuild` 会自动把 `src/data/*.json` 同步到 `public/data/`，保证打包进 bundle 的数据与静态副本一致。
+价格与排行榜数据直接从 `src/data/*.json` 打包进产物，仓库里不再保留重复的 `public/data` 副本。
 
 ## 目录结构
 
 ```
 ├─ public/
-│  ├─ data/pricing.json        # 静态副本（构建时同步，直接拿 JSON 的场景用）
-│  └─ manifest.webmanifest     # 可安装为 PWA
+│  ├─ manifest.webmanifest     # 添加到主屏幕（无 Service Worker，不提供离线缓存）
+│  ├─ robots.txt / sitemap.xml # 抓取与收录
+│  └─ icon-192.png / icon-512.png
 ├─ scripts/
 │  ├─ scrapers/                # 抓取原始数据
 │  │  ├─ scrape-siliconflow.mjs  # 无头 Edge 点开折叠区，抓硅基流动全部价格行
@@ -135,8 +138,7 @@ npm run preview
 │  ├─ lib/                     # 浏览器探测 / 幂等写入等公共模块
 │  ├─ assets/                  # app-icon.{html,png} 图标源文件
 │  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
-│  ├─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
-│  └─ sync-data.mjs            # 数据同步
+│  └─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
 ├─ src/
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
@@ -144,10 +146,10 @@ npm run preview
 │  │  └─ aa-leaderboard.json   # AA 评测快照（脚本生成）
 │  ├─ lib/
 │  │  ├─ pricing.ts            # 单位换算、格式化、搜索、排序
-│  │  ├─ aa.ts                 # AA 归一化、名称匹配、性价比、实时拉取
+│  │  ├─ aa.ts                 # AA 名称匹配、性价比计算
 │  │  ├─ scroll.ts             # 横向滚轮交互
 │  │  └─ storage.ts            # localStorage
-│  ├─ hooks/useAppState.ts     # 数据加载（内置 JSON + 本地缓存，无网络请求）
+│  ├─ hooks/useAppState.ts     # 数据加载（内置 JSON，无网络请求）
 │  ├─ ui/md.tsx                # @material/web 的 React 封装
 │  ├─ components/              # 卡片 / 详情面板 / 排行榜 / 设置
 │  └─ styles/                  # tokens.css（MD3 token）+ app.css（布局）
@@ -200,13 +202,11 @@ npm run preview
 
 | 工作流 | 触发 | 做什么 |
 | --- | --- | --- |
-| `update-data.yml` | 每周一 03:00（UTC+8）+ 手动 | 抓各厂商全量价格、刷新 AA 快照与增量模型画像，提交 `src/data` 与 `public/data` 变更 |
-| `deploy.yml` | push 到 `main` + 手动 | `npm ci && npm run build`，产物发布到 GitHub Pages |
+| `update-data.yml` | 每周一 03:00（UTC+8）+ 手动 | 抓各厂商全量价格、刷新 AA 快照与增量模型画像，提交 `src/data` 变更 |
+| `deploy.yml` | push 到 `main` + 手动 | `npm ci && npm run validate:data && npm run build`，产物发布到 GitHub Pages |
 
 ```
-Actions 抓取 ──▶ src/data/*.json（打包进 bundle）
-                      └─▶ public/data/*.json（运行时副本）
-                              └─▶ dist/ ──▶ GitHub Pages
+Actions 抓取 ──▶ src/data/*.json ──▶ dist/（打包进 bundle）──▶ GitHub Pages
 ```
 
 抓取步骤都加了 `continue-on-error`：某家站点改版导致解析失败时，用上一次的 JSON 继续发布，不会让站点挂掉。
@@ -280,11 +280,10 @@ node scripts/scrapers/grab.mjs https://www.siliconflow.cn/pricing --expand   # �
 ## AA 排行榜接入
 
 - **内置快照**：`src/data/aa-leaderboard.json`，由 Actions 与价格数据同批抓取，页面上标注抓取日期
-- **公网版不提供 Key 输入**：静态站点把 Key 收进浏览器等于公开分发，所以线上只有快照；需要实时数据请本地跑
-  `npm run data:aa`，或在工作流里注入 `AA_API_KEY` 后扩展抓取脚本
-- 接口：`https://artificialanalysis.ai/api/v2/language/models/free`（旧的 `/api/v2/data/*` 已于 2026-11-04 下线）
-- 字段做了宽松归一化（`evaluations.artificial_analysis_intelligence_index`、`pricing.price_1m_input_tokens` 等），
-  AA 调整字段名时只需改 `src/lib/aa.ts`
+- **公网版不提供 Key 输入**：静态站点把 Key 收进浏览器等于公开分发，所以线上只有快照；需要更新时本地跑
+  `npm run data:aa`，或在 Actions 页手动触发 `update-data`
+- 快照来源页：`https://artificialanalysis.ai`（旧的 `/api/v2/data/*` 已于 2026-11-04 下线）
+- 字段归一化在 `scripts/scrapers/fetch-aa.mjs`，AA 调整字段名时只需改这个脚本
 
 ## 订阅套餐对比（Plan）
 
@@ -348,6 +347,8 @@ GitHub Pages 走 `.github/workflows/deploy.yml` 自动部署；也可直接丢�
 
 **桌面 / 移动端（可选）**
 
+Tauri CLI 不再写进 `devDependencies`，避免 Pages 每次构建都下载它；下列脚本通过 `npx @tauri-apps/cli@2.13.0` 按需拉取。
+
 ```bash
 npm run build && npm run desktop:build    # Windows：nsis exe / msi
 npm run android:init                      # 首次生成 android 工程（需 Android Studio + JDK 17）
@@ -355,11 +356,11 @@ npm run android:build                     # APK / AAB
 ```
 
 图标已用 `npm run icons` 从 `scripts/assets/app-icon.png` 生成到 `src-tauri/icons/`（含 Android mipmap）。
-不装 Rust / Android 工具链时，`dist/` 可直接部署为静态站点，或用浏览器「安装应用」当 PWA。
+不装 Rust / Android 工具链时，`dist/` 可直接部署为静态站点，或用浏览器「添加到主屏幕」（未注册 Service Worker，不做离线缓存）。
 
 ## 数据准确性与边界
 
 - 价格以各厂商官方定价页为准，本项目只做汇总，不构成采购建议
 - 标注日期为核对日期；厂商调价后重跑脚本或手动改 `pricing.json`
-- AA 只覆盖部分模型，85 个本地模型里约 8 个能匹配到评测数据，其余按价格排序
+- AA 只覆盖部分模型，本地价格库里只有一部分能匹配到评测数据，其余按价格排序
 - 未覆盖：生图 / 语音 / 视频的按次计费（数据结构已支持 `per_call`，可按需补充）
