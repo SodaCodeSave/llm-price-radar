@@ -5,8 +5,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const CACHE = 'scripts/.cache/sf-rows.json';
-const TARGET = 'src/data/pricing.json';
+const CACHE = process.env.SF_ROWS ?? 'scripts/.cache/sf-rows.json';
+const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';
 const VENDOR_ID = 'siliconflow';
 
 /** 模型 id 前缀 -> 原厂信息 */
@@ -41,6 +41,13 @@ const CATEGORY_HINTS = [
   [/coder|code/i, 'code'],
   [/reason|r1|thinking|-z1/i, 'reasoning'],
 ];
+
+/** 从模型链接的 target 参数取 model id */
+function idFromHref(href) {
+  if (!href) return '';
+  const m = href.match(/[?&]target=([^&]+)/);
+  return m ? decodeURIComponent(m[1]) : '';
+}
 
 function slug(input) {
   return input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -171,13 +178,14 @@ for (const row of cache.rows) {
   }
 
   const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
-  if (lines.length < 3) continue;
+  if (lines.length < 2) continue;
 
   const name = lines[0];
-  const modelId = lines[1];
-  if (!modelId.includes('/')) continue;
+  const inlineId = lines[1] && /^[A-Za-z0-9][A-Za-z0-9._-]*\/\S+$/.test(lines[1]) ? lines[1] : '';
+  const modelId = inlineId || idFromHref(row.href);
+  if (!modelId || !modelId.includes('/')) continue;
 
-  const items = toItems(lines.slice(2));
+  const items = toItems(lines.slice(inlineId ? 2 : 1));
   if (!items.length) continue;
 
   const groups = toGroups(items);
