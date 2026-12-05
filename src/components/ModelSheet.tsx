@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TonalButton } from '../ui/md';
-import { formatContext, formatDateTime, formatPrice, fromPerMillion, tierPerM, unitLabel } from '../lib/pricing';
+import {
+  formatContext,
+  formatDateTime,
+  formatPrice,
+  fromPerMillion,
+  isLowestBlended,
+  isOfficialSupplier,
+  tierPerM,
+  unitLabel,
+} from '../lib/pricing';
 import type { AiMeta, DisplayUnit, MetaConfidence, ModelGroup } from '../types';
 
 interface ModelSheetProps {
@@ -129,7 +138,8 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
 
   if (!mounted || !shown) return null;
 
-  const model = shown.primary;
+  const model = shown.display;
+  const official = isOfficialSupplier(model);
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
   const rows = [
     ...(model.tiers?.length ? [{ condition: '标准价', input: model.inputPerM, output: model.outputPerM }] : []),
@@ -140,10 +150,12 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
     })),
   ];
 
+  const compareEntries = shown.compareEntries;
   const multi = shown.perVendor.length > 1;
+  const comparable = compareEntries.length > 1;
   const price = (value: number | null) => (value === null ? '—' : formatPrice(fromPerMillion(value, unit)));
   const saveRatio =
-    multi && model.blendedPerM && shown.maxBlended
+    comparable && model.blendedPerM && shown.maxBlended
       ? Math.round((1 - model.blendedPerM / shown.maxBlended) * 100)
       : 0;
 
@@ -161,7 +173,7 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
         <div className="sheet__handle" />
         <div className="sheet__head">
           <BrandIcon
-            name={model.name}
+            name={shown.label}
             icon={model.iconBrand}
             vendorIcon={model.vendor.icon}
             vendorName={model.vendor.name}
@@ -170,9 +182,10 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
             fallbackLabel={model.vendor.shortName}
           />
           <div className="sheet__title">
-            <h2 id="sheet-title">{model.name}</h2>
+            <h2 id="sheet-title">{shown.label}</h2>
             <div className="sheet__sub">
               <span>{model.vendor.name}</span>
+              {official ? <span className="tag tag--official">官方</span> : null}
               {model.vendor.badge ? <span className="tag">{model.vendor.badge}</span> : null}
               {model.free ? <span className="tag tag--free">免费</span> : null}
               {multi ? <span className="tag tag--platform">{shown.vendorCount} 平台在售</span> : null}
@@ -225,7 +238,7 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
             ) : null}
           </div>
 
-          {multi ? (
+          {comparable ? (
             <>
               <div className="section-label">
                 <Icon name="cloud" size={16} className="ic--sm" />
@@ -242,26 +255,37 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {shown.perVendor.map((entry, index) => (
-                    <tr key={entry.id} className={index === 0 ? 'is-lowest' : undefined}>
-                      <td>
-                        <span className="compare-platform">
-                          <BrandIcon
-                            name={entry.vendor.name}
-                            icon={entry.vendor.icon}
-                            size={16}
-                            fallbackColor={entry.vendor.color}
-                            fallbackLabel={entry.vendor.shortName}
-                          />
-                          {entry.vendor.name}
-                          {index === 0 ? <span className="compare-tag">最低</span> : null}
-                        </span>
-                      </td>
-                      <td>{price(entry.inputPerM)}</td>
-                      <td>{price(entry.outputPerM)}</td>
-                      <td>{price(entry.blendedPerM)}</td>
-                    </tr>
-                  ))}
+                  {compareEntries.map((entry) => {
+                    const lowest = isLowestBlended(entry, compareEntries);
+                    return (
+                      <tr key={entry.id} className={lowest ? 'is-lowest' : undefined}>
+                        <td>
+                          <span className="compare-platform">
+                            <BrandIcon
+                              name={entry.vendor.name}
+                              icon={entry.vendor.icon}
+                              size={16}
+                              fallbackColor={entry.vendor.color}
+                              fallbackLabel={entry.vendor.shortName}
+                            />
+                            {entry.vendor.name}
+                            {isOfficialSupplier(entry) ? (
+                              <span className="compare-tag compare-tag--official">官方</span>
+                            ) : null}
+                            {entry.variants.map((variant) => (
+                              <span key={variant} className="compare-tag compare-tag--variant">
+                                {variant}
+                              </span>
+                            ))}
+                            {lowest ? <span className="compare-tag">最低</span> : null}
+                          </span>
+                        </td>
+                        <td>{price(entry.inputPerM)}</td>
+                        <td>{price(entry.outputPerM)}</td>
+                        <td>{price(entry.blendedPerM)}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
               <div className="sheet__unit">

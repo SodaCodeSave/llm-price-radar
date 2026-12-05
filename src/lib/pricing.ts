@@ -84,6 +84,7 @@ export function buildViews(dataset: PricingDataset): ModelView[] {
     const inputPerM = model.free ? 0 : toPerMillion(model.input, model.unit);
     const outputPerM = model.free ? 0 : toPerMillion(model.output, model.unit);
     const cachedPerM = model.free ? 0 : toPerMillion(model.cachedInput ?? null, model.unit);
+    const { displayName, variants } = splitVariantName(model.name);
     views.push({
       ...model,
       vendor,
@@ -93,6 +94,8 @@ export function buildViews(dataset: PricingDataset): ModelView[] {
       blendedPerM: blendedCost(inputPerM, outputPerM),
       sourceLabel: sourceLabelOf(model.sourceUrl ?? vendor.pricingUrl),
       sourceUrl: model.sourceUrl ?? vendor.pricingUrl,
+      displayName,
+      variants,
     });
   }
   return views;
@@ -162,6 +165,48 @@ export async function copyText(text: string): Promise<boolean> {
    同款合并：跨平台价格对比
    ============================================================ */
 
+/** 名称中的版本描述，展示时剥离为独立标注 */
+const VARIANT_WORDS = [
+  '经济版',
+  '经济型',
+  '正式版',
+  '标准版',
+  '旗舰版',
+  '原厂直供',
+  '官方直供',
+  '免费版',
+  '预览版',
+  '体验版',
+];
+
+/**
+ * 拆分名称中的版本描述
+ * 例如「DeepSeek-V4.1-Flash经济版」→ 展示名「DeepSeek-V4.1-Flash」+ 标注「经济版」
+ */
+export function splitVariantName(raw: string): { displayName: string; variants: string[] } {
+  let base = raw.trim();
+  const variants: string[] = [];
+  for (let matched = true; matched; ) {
+    matched = false;
+    for (const word of VARIANT_WORDS) {
+      const pattern = new RegExp(`[\\s·\\-_/]*${word}\\s*$`);
+      if (!pattern.test(base)) continue;
+      const next = base.replace(pattern, '').trim();
+      if (!next) continue;
+      base = next;
+      variants.unshift(word);
+      matched = true;
+      break;
+    }
+  }
+  return { displayName: base || raw.trim(), variants };
+}
+
+/** 是否为经济版条目 */
+function isEconomyVariant(variants: string[]): boolean {
+  return variants.some((variant) => /经济|economy|eco/i.test(variant));
+}
+
 /** 匹配时忽略的版本 / 营销修饰词 */
 const KEY_NOISE = [
   'free',
@@ -173,6 +218,8 @@ const KEY_NOISE = [
   'fallback',
   'thinking',
   'nonthinking',
+  'eco',
+  'economy',
   '正式版',
   '稳定版',
   '限时',
@@ -182,7 +229,7 @@ const KEY_NOISE = [
 /**
  * 归一化模型名作为同款判定键
  * 去掉括号补充说明、路径前缀、日期快照后缀与修饰词后只保留字母数字，
- * 因此 DeepSeek-V4.1-Flash、deepseek-v4-1-flash、DeepSeek-V4.1-Flash-1017 视为同款，
+ * 因此 DeepSeek-V4.1-Flash、deepseek-v4-1-flash、DeepSeek V4.1 Flash 1017 视为同款，
  * GLM-5.3 与 GLM-5.3-Flash 仍保持区分
  */
 export function canonicalKey(view: ModelView): string {
@@ -199,8 +246,10 @@ function normalizeKey(raw: string): string {
   if (!key.trim()) return '';
   key = key.split('/').pop() ?? key;
   key = key.replace(/[（(\[][^）)\]]*[）)\]]/g, '-');
-  key = key.replace(/-(?:\d{4}|\d{6}|\d{8})(?=-|$)/g, '-');
-  key = key.replace(new RegExp(`(^|-)(${KEY_NOISE.join('|')})(?=-|$)`, 'g'), '-');
+  // 空格、点、下划线等一律视为分隔符，便于识别被空格隔开的日期快照
+  key = key.replace(/[^a-z0-9]+/g, '-');
+  key = key.replace(/(^|-)(?:\d{4}|\d{6}|\d{8})(?=-|$)/g, '$1');
+  key = key.replace(new RegExp(`(^|-)(${KEY_NOISE.join('|')})(?=-|$)`, 'g'), '$1');
   key = key.replace(/[^a-z0-9]/g, '');
   return key.length >= 3 ? key : '';
 }
@@ -211,6 +260,102 @@ function priceAsc(a: ModelView, b: ModelView): number {
   const bv = b.blendedPerM ?? Number.POSITIVE_INFINITY;
   if (av !== bv) return av - bv;
   return (a.inputPerM ?? Number.POSITIVE_INFINITY) - (b.inputPerM ?? Number.POSITIVE_INFINITY);
+}
+
+/** 原厂品牌别名，用于把模型品牌匹配到对应供应商 */
+const OFFICIAL_VENDOR_ALIASES: Record<string, string[]> = {
+  deepseek: ['deepseek'],
+  aliyun: ['qwen', '千问', '通义'],
+  zhipu: ['glm', '智谱'],
+  kimi: ['kimi', '月之暗面'],
+  minimax: ['minimax'],
+  hunyuan: ['hy', 'hunyuan', '混元'],
+  doubao: ['doubao', 'seed', '豆包', '字节跳动'],
+  baidu: ['ernie', '文心', '百度'],
+  stepfun: ['step', '阶跃星辰'],
+  baichuan: ['baichuan', '百川'],
+  lingyiwanwu: ['yi', '零一万物'],
+  sensenova: ['sensenova', '商汤'],
+  mimo: ['mimo', '小米'],
+};
+
+function normalizeBrand(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
+}
+
+/** 判断供应商是否为当前模型的原厂 */
+export function isOfficialSupplier(view: ModelView): boolean {
+  if (view.vendor.badge !== '官方直营') return false;
+  const hints = [view.name, view.modelId, ...(view.aliases ?? [])]
+    .map(normalizeBrand)
+    .filter(Boolean);
+  if (!hints.length) return false;
+  const aliases = OFFICIAL_VENDOR_ALIASES[view.vendorId] ?? [
+    view.vendorId,
+    view.vendor.shortName,
+    view.vendor.name,
+  ];
+  return aliases.some((alias) => {
+    const value = normalizeBrand(alias);
+    return value.length >= 2 && hints.some((hint) => hint.includes(value));
+  });
+}
+
+/** 取组内最低综合价，无价格时返回空 */
+export function lowestBlended(entries: ModelView[]): number | null {
+  const prices = entries
+    .map((entry) => entry.blendedPerM)
+    .filter((price): price is number => price !== null);
+  return prices.length ? Math.min(...prices) : null;
+}
+
+/** 判断条目是否属于并列最低价 */
+export function isLowestBlended(entry: ModelView, entries: ModelView[]): boolean {
+  const lowest = lowestBlended(entries);
+  return (
+    lowest !== null && entry.blendedPerM !== null && Math.abs(entry.blendedPerM - lowest) < 1e-9
+  );
+}
+
+/** 同价条目中优先选择原厂供应商，作为卡片与详情头展示项 */
+export function preferredDisplay(entries: ModelView[], fallback: ModelView): ModelView {
+  return entries.find((entry) => isLowestBlended(entry, entries) && isOfficialSupplier(entry)) ?? fallback;
+}
+
+/** 组内统一的展示名：取出现次数最多的名称，其次优先原厂条目 */
+function pickLabel(entries: ModelView[]): string {
+  const stats = new Map<string, { count: number; official: boolean; first: number }>();
+  entries.forEach((entry, index) => {
+    const current = stats.get(entry.displayName);
+    if (current) {
+      current.count += 1;
+      return;
+    }
+    stats.set(entry.displayName, {
+      count: 1,
+      official: isOfficialSupplier(entry),
+      first: index,
+    });
+  });
+  const [best] = [...stats.entries()].sort((a, b) => {
+    if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+    if (a[1].official !== b[1].official) return a[1].official ? -1 : 1;
+    return a[1].first - b[1].first;
+  });
+  return best?.[0] ?? entries[0].displayName;
+}
+
+/** 比价表条目：每个平台按版本各保留最便宜的一条，普通版与经济版并列展示 */
+function buildCompareEntries(entries: ModelView[]): ModelView[] {
+  const seen = new Set<string>();
+  const rows: ModelView[] = [];
+  for (const entry of entries) {
+    const key = `${entry.vendorId}:${isEconomyVariant(entry.variants) ? 'economy' : 'standard'}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(entry);
+  }
+  return rows.sort(priceAsc);
 }
 
 /** 把同款模型合并成一组，组内最低价条目作为主展示 */
@@ -236,8 +381,11 @@ export function groupViews(views: ModelView[]): ModelGroup[] {
     groups.push({
       key,
       primary: entries[0],
+      display: preferredDisplay(entries, entries[0]),
+      label: pickLabel(entries),
       entries,
       perVendor,
+      compareEntries: buildCompareEntries(entries),
       vendorCount: perVendor.length,
       maxBlended: blended.length ? Math.max(...blended) : null,
     });
@@ -250,8 +398,11 @@ export function singleGroup(view: ModelView): ModelGroup {
   return {
     key: `single:${view.id}`,
     primary: view,
+    display: view,
+    label: view.displayName,
     entries: [view],
     perVendor: [view],
+    compareEntries: [view],
     vendorCount: 1,
     maxBlended: view.blendedPerM,
   };

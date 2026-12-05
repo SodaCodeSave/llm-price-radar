@@ -26,7 +26,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 
 /** 模型卡片：多平台同款合并后展示最低价 */
 export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick, metric }: ModelCardProps) {
-  const model = group.primary;
+  const model = group.display;
   const inputValue = fromPerMillion(model.inputPerM, unit);
   const outputValue = fromPerMillion(model.outputPerM, unit);
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
@@ -52,13 +52,13 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
       }}
       tabIndex={0}
       role="button"
-      aria-label={`${model.name}，${multi ? `共 ${group.vendorCount} 个平台在售，最低价来自 ${model.vendor.name}，` : `${model.vendor.name}，`}${sizeLabel ? `参数 ${sizeLabel}，` : ''}输入 ${formatPrice(inputValue)} ${unitShort}，输出 ${formatPrice(outputValue)} ${unitShort}`}
+      aria-label={`${group.label}，${multi ? `共 ${group.vendorCount} 个平台在售，最低价来自 ${model.vendor.name}，` : `${model.vendor.name}，`}${sizeLabel ? `参数 ${sizeLabel}，` : ''}输入 ${formatPrice(inputValue)} ${unitShort}，输出 ${formatPrice(outputValue)} ${unitShort}`}
     >
       <div className="mcard__inner">
         <div className="card__head">
           <div className="card__avatar">
             <BrandIcon
-              name={model.name}
+              name={group.label}
               icon={model.iconBrand}
               vendorIcon={model.vendor.icon}
               vendorName={model.vendor.name}
@@ -69,7 +69,7 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
           </div>
           <div className="card__titles">
             <div className="card__name">
-              <span>{model.name}</span>
+              <span>{group.label}</span>
               {model.free ? <span className="tag tag--free">免费</span> : null}
             </div>
             <div className="card__meta">

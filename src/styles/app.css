@@ -1798,6 +1798,12 @@ button.tag:hover {
   color: color-mix(in srgb, var(--md-sys-color-tertiary) 78%, var(--md-sys-color-on-surface));
 }
 
+.tag--official,
+.compare-tag--official {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
 .section-note {
   margin-left: 6px;
   padding: 1px 6px;
@@ -1845,6 +1851,11 @@ button.tag:hover {
   line-height: 16px;
   font-weight: 600;
   letter-spacing: 0;
+}
+
+.compare-tag--variant {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* 窄屏下允许卡片内部文本收缩，避免长 model id 撑开卡片 */

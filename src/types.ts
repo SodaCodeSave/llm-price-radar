@@ -90,17 +90,27 @@ export interface ModelView extends ModelEntry {
   blendedPerM: number | null;
   sourceLabel: string;
   sourceUrl: string;
+  /** 去掉版本描述后的展示名，如「DeepSeek-V4.1-Flash」 */
+  displayName: string;
+  /** 从名称中剥离的版本描述，如「经济版」「原厂直供」 */
+  variants: string[];
 }
 
 /** 跨平台合并后的同款模型分组 */
 export interface ModelGroup {
   key: string;
-  /** 组内最低价条目，作为卡片主展示 */
+  /** 组内最低价条目，维持原有排序与指标口径 */
   primary: ModelView;
+  /** 卡片与详情头展示条目，同价时优先原厂供应商 */
+  display: ModelView;
+  /** 组内统一的展示名，取组内出现最多的名称 */
+  label: string;
   /** 组内全部条目，按综合价升序 */
   entries: ModelView[];
   /** 每个平台只保留最便宜的一条，按综合价升序 */
   perVendor: ModelView[];
+  /** 比价表条目：每个平台按版本各保留最便宜的一条，便于并列展示普通版/经济版 */
+  compareEntries: ModelView[];
   /** 覆盖的平台数 */
   vendorCount: number;
   /** 组内最高综合价，用于展示跨平台价差 */
