@@ -11,20 +11,25 @@ import { parseMarkdownTables } from '../lib/markdown.mjs';
 
 const URL = 'https://platform.stepfun.com/docs/zh/guides/pricing/details.md';
 
-const markdown = await fetchText(URL, { headers: { accept: 'text/markdown' } });
-if (!/输入价格（缓存未命中）/.test(markdown)) throw new Error('阶跃星辰定价文档结构变化，未找到缓存价格表头');
+// 国内站点从 GitHub Actions 访问经常连接超时，重试后仍失败就跳过本次抓取，保留旧数据
+try {
+  const markdown = await fetchText(URL, { timeout: 30000, headers: { accept: 'text/markdown' } });
+  if (!/输入价格（缓存未命中）/.test(markdown)) throw new Error('阶跃星辰定价文档结构变化，未找到缓存价格表头');
 
-const tables = parseMarkdownTables(markdown)
-  .filter((table) => table.rows[0]?.some((cell) => cell.includes('缓存未命中')))
-  .map((table) => ({ ...table, rows: table.rows.map((row) => row.map((cell) => cell.replace(/`/g, '').trim())) }));
+  const tables = parseMarkdownTables(markdown)
+    .filter((table) => table.rows[0]?.some((cell) => cell.includes('缓存未命中')))
+    .map((table) => ({ ...table, rows: table.rows.map((row) => row.map((cell) => cell.replace(/`/g, '').trim())) }));
 
-if (!tables.length) throw new Error('阶跃星辰文档未解析到 token 价格表');
+  if (!tables.length) throw new Error('阶跃星辰文档未解析到 token 价格表');
 
-mkdirSync('scripts/.cache', { recursive: true });
-writeFileSync(
-  'scripts/.cache/stepfun-tables.json',
-  `${JSON.stringify({ fetchedAt: new Date().toISOString(), sourceUrl: URL, tables }, null, 2)}\n`,
-);
+  mkdirSync('scripts/.cache', { recursive: true });
+  writeFileSync(
+    'scripts/.cache/stepfun-tables.json',
+    `${JSON.stringify({ fetchedAt: new Date().toISOString(), sourceUrl: URL, tables }, null, 2)}\n`,
+  );
 
-console.log(`[scrape] 阶跃星辰：${tables.length} 张 token 价格表 -> scripts/.cache/stepfun-tables.json`);
-for (const table of tables) console.log(`   ${table.section}：${table.rows.length - 1} 行`);
+  console.log(`[scrape] 阶跃星辰：${tables.length} 张 token 价格表 -> scripts/.cache/stepfun-tables.json`);
+  for (const table of tables) console.log(`   ${table.section}：${table.rows.length - 1} 行`);
+} catch (error) {
+  console.warn(`::warning title=阶跃星辰抓取失败::${error.message}，本次跳过，沿用现有数据`);
+}

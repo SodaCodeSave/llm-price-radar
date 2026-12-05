@@ -5,7 +5,7 @@
  *
  * 用法：node scripts/builders/build-baichuan.mjs
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.BC_ROWS ?? 'scripts/.cache/bc-rows.json';
@@ -45,6 +45,11 @@ function priceOf(text) {
   if (!single) return null;
   const value = round(Number(single[1]) * SCALE);
   return { input: value, output: value, merged: true };
+}
+
+if (!existsSync(CACHE)) {
+  console.warn('[build] 没有新的抓取结果，跳过本次写入，沿用现有数据');
+  process.exit(0);
 }
 
 const cache = JSON.parse(readFileSync(CACHE, 'utf8'));
@@ -133,8 +138,8 @@ for (const row of cache.embedding ?? []) {
 }
 
 if (models.length < 6) {
-  console.error(`[build] 仅解析到 ${models.length} 个模型，低于预期 6 个，未写入 ${TARGET}`);
-  process.exit(1);
+  console.warn(`::warning title=百川抓取异常::仅解析到 ${models.length} 个模型，低于预期 6 个，本次跳过，沿用旧数据`);
+  process.exit(0);
 }
 
 mergeVendorModels(dataset, VENDOR_ID, models, 'baichuan');

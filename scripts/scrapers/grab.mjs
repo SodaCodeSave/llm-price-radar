@@ -117,7 +117,28 @@ for (let i = 0; i < 80; i += 1) {
   if (state === 'complete') break;
   await sleep(250);
 }
-await sleep(1500);
+
+// 表格是异步渲染的，等表格数量稳定后再取，避免慢机器上拿到空表
+await evaluate(`(async () => {
+  const count = () => document.querySelectorAll('table').length;
+  let last = -1;
+  let stable = 0;
+  for (let i = 0; i < 60; i += 1) {
+    const current = count();
+    // 5 秒内一个表格都没有，说明这页本来就没有表格，不再空等
+    if (current === 0 && i >= 20) return 0;
+    if (current > 0 && current === last) {
+      stable += 1;
+      if (stable >= 3) return current;
+    } else {
+      stable = 0;
+    }
+    last = current;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return count();
+})()`);
+await sleep(300);
 
 // 触发懒加载：滚到底再回顶
 await evaluate(`(async () => {

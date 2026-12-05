@@ -4,7 +4,7 @@
  *
  * 用法：node scripts/builders/build-mimo.mjs
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.MIMO_ROWS ?? 'scripts/.cache/mimo-tables.json';
@@ -21,6 +21,11 @@ const slug = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9.]+/g, '-')
     .replace(/^-|-$/g, '');
+
+if (!existsSync(CACHE)) {
+  console.warn('[build] 没有新的抓取结果，跳过本次写入，沿用现有数据');
+  process.exit(0);
+}
 
 const cache = JSON.parse(readFileSync(CACHE, 'utf8'));
 const dataset = JSON.parse(readFileSync(TARGET, 'utf8'));
@@ -85,8 +90,8 @@ for (const group of groups.values()) {
 }
 
 if (models.length < 3) {
-  console.error(`[build] 仅解析到 ${models.length} 个模型，低于预期 3 个，未写入 ${TARGET}`);
-  process.exit(1);
+  console.warn(`::warning title=小米 MiMo 抓取异常::仅解析到 ${models.length} 个模型，低于预期 3 个，本次跳过，沿用旧数据`);
+  process.exit(0);
 }
 
 mergeVendorModels(dataset, VENDOR_ID, models, 'mimo');

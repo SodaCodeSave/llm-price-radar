@@ -1,23 +1,35 @@
 /**
  * 静态 HTML 抓取与表格解析工具：抓不到就抛错，交给 CI 的 continue-on-error 兜底。
  */
+import { setTimeout as sleep } from 'node:timers/promises';
+
 export const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-/** 带超时的 fetch 文本 */
-export async function fetchText(url, { timeout = 30000, headers = {} } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeout);
-  try {
-    const response = await fetch(url, {
-      headers: { 'user-agent': UA, 'accept-language': 'zh-CN', ...headers },
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
-    return await response.text();
-  } finally {
-    clearTimeout(timer);
+/** 带超时与重试的 fetch 文本：网络错误 / 5xx 退避重试，4xx 直接抛错 */
+export async function fetchText(url, { timeout = 30000, headers = {}, retries = 3 } = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= retries; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(url, {
+        headers: { 'user-agent': UA, 'accept-language': 'zh-CN', ...headers },
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
+      return await response.text();
+    } catch (error) {
+      lastError = error;
+      const status = Number(String(error.message).match(/^HTTP (\d+)/)?.[1] ?? 0);
+      const retryable = !status || status >= 500;
+      if (!retryable || attempt === retries) throw error;
+      await sleep(attempt * 2000);
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastError;
 }
 
 /** 去标签并压缩空白 */

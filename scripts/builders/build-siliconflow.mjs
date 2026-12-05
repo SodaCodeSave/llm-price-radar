@@ -63,6 +63,22 @@ function parseAmount(token) {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * 页面有两种版式：老版把「标签」「金额」分行输出，新版会把它们黏在同一行
+ * （如「费用发生时段: 0点～2点/8点～24点¥ 2.00」）。这里先按标签和金额切行，
+ * 让下游解析逻辑对两种版式表现一致。
+ */
+function normalizeLines(raw) {
+  return String(raw ?? '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/¥/g, '\n¥')
+    .replace(/(费用发生时段[:：]?|输入\s*\[)/g, '\n$1')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 /** 把行文本拆成 [标签, 值] 序列，一次金额算一项 */
 function toItems(lines) {
   const items = [];
@@ -178,7 +194,7 @@ for (const row of cache.rows) {
     continue;
   }
 
-  const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
+  const lines = normalizeLines(raw);
   if (lines.length < 2) continue;
 
   const name = lines[0];
@@ -221,15 +237,15 @@ for (const row of cache.rows) {
 const dataset = JSON.parse(readFileSync(TARGET, 'utf8'));
 const existing = dataset.models.filter((m) => m.vendorId === VENDOR_ID).length;
 
-/** 解析数量明显少于现有条目时视为抓取异常，保留原有数据不动 */
+/** 解析数量明显少于现有条目时视为抓取异常，保留原有数据不动，只告警不让工作流变红 */
 const floor = Math.max(10, Math.floor(existing * 0.6));
 if (models.length < floor) {
-  console.error(
-    `[build] 仅解析到 ${models.length} 条，低于现有 ${existing} 条的 60%，判定为抓取异常，未写入 ${TARGET}`,
+  console.warn(
+    `::warning title=硅基流动抓取异常::仅解析到 ${models.length} 条，低于现有 ${existing} 条的 60%，本次跳过，沿用旧数据`,
   );
-  const sample = cache.rows.slice(0, 2).map((row) => JSON.stringify((row.raw ?? '').slice(0, 300)));
-  console.error(`[build] 原始行样例（共 ${cache.rows.length} 条）：\n${sample.join('\n')}`);
-  process.exit(1);
+  console.warn(`[build] 原始行样例（共 ${cache.rows.length} 条）：`);
+  for (const row of cache.rows.slice(0, 2)) console.warn(`   ${JSON.stringify((row.raw ?? '').slice(0, 300))}`);
+  process.exit(0);
 }
 
 mergeVendorModels(dataset, VENDOR_ID, models, 'siliconflow');

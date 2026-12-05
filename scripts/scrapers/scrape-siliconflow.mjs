@@ -63,16 +63,32 @@ try {
   await send('Runtime.enable');
   await sleep(3000);
 
+  // 价格表很长，先滚到底触发懒加载，否则只会拿到首屏的模型
+  await send('Runtime.evaluate', {
+    expression: `(async () => {
+      const step = Math.round(innerHeight * 0.85);
+      for (let y = 0; y < document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise(r => setTimeout(r, 180));
+      }
+      window.scrollTo(0, 0);
+      await new Promise(r => setTimeout(r, 500));
+      return 1;
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+
   // 逐个点开折叠区
   const expand = await send('Runtime.evaluate', {
     expression: `(async () => {
       let total = 0;
-      for (let i = 0; i < 15; i++) {
+      for (let i = 0; i < 20; i++) {
         const btns = [...document.querySelectorAll('button')].filter(b => /^展开更多/.test(b.textContent.trim()));
         if (!btns.length) break;
         btns.forEach(b => b.click());
         total += btns.length;
-        await new Promise(r => setTimeout(r, 700));
+        await new Promise(r => setTimeout(r, 800));
       }
       return total;
     })()`,
@@ -87,14 +103,19 @@ try {
       const anchors = [...document.querySelectorAll('a[href*="models?target="]')];
       return JSON.stringify(anchors.map(a => {
         let el = a.parentElement;
+        let raw = '';
         for (let i = 0; i < 8 && el; i++) {
           const t = el.innerText || '';
-          if (/¥|免费/.test(t)) break;
+          // 只认「带价格且只含当前模型」的最近容器，避免把相邻模型粘成一行
+          if (/¥|免费/.test(t) && el.querySelectorAll('a[href*="models?target="]').length <= 1) {
+            raw = t;
+            break;
+          }
           el = el.parentElement;
         }
         return {
           href: a.getAttribute('href'),
-          raw: (el?.innerText || '').trim()
+          raw: raw.trim()
         };
       }));
     })()`,
