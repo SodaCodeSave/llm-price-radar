@@ -51,6 +51,15 @@ jobs:
         continue-on-error: true
         run: npm run data:aa
 
+      - name: 留存抓取原始行
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-cache
+          path: scripts/.cache/
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: 同步运行时数据
         run: npm run sync:data
 

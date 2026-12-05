@@ -212,6 +212,19 @@ for (const row of cache.rows) {
 // 合并进主数据集
 const dataset = JSON.parse(readFileSync(TARGET, 'utf8'));
 const others = dataset.models.filter((m) => m.vendorId !== VENDOR_ID);
+const existing = dataset.models.length - others.length;
+
+/** 解析数量明显少于现有条目时视为抓取异常，保留原有数据不动 */
+const floor = Math.max(10, Math.floor(existing * 0.6));
+if (models.length < floor) {
+  console.error(
+    `[build] 仅解析到 ${models.length} 条，低于现有 ${existing} 条的 60%，判定为抓取异常，未写入 ${TARGET}`,
+  );
+  const sample = cache.rows.slice(0, 2).map((row) => JSON.stringify((row.raw ?? '').slice(0, 300)));
+  console.error(`[build] 原始行样例（共 ${cache.rows.length} 条）：\n${sample.join('\n')}`);
+  process.exit(1);
+}
+
 dataset.models = [...others, ...models];
 dataset.generatedAt = new Date().toISOString();
 writeFileSync(TARGET, JSON.stringify(dataset, null, 2) + '\n');
