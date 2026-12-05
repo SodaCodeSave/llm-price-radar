@@ -24,6 +24,8 @@ import SiliconCloud from '@lobehub/icons/es/SiliconCloud/components/Color';
 import Spark from '@lobehub/icons/es/Spark/components/Color';
 import Stepfun from '@lobehub/icons/es/Stepfun/components/Mono';
 import Tencent from '@lobehub/icons/es/Tencent/components/Color';
+import TencentCloud from '@lobehub/icons/es/TencentCloud/components/Color';
+import HuaweiCloud from '@lobehub/icons/es/HuaweiCloud/components/Color';
 import Wenxin from '@lobehub/icons/es/Wenxin/components/Color';
 import Yi from '@lobehub/icons/es/Yi/components/Color';
 import Zhipu from '@lobehub/icons/es/Zhipu/components/Color';
@@ -36,6 +38,27 @@ export type BrandGlyphProps = {
   style?: React.CSSProperties;
   color?: string;
 };
+
+/** 无官方图标的云服务厂商使用的中性云图形 */
+function GenericCloud({ size = 24, color = '#777680', className, style }: BrandGlyphProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+      aria-hidden="true"
+    >
+      <path d="M7 18h10a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.5-1.4A4 4 0 0 0 7 18Z" />
+    </svg>
+  );
+}
 
 /**
  * 品牌图形注册表：键为 LobeHub Icons 的图标名
@@ -66,11 +89,16 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Spark,
   Stepfun,
   Tencent,
+  TencentCloud,
+  HuaweiCloud,
   Wenxin,
   Yi,
   Zhipu,
   OpenCode,
   CommandCode,
+  JDCloud: GenericCloud,
+  Tianyi: GenericCloud,
+  Unbranded: GenericCloud,
 };
 
 /** 单色图标品牌的主色，彩色图标忽略此表 */
@@ -81,6 +109,9 @@ export const BRAND_TINT: Record<string, string> = {
   Moonshot: '#111111',
   OpenAI: '#111111',
   OpenCode: '#111111',
+  JDCloud: '#e1251b',
+  Tianyi: '#0a6ed1',
+  Unbranded: '#777680',
 };
 
 /** 名称到图标名的别名映射，覆盖中文厂商名与常见写法 */
@@ -111,6 +142,10 @@ export const BRAND_ALIASES: Record<string, string> = {
   混元: 'Hunyuan',
   腾讯混元: 'Hunyuan',
   tencent: 'Tencent',
+  腾讯云: 'TencentCloud',
+  tokenhub: 'TencentCloud',
+  华为云: 'HuaweiCloud',
+  huaweicloud: 'HuaweiCloud',
   doubao: 'Doubao',
   豆包: 'Doubao',
   bytedance: 'ByteDance',
@@ -163,6 +198,17 @@ export const BRAND_ALIASES: Record<string, string> = {
   'command code': 'CommandCode',
   anthropic: 'Anthropic',
   claude: 'Anthropic',
+  jdcloud: 'JDCloud',
+  jd: 'JDCloud',
+  京东云: 'JDCloud',
+  京东: 'JDCloud',
+  tianyi: 'Tianyi',
+  '天翼 ai': 'Tianyi',
+  天翼: 'Tianyi',
+  天翼云: 'Tianyi',
+  中国电信: 'Tianyi',
+  未标注: 'Unbranded',
+  未知: 'Unbranded',
 };
 
 /** 模型名里出现这些特征就判定归属品牌，顺序即优先级 */

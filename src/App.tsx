@@ -9,10 +9,9 @@ import { PlansPage } from './components/PlansPage';
 import { SettingsPage } from './components/SettingsPage';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
-import { createWheelWirer } from './lib/scroll';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
 import { FilterChip, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
-import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey } from './types';
+import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey, Vendor } from './types';
 
 type Page = 'pricing' | 'leaderboard' | 'plans' | 'settings';
 
@@ -33,6 +32,101 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'context', label: '上下文从大到小' },
   { value: 'updated', label: '最近更新优先' },
 ];
+
+/** 输入单价档位，单位统一为元 / 百万 tokens */
+const PRICE_BANDS: { value: string; label: string; test: (view: ModelView) => boolean }[] = [
+  { value: 'free', label: '免费', test: (view) => view.free || view.inputPerM === 0 },
+  {
+    value: 'lt1',
+    label: '1 元以内',
+    test: (view) => view.inputPerM !== null && view.inputPerM > 0 && view.inputPerM <= 1,
+  },
+  {
+    value: '1to5',
+    label: '1 – 5 元',
+    test: (view) => view.inputPerM !== null && view.inputPerM > 1 && view.inputPerM <= 5,
+  },
+  {
+    value: '5to10',
+    label: '5 – 10 元',
+    test: (view) => view.inputPerM !== null && view.inputPerM > 5 && view.inputPerM <= 10,
+  },
+  { value: 'gt10', label: '10 元以上', test: (view) => view.inputPerM !== null && view.inputPerM > 10 },
+];
+
+/** 厂家别名归一化 */
+const ORIGIN_ALIASES: Record<string, string> = {
+  qwen: '千问',
+  千问: '千问',
+  智谱: '智谱',
+  glm: '智谱',
+  deepseek: 'DeepSeek',
+  kimi: 'Kimi',
+  月之暗面: 'Kimi',
+  腾讯混元: '腾讯混元',
+  hunyuan: '腾讯混元',
+  minimax: 'MiniMax',
+  百度: '百度',
+  文心: '百度',
+  字节跳动: '字节跳动',
+  豆包: '字节跳动',
+  阶跃星辰: '阶跃星辰',
+  智源研究院: '智源研究院',
+  京东云: '京东云',
+  蚂蚁百灵: '蚂蚁百灵',
+  '天翼 ai': '天翼 AI',
+  美团: '美团',
+  '讯飞星火': '讯飞星火',
+  'iflytek': '讯飞星火',
+};
+
+/** 官方直营平台缺省厂家，按平台归属推断 */
+const VENDOR_ORIGIN: Record<string, string> = {
+  deepseek: 'DeepSeek',
+  aliyun: '千问',
+  zhipu: '智谱',
+  kimi: 'Kimi',
+  minimax: 'MiniMax',
+  hunyuan: '腾讯混元',
+  doubao: '字节跳动',
+  baidu: '百度',
+  stepfun: '阶跃星辰',
+  xfyun: '讯飞星火',
+};
+
+/** 取条目所属厂家 */
+function originOf(view: ModelView): string {
+  const raw = view.originVendor?.trim();
+  if (raw) {
+    const key = raw.toLowerCase();
+    return ORIGIN_ALIASES[key] ?? raw;
+  }
+  return VENDOR_ORIGIN[view.vendorId] ?? '未标注';
+}
+
+/** 标签特性分组，命中任一关键词即算匹配 */
+const TAG_GROUPS: { value: string; label: string; keywords: string[] }[] = [
+  { value: 'flagship', label: '旗舰', keywords: ['旗舰'] },
+  { value: 'thinking', label: '深度思考', keywords: ['思考', '推理'] },
+  { value: 'multimodal', label: '多模态', keywords: ['多模态', '视觉', 'OCR'] },
+  { value: 'free', label: '免费', keywords: ['免费'] },
+  { value: 'agent', label: '智能体', keywords: ['智能体', 'Agent', 'GUI'] },
+  { value: 'code', label: '编程', keywords: ['编程', 'Coder', 'Vibe Coding'] },
+  { value: 'light', label: '轻量', keywords: ['轻量', '端侧'] },
+  { value: 'moe', label: 'MoE', keywords: ['MoE'] },
+  { value: 'value', label: '高性价比', keywords: ['高性价比', '极低价', '无分段加价'] },
+  { value: 'cache', label: '前缀缓存', keywords: ['前缀缓存'] },
+  { value: 'function', label: '工具调用', keywords: ['Function Call'] },
+  { value: 'longctx', label: '长上下文', keywords: ['上下文'] },
+];
+
+/** 判断条目是否命中标签分组 */
+function matchTagGroup(view: ModelView, value: string): boolean {
+  const group = TAG_GROUPS.find((item) => item.value === value);
+  if (!group) return true;
+  const tags = (view.tags ?? []).map((tag) => tag.toLowerCase());
+  return tags.some((tag) => group.keywords.some((keyword) => tag.includes(keyword.toLowerCase())));
+}
 
 /** 模型比较器，供条目排序与分组排序共用 */
 function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<string, AAMetric>): number {
@@ -72,14 +166,15 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [vendorFilter, setVendorFilter] = useState<string[]>(settings.vendorFilter);
   const [category, setCategory] = useState<ModelCategory | 'all'>('all');
-  const [freeOnly, setFreeOnly] = useState(false);
+  const [originFilter, setOriginFilter] = useState<string[]>([]);
+  const [priceBands, setPriceBands] = useState<string[]>([]);
+  const [tagFilter, setTagFilter] = useState<string[]>([]);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>('value');
   const [mergeSame, setMergeSame] = useState(true);
   const [activeGroup, setActiveGroup] = useState<ModelGroup | null>(null);
   const [snack, setSnack] = useState<{ id: number; message: string } | null>(null);
   const searchRef = useRef<MdOutlinedTextField | null>(null);
-  const wirer = useRef(createWheelWirer());
-  const wireWheel = wirer.current;
 
   const toast = useCallback((message: string) => {
     setSnack({ id: Date.now(), message });
@@ -145,6 +240,39 @@ export default function App() {
     });
   };
 
+  const officialVendors = useMemo(() => dataset.vendors.filter((vendor) => vendor.badge !== '聚合平台'), [dataset.vendors]);
+  const platformVendors = useMemo(() => dataset.vendors.filter((vendor) => vendor.badge === '聚合平台'), [dataset.vendors]);
+
+  const clearVendorGroup = (group: Vendor[]) => {
+    const ids = group.map((vendor) => vendor.id);
+    setVendorFilter((prev) => {
+      const next = prev.filter((id) => !ids.includes(id));
+      patchSettings({ vendorFilter: next });
+      return next;
+    });
+  };
+
+  const originStats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const view of views) {
+      const origin = originOf(view);
+      counts.set(origin, (counts.get(origin) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
+  }, [views]);
+
+  const toggleOrigin = (origin: string) => {
+    setOriginFilter((prev) => (prev.includes(origin) ? prev.filter((item) => item !== origin) : [...prev, origin]));
+  };
+
+  const togglePriceBand = (value: string) => {
+    setPriceBands((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  };
+
+  const toggleTag = (value: string) => {
+    setTagFilter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  };
+
   const maxInput = useMemo(
     () => Math.max(1, ...views.map((item) => item.inputPerM ?? 0)),
     [views],
@@ -158,11 +286,13 @@ export default function App() {
     const list = views.filter((view) => {
       if (vendorFilter.length && !vendorFilter.includes(view.vendorId)) return false;
       if (category !== 'all' && view.category !== category) return false;
-      if (freeOnly && !view.free) return false;
+      if (originFilter.length && !originFilter.includes(originOf(view))) return false;
+      if (priceBands.length && !priceBands.some((value) => PRICE_BANDS.find((band) => band.value === value)?.test(view))) return false;
+      if (tagFilter.length && !tagFilter.some((value) => matchTagGroup(view, value))) return false;
       return matchQuery(view, query);
     });
     return [...list].sort((a, b) => compareModels(a, b, sort, aaMetrics));
-  }, [views, vendorFilter, category, freeOnly, query, sort, aaMetrics]);
+  }, [views, vendorFilter, category, originFilter, priceBands, tagFilter, query, sort, aaMetrics]);
 
   /* 未指定厂商时按同款合并，组内展示最低价 */
   const merged = mergeSame && vendorFilter.length === 0;
@@ -195,11 +325,28 @@ export default function App() {
   };
 
   const handleTagClick = (tag: string) => {
-    setQuery(tag === '免费' ? '' : tag);
-    if (tag === '免费') setFreeOnly(true);
+    if (tag === '免费') {
+      setQuery('');
+      setPriceBands(['free']);
+      return;
+    }
+    setQuery(tag);
   };
 
-  const hasFilter = vendorFilter.length > 0 || category !== 'all' || freeOnly || query.trim() !== '';
+  const resetFilters = () => {
+    setQuery('');
+    setVendorFilter([]);
+    setCategory('all');
+    setOriginFilter([]);
+    setPriceBands([]);
+    setTagFilter([]);
+    patchSettings({ vendorFilter: [] });
+  };
+
+  const hasFilter =
+    vendorFilter.length > 0 || category !== 'all' || originFilter.length > 0 || priceBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
+  const activeFilterCount =
+    vendorFilter.length + (category === 'all' ? 0 : 1) + originFilter.length + priceBands.length + tagFilter.length + (query.trim() ? 1 : 0);
 
   return (
     <div className="app">
@@ -312,81 +459,208 @@ export default function App() {
             />
           ) : (
             <>
-              <div className="search-region">
-                <OutlinedTextField
-                  ref={searchRef}
-                  className="search-field"
-                  value={query}
-                  placeholder="搜索模型名、model id、厂商或标签"
-                  onInput={(event: Event) => setQuery((event.target as HTMLInputElement).value)}
-                  aria-label="搜索模型"
-                >
-                  <span slot="leading-icon" className="search-icon">
-                    <Icon name="search" size={20} className="ic--20" />
-                  </span>
-                  {query ? (
-                    <IconButton slot="trailing-icon" aria-label="清空搜索" onClick={() => setQuery('')}>
-                      <Icon name="close" size={18} className="ic--18" />
-                    </IconButton>
-                  ) : null}
-                </OutlinedTextField>
+              <div className="catalog-layout">
+                <aside className={`filter-sidebar${filterOpen ? ' filter-sidebar--open' : ''}`} aria-label="筛选器">
+                  <button
+                    type="button"
+                    className="filter-sidebar__mobile-toggle"
+                    onClick={() => setFilterOpen((prev) => !prev)}
+                    aria-expanded={filterOpen}
+                  >
+                    <Icon name="tune" size={18} className="ic--18" />
+                    <span>筛选器</span>
+                    {hasFilter ? <span className="filter-sidebar__count">{activeFilterCount}</span> : null}
+                    <span className="filter-sidebar__spacer" />
+                    <Icon name={filterOpen ? 'chevron-down' : 'chevron-right'} size={18} className="ic--18" />
+                  </button>
 
-                <div className="filter-row" aria-label="厂商筛选" ref={wireWheel}>
-                  <FilterChip
-                    label={`全部 ${views.length}`}
-                    selected={vendorFilter.length === 0}
-                    onClick={() => {
-                      setVendorFilter([]);
-                      patchSettings({ vendorFilter: [] });
-                    }}
-                  />
-                  {dataset.vendors.map((vendor) => (
-                    <FilterChip
-                      key={vendor.id}
-                      label={`${vendor.name.split(' ')[0]} ${vendorStats.get(vendor.id) ?? 0}`}
-                      selected={vendorFilter.includes(vendor.id)}
-                      onClick={() => toggleVendor(vendor.id)}
-                    >
-                      <span slot="icon" className="chip-brand">
-                        <BrandIcon
-                          icon={vendor.icon}
-                          vendorIcon={vendor.icon}
-                          vendorName={vendor.name}
-                          name={vendor.name}
-                          size={18}
-                          fallbackColor={vendor.color}
-                          fallbackLabel={vendor.shortName}
+                  <div className="filter-sidebar__inner">
+                    <div className="filter-sidebar__head">
+                      <Icon name="tune" size={18} className="ic--18" />
+                      <strong>筛选器</strong>
+                      <span className="filter-sidebar__spacer" />
+                      {hasFilter ? <TextButton onClick={resetFilters}>重置</TextButton> : null}
+                    </div>
+
+                    <section className="filter-group" aria-label="模型类型">
+                      <h3 className="filter-group__title">类型</h3>
+                      <div className="filter-group__chips">
+                        {CATEGORIES.map((item) => (
+                          <FilterChip
+                            key={item.value}
+                            label={item.label}
+                            selected={category === item.value}
+                            onClick={() => setCategory(item.value)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="模型厂家筛选">
+                      <h3 className="filter-group__title">
+                        模型厂家
+                        <small>按出品方筛选 · 多选</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        <FilterChip
+                          label="全部"
+                          selected={originFilter.length === 0}
+                          onClick={() => setOriginFilter([])}
                         />
+                        {originStats.map(([origin, count]) => (
+                          <FilterChip
+                            key={origin}
+                            label={`${origin} ${count}`}
+                            selected={originFilter.includes(origin)}
+                            onClick={() => toggleOrigin(origin)}
+                          >
+                            <span slot="icon" className="chip-brand">
+                              <BrandIcon icon={origin} name={origin} size={18} fallbackLabel={origin.slice(0, 2)} />
+                            </span>
+                          </FilterChip>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="官方直营筛选">
+                      <h3 className="filter-group__title">
+                        官方直营
+                        <small>{officialVendors.length} 家 · 多选</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        <FilterChip
+                          label="全部"
+                          selected={officialVendors.every((vendor) => !vendorFilter.includes(vendor.id))}
+                          onClick={() => clearVendorGroup(officialVendors)}
+                        />
+                        {officialVendors.map((vendor) => (
+                          <FilterChip
+                            key={vendor.id}
+                            label={`${vendor.name.split(' ')[0]} ${vendorStats.get(vendor.id) ?? 0}`}
+                            selected={vendorFilter.includes(vendor.id)}
+                            onClick={() => toggleVendor(vendor.id)}
+                          >
+                            <span slot="icon" className="chip-brand">
+                              <BrandIcon
+                                icon={vendor.icon}
+                                vendorIcon={vendor.icon}
+                                vendorName={vendor.name}
+                                name={vendor.name}
+                                size={18}
+                                fallbackColor={vendor.color}
+                                fallbackLabel={vendor.shortName}
+                              />
+                            </span>
+                          </FilterChip>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="聚合平台筛选">
+                      <h3 className="filter-group__title">
+                        聚合平台
+                        <small>{platformVendors.length} 家 · 多选</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        <FilterChip
+                          label="全部"
+                          selected={platformVendors.every((vendor) => !vendorFilter.includes(vendor.id))}
+                          onClick={() => clearVendorGroup(platformVendors)}
+                        />
+                        {platformVendors.map((vendor) => (
+                          <FilterChip
+                            key={vendor.id}
+                            label={`${vendor.name.split(' ')[0]} ${vendorStats.get(vendor.id) ?? 0}`}
+                            selected={vendorFilter.includes(vendor.id)}
+                            onClick={() => toggleVendor(vendor.id)}
+                          >
+                            <span slot="icon" className="chip-brand">
+                              <BrandIcon
+                                icon={vendor.icon}
+                                vendorIcon={vendor.icon}
+                                vendorName={vendor.name}
+                                name={vendor.name}
+                                size={18}
+                                fallbackColor={vendor.color}
+                                fallbackLabel={vendor.shortName}
+                              />
+                            </span>
+                          </FilterChip>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="输入单价区间">
+                      <h3 className="filter-group__title">
+                        输入单价
+                        <small>元 / 百万 tokens</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        {PRICE_BANDS.map((band) => (
+                          <FilterChip
+                            key={band.value}
+                            label={band.label}
+                            selected={priceBands.includes(band.value)}
+                            onClick={() => togglePriceBand(band.value)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="标签与特性">
+                      <h3 className="filter-group__title">
+                        标签与特性
+                        <small>多选</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        {TAG_GROUPS.map((tag) => (
+                          <FilterChip
+                            key={tag.value}
+                            label={tag.label}
+                            selected={tagFilter.includes(tag.value)}
+                            onClick={() => toggleTag(tag.value)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="其他选项">
+                      <h3 className="filter-group__title">其他</h3>
+                      <div className="filter-group__chips">
+                        {vendorFilter.length === 0 ? (
+                          <FilterChip
+                            label="同款合并"
+                            selected={mergeSame}
+                            onClick={() => setMergeSame((prev) => !prev)}
+                          />
+                        ) : null}
+                      </div>
+                    </section>
+                  </div>
+                </aside>
+
+                <div className="catalog-main">
+                  <div className="search-region">
+                    <OutlinedTextField
+                      ref={searchRef}
+                      className="search-field"
+                      value={query}
+                      placeholder="请输入模型名称、model id 或标签"
+                      onInput={(event: Event) => setQuery((event.target as HTMLInputElement).value)}
+                      aria-label="搜索模型"
+                    >
+                      <span slot="leading-icon" className="search-icon">
+                        <Icon name="search" size={20} className="ic--20" />
                       </span>
-                    </FilterChip>
-                  ))}
-                </div>
+                      {query ? (
+                        <IconButton slot="trailing-icon" aria-label="清空搜索" onClick={() => setQuery('')}>
+                          <Icon name="close" size={18} className="ic--18" />
+                        </IconButton>
+                      ) : null}
+                    </OutlinedTextField>
+                  </div>
 
-                <div className="filter-row" aria-label="类型筛选" ref={wireWheel}>
-                  {CATEGORIES.map((item) => (
-                    <FilterChip
-                      key={item.value}
-                      label={item.label}
-                      selected={category === item.value}
-                      onClick={() => setCategory(item.value)}
-                    />
-                  ))}
-                  <span className="filter-divider" />
-                  <FilterChip label="仅看免费" selected={freeOnly} onClick={() => setFreeOnly((prev) => !prev)} />
-                  {vendorFilter.length === 0 ? (
-                    <>
-                      <span className="filter-divider" />
-                      <FilterChip
-                        label="同款合并"
-                        selected={mergeSame}
-                        onClick={() => setMergeSame((prev) => !prev)}
-                      />
-                    </>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="stats">
+                  <div className="stats">
                 <div className="stat">
                   <div className="stat__label">
                     <Icon name="grid" size={12} className="ic--sm" />
@@ -438,15 +712,7 @@ export default function App() {
                   共 {groups.length} 款{merged && groups.length !== filtered.length ? `（${filtered.length} 个在售条目）` : ''}
                 </span>
                 {hasFilter ? (
-                  <TextButton
-                    onClick={() => {
-                      setQuery('');
-                      setVendorFilter([]);
-                      setCategory('all');
-                      setFreeOnly(false);
-                      patchSettings({ vendorFilter: [] });
-                    }}
-                  >
+                  <TextButton onClick={resetFilters}>
                     重置筛选
                   </TextButton>
                 ) : (
@@ -477,15 +743,7 @@ export default function App() {
                   </div>
                   <h3>没有匹配的模型</h3>
                   <p>换个关键词，或清空厂商 / 类型筛选再看看。</p>
-                  <TextButton
-                    onClick={() => {
-                      setQuery('');
-                      setVendorFilter([]);
-                      setCategory('all');
-                      setFreeOnly(false);
-                      patchSettings({ vendorFilter: [] });
-                    }}
-                  >
+                  <TextButton onClick={resetFilters}>
                     清空全部筛选
                   </TextButton>
                 </div>
@@ -505,6 +763,8 @@ export default function App() {
                   ))}
                 </div>
               )}
+                </div>
+              </div>
             </>
           )}
         </div>
