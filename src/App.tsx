@@ -593,7 +593,11 @@ export default function App() {
             </Suspense>
           ) : page === 'plans' ? (
             <Suspense fallback={PAGE_FALLBACK}>
-              <PlansPage />
+              <PlansPage
+                usdCnyRate={settings.usdCnyRate}
+                showCny={settings.plansShowCny}
+                onToggleShowCny={(value) => patchSettings({ plansShowCny: value })}
+              />
             </Suspense>
           ) : page === 'settings' ? (
             <Suspense fallback={PAGE_FALLBACK}>

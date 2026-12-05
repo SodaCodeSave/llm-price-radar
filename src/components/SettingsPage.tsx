@@ -82,6 +82,46 @@ export function SettingsPage({
         </div>
       </section>
 
+      {/* 币种换算 */}
+      <section className="settings-group">
+        <div className="settings-group__title">
+          <Icon name="pricing" size={16} className="ic--sm" />
+          币种换算
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">美元汇率</div>
+          <OutlinedTextField
+            type="number"
+            value={String(settings.usdCnyRate)}
+            onInput={(event: Event) => {
+              const value = Number((event.target as HTMLInputElement).value);
+              if (value > 0) onPatch({ usdCnyRate: value });
+            }}
+            label="1 美元 = 人民币"
+            supportingText="排行榜与套餐页共用此汇率，只换算展示，不改动原始数据"
+            style={{ width: 220 }}
+          />
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">套餐页显示</div>
+          <div className="segmented-row">
+            <FilterChip
+              label="保留原币种"
+              selected={!settings.plansShowCny}
+              onClick={() => onPatch({ plansShowCny: false })}
+            />
+            <FilterChip
+              label="全部显示人民币"
+              selected={settings.plansShowCny}
+              onClick={() => onPatch({ plansShowCny: true })}
+            />
+          </div>
+          <div className="setting-block__hint">
+            开启后美元套餐按上方汇率折算成人民币，价格档位也统一按人民币筛选；支付方式筛选仍按原价币种。
+          </div>
+        </div>
+      </section>
+
       {/* 数据来源 */}
       <section className="settings-group">
         <div className="settings-group__title">
@@ -124,20 +164,6 @@ export function SettingsPage({
               排行榜数据与价格库同批抓取，随站点发布；不提供在线 Key 配置，避免公网分发密钥。
             </span>
           </div>
-        </div>
-        <div className="setting-block">
-          <div className="setting-block__label">美元汇率</div>
-          <OutlinedTextField
-            type="number"
-            value={String(settings.usdCnyRate)}
-            onInput={(event: Event) => {
-              const value = Number((event.target as HTMLInputElement).value);
-              if (value > 0) onPatch({ usdCnyRate: value });
-            }}
-            label="1 美元 = 人民币"
-            supportingText="AA 用美元标价，折算后与本地价格放在同一口径比较"
-            style={{ width: 220 }}
-          />
         </div>
         <div className="setting-block">
           <div className="setting-block__label">性价比排名口径</div>

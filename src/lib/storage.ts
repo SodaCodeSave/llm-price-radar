@@ -13,8 +13,10 @@ export interface AppSettings {
   theme: ThemeMode;
   displayUnit: DisplayUnit;
   vendorFilter: string[];
-  /** 人民币兑美元汇率，用于跨币种比较 */
+  /** 美元兑人民币汇率，用于跨币种比较与套餐换算 */
   usdCnyRate: number;
+  /** 套餐页是否把美元档折算成人民币展示 */
+  plansShowCny: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -22,6 +24,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   displayUnit: 'per_1m_tokens',
   vendorFilter: [],
   usdCnyRate: 7.2,
+  plansShowCny: false,
 };
 
 function read<T>(key: string): T | null {
@@ -59,6 +62,7 @@ export function loadSettings(): AppSettings {
     displayUnit: stored.displayUnit ?? DEFAULT_SETTINGS.displayUnit,
     vendorFilter: Array.isArray(stored.vendorFilter) ? stored.vendorFilter : [],
     usdCnyRate: Number(stored.usdCnyRate) > 0 ? Number(stored.usdCnyRate) : DEFAULT_SETTINGS.usdCnyRate,
+    plansShowCny: typeof stored.plansShowCny === 'boolean' ? stored.plansShowCny : DEFAULT_SETTINGS.plansShowCny,
   };
 }
 

@@ -11,7 +11,24 @@ on:
         description: '跑哪些抓取'
         type: choice
         default: all
-        options: [all, siliconflow, huaweicloud, tokenhub, jdcloud, aa, meta]
+        options:
+          - all
+          - siliconflow
+          - huaweicloud
+          - tokenhub
+          - jdcloud
+          - baichuan
+          - lingyiwanwu
+          - deepseek
+          - zhipu
+          - stepfun
+          - minimax
+          - baidu
+          - aliyun
+          - doubao
+          - xfyun
+          - aa
+          - meta
 
 permissions:
   contents: write
@@ -40,30 +57,81 @@ jobs:
       - run: npm ci
 
       # 站点改版时抓取会失败，用 continue-on-error 保住上一次的数据继续发布
+      # 手动触发时只跑 target 指定的平台；定时任务（没有 inputs）跑全部
       - name: 抓硅基流动全量价格
-        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'siliconflow'
         continue-on-error: true
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run data:siliconflow
 
       - name: 抓华为云 MaaS 全量价格
-        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'tokenhub' && github.event.inputs.target != 'jdcloud' }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'huaweicloud'
         continue-on-error: true
         run: npm run data:huaweicloud
 
       - name: 抓腾讯云 TokenHub 全量价格
-        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'jdcloud' }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'tokenhub'
         continue-on-error: true
         run: npm run data:tokenhub
 
       - name: 抓京东云 JoyBuilder 全量价格
-        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'tokenhub' }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'jdcloud'
         continue-on-error: true
         run: npm run data:jdcloud
 
+      - name: 抓百川智能价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'baichuan'
+        continue-on-error: true
+        run: npm run data:baichuan
+
+      - name: 抓零一万物价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'lingyiwanwu'
+        continue-on-error: true
+        run: npm run data:lingyiwanwu
+
+      - name: 抓 DeepSeek 官方价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'deepseek'
+        continue-on-error: true
+        run: npm run data:deepseek
+
+      - name: 抓智谱 BigModel 价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'zhipu'
+        continue-on-error: true
+        run: npm run data:zhipu
+
+      - name: 抓阶跃星辰价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'stepfun'
+        continue-on-error: true
+        run: npm run data:stepfun
+
+      - name: 抓 MiniMax 价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'minimax'
+        continue-on-error: true
+        run: npm run data:minimax
+
+      - name: 抓百度千帆价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'baidu'
+        continue-on-error: true
+        run: npm run data:baidu
+
+      - name: 抓阿里云百炼价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aliyun'
+        continue-on-error: true
+        run: npm run data:aliyun
+
+      - name: 抓火山方舟价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'doubao'
+        continue-on-error: true
+        run: npm run data:doubao
+
+      - name: 抓讯飞星辰 MaaS 价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'xfyun'
+        continue-on-error: true
+        run: npm run data:xfyun
+
       - name: 抓 Artificial Analysis 排行榜
-        if: ${{ github.event.inputs.target != 'siliconflow' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'tokenhub' && github.event.inputs.target != 'jdcloud' && github.event.inputs.target != 'meta' }}
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'
         continue-on-error: true
         run: npm run data:aa
 
@@ -77,6 +145,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: AI 模型画像增量增强
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'meta'
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -106,7 +175,7 @@ jobs:
 
       # 用 GITHUB_TOKEN 推送的提交不会自动触发 deploy 工作流，这里显式派发一次
       - name: 触发部署
-        if: ${{ steps.commit.outputs.changed == 'true' }}
+        if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main

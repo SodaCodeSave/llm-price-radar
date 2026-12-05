@@ -1891,6 +1891,13 @@ md-elevated-card.mcard,
   font-weight: 500;
 }
 
+.plan-card__converted {
+  flex-basis: 100%;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .plan-card__benefits {
   display: flex;
   flex-direction: column;

@@ -11,24 +11,26 @@
 - **排行榜**：AA 智能指数 ÷ 综合价 = 性价比，直接告诉你「谁更能打、谁更划算」
 - **套餐对比**：Coding Plan 订阅横评，只比价格与权益，列出可用模型
 
-当前收录 **221 个模型 / 14 家平台**：
+当前收录 **351 个模型 / 16 家平台**：
 
 | 平台 | 模型数 | 说明 |
 | --- | --- | --- |
 | 硅基流动 SiliconCloud | 69 | 聚合平台，价格页按厂商折叠、含 2:00–8:00 错峰价，数据由抓取脚本生成 |
-| 火山方舟 · 豆包 | 16 | 豆包 Seed 系列 + 托管的 GLM / Kimi / DeepSeek，含缓存存储费说明 |
-| 百度千帆 · 文心 | 13 | ERNIE 系列 + 托管的 GLM / Kimi / Qwen3.5，官方按元/千 tokens 公示 |
-| 智谱 BigModel | 9 | GLM 系列，32K 分档 + 缓存命中价 |
-| 腾讯混元 | 7 | 刊例价，HY 2.0 按 32K / 128K 分档 |
-| 阶跃星辰 | 6 | Step 系列，缓存命中价约为输入价 1/10 |
-| Kimi · 月之暗面 | 6 | K3 / K2 系列，1M 上下文，缓存写入按 TTL 单独计费 |
-| 阿里云百炼 · 千问 | 5 | 部分模型按单次请求输入长度分档（如 >256K 加价） |
-| 讯飞星火 | 4 | Spark X2 系列，含两个免费端侧模型 |
-| MiniMax | 3 | 按输入长度分档，M3 系列为永久五折价 |
-| DeepSeek | 2 | 官方直营，高峰 / 空闲两档单价 |
+| 阿里云百炼 · 千问 | 51 | 通义千问官方平台，按单次请求输入长度分档，只收录「全球」地域，数据由抓取脚本生成 |
+| 讯飞星火 | 37 | 讯飞星辰 MaaS 推理定价，含 Spark X2 系列与托管的 GLM / Kimi / DeepSeek，数据由抓取脚本生成 |
 | 腾讯云 TokenHub | 37 | 腾讯云 MaaS 聚合平台，一个 OpenAI 兼容端点调多家模型；广州地域刊例价，DeepSeek 分峰谷，数据由抓取脚本生成 |
 | 京东云 JoyBuilder | 37 | 京东云模型开发平台 2.0，官方价按元/千 token 公示，此处统一折算；含第三方供给模型，数据由抓取脚本生成 |
+| 智谱 BigModel | 34 | GLM 系列，32K 分档 + 缓存命中价，数据由抓取脚本生成 |
+| 百度千帆 · 文心 | 18 | ERNIE 系列 + 托管的 GLM / Kimi / Qwen3.5，官方按元/千 tokens 公示，数据由抓取脚本生成 |
+| 火山方舟 · 豆包 | 17 | 豆包 Seed 系列 + 托管的 GLM / Kimi / DeepSeek，含缓存存储费说明，数据由抓取脚本生成 |
+| 百川智能 | 12 | Baichuan-M / Baichuan4 / 3 / 2 系列，部分模型输入输出合并计价，数据由抓取脚本生成 |
+| 阶跃星辰 | 11 | Step 系列 + 语音模型，缓存命中价约为输入价 1/10，数据由抓取脚本生成 |
+| 腾讯混元 | 7 | 刊例价，HY 2.0 按 32K / 128K 分档；官方价格表为图片，暂为手工维护 |
 | 华为云 MaaS | 7 | ModelArts Studio 预置模型，价格页抓取；openPangu 3 个 + GLM 3 个 + DeepSeek 1 个，含忙闲时与 32K 分档 |
+| Kimi · 月之暗面 | 6 | K3 / K2 系列，1M 上下文，缓存写入按 TTL 单独计费；价格表由前端组件渲染，暂为手工维护 |
+| MiniMax | 4 | 按输入长度分档，M3 系列为永久五折价，数据由抓取脚本生成 |
+| DeepSeek | 2 | 官方直营，高峰 / 空闲两档单价，数据由抓取脚本生成 |
+| 零一万物 | 2 | Yi-Lightning / Yi-Vision-V2，按「价格/1M token」合并计价，数据由抓取脚本生成 |
 
 > 硅基流动的生图 / 语音 / 视频模型按张、按秒、按字符计费，与 token 口径不同，暂未并入（抓取时自动跳过并打印清单）。
 
@@ -128,14 +130,34 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  ├─ scrape-huaweicloud.mjs  # 抓华为云 MaaS 计费表（含 rowspan 还原）与模型元数据
 │  │  ├─ scrape-tokenhub.mjs     # 抓腾讯云 TokenHub 广州语言模型价格表（含峰谷/长度分档）
 │  │  ├─ scrape-jdcloud.mjs      # 抓京东云在线推理 markdown 价格表（元/千 token）
+│  │  ├─ scrape-baichuan.mjs     # 抓百川智能价格表（静态 HTML）
+│  │  ├─ scrape-lingyiwanwu.mjs  # 抓零一万物文档里的 RSC 价格表
+│  │  ├─ scrape-deepseek.mjs     # 抓 DeepSeek 官方价格表（峰谷价）
+│  │  ├─ scrape-zhipu.mjs        # 抓智谱 Mintlify 定价 Markdown
+│  │  ├─ scrape-stepfun.mjs      # 抓阶跃星辰 Mintlify 定价 Markdown
+│  │  ├─ scrape-minimax.mjs      # 抓 MiniMax 语言模型价格表
+│  │  ├─ scrape-baidu.mjs        # 抓百度千帆价格表（补齐缺失 <tr> 后还原 rowspan）
+│  │  ├─ scrape-aliyun.mjs       # 抓阿里百炼 token 价格表（按地域与长度分档）
+│  │  ├─ scrape-doubao.mjs       # 抓火山方舟文档 API 里的 MDContent
+│  │  ├─ scrape-xfyun.mjs        # 抓讯飞星辰 MaaS 模型列表接口
 │  │  ├─ fetch-aa.mjs            # 从 AA 排行榜页提取评测快照
 │  │  └─ grab.mjs                # 通用无头浏览器抓取（客户端渲染页面）
 │  ├─ builders/                # 解析抓取结果并合并进 pricing.json
 │  │  ├─ build-siliconflow.mjs
 │  │  ├─ build-huaweicloud.mjs
 │  │  ├─ build-tokenhub.mjs
-│  │  └─ build-jdcloud.mjs
-│  ├─ lib/                     # 浏览器探测 / 幂等写入等公共模块
+│  │  ├─ build-jdcloud.mjs
+│  │  ├─ build-baichuan.mjs
+│  │  ├─ build-lingyiwanwu.mjs
+│  │  ├─ build-deepseek.mjs
+│  │  ├─ build-zhipu.mjs
+│  │  ├─ build-stepfun.mjs
+│  │  ├─ build-minimax.mjs
+│  │  ├─ build-baidu.mjs
+│  │  ├─ build-aliyun.mjs
+│  │  ├─ build-doubao.mjs
+│  │  └─ build-xfyun.mjs
+│  ├─ lib/                     # 浏览器探测 / 幂等写入 / HTML 网格 / Markdown 表格
 │  ├─ assets/                  # app-icon.{html,png} 图标源文件
 │  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
 │  └─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
@@ -219,11 +241,21 @@ Actions 抓取 ──▶ src/data/*.json ──▶ dist/（打包进 bundle）�
 ### 本地维护数据
 
 ```bash
-npm run data:all                     # 硅基流动 + 华为云 + TokenHub + JoyBuilder + AA 快照 + 同步
+npm run data:all                     # 全部平台 + AA 快照 + 同步
 npm run data:siliconflow             # 只抓硅基流动（需要本机 Edge / Chrome）
 npm run data:huaweicloud             # 只抓华为云 MaaS（纯 fetch，无需浏览器）
 npm run data:tokenhub                # 只抓腾讯云 TokenHub（纯 fetch）
 npm run data:jdcloud                 # 只抓京东云 JoyBuilder（纯 fetch）
+npm run data:baichuan                # 只抓百川智能（纯 fetch）
+npm run data:lingyiwanwu             # 只抓零一万物（纯 fetch）
+npm run data:deepseek                # 只抓 DeepSeek（纯 fetch）
+npm run data:zhipu                   # 只抓智谱 BigModel（纯 fetch，读官方 Markdown）
+npm run data:stepfun                 # 只抓阶跃星辰（纯 fetch，读官方 Markdown）
+npm run data:minimax                 # 只抓 MiniMax（纯 fetch）
+npm run data:baidu                   # 只抓百度千帆（纯 fetch）
+npm run data:aliyun                  # 只抓阿里云百炼（纯 fetch）
+npm run data:doubao                  # 只抓火山方舟（纯 fetch，读文档 API）
+npm run data:xfyun                   # 只抓讯飞星辰 MaaS（纯 fetch）
 npm run data:aa                      # 只刷 AA 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
@@ -242,7 +274,25 @@ npm run data:page -- <url>           # 渲染任意客户端渲染页，导出�
 「在线推理按 token 后付费」表格，官方按元/千 token 公示，脚本统一 ×1000 折算成元/百万 tokens，
 长度分档解析出阈值并进 `tiers`；按小时 / 按字符计费的模型自动跳过。两家都是静态页，直接 `fetch`。
 
-`data:meta` 给价格数据补模型画像。先按模型名归一化去重（221 条压到 162 个唯一模型），
+新增的平台全部优先走纯 `fetch`，只有确实拿不到结构化数据时才保留手工维护：
+
+| 脚本 | 数据源形态 | 处理要点 |
+| --- | --- | --- |
+| `data:baichuan` | 静态 HTML 表格 | 元/千 tokens ×1000；单列价为输入输出合并计价；2-53B 的时段价进 `tiers` |
+| `data:lingyiwanwu` | Next.js RSC 载荷 | 从 flight 数据里按「模型 / 上下文 / 特性 / 场景 / 价格」五元组还原，合并计价 |
+| `data:deepseek` | 静态 HTML 表格 | 高峰价为基准、空闲价进 `tiers`；模型 id 与版本号分列读取 |
+| `data:zhipu` | Mintlify Markdown | 按「输入单价 / 输出单价 / 缓存命中」表头筛选，折叠区去掉引用前缀，长度分档进 `tiers` |
+| `data:stepfun` | Mintlify Markdown | 取缓存未命中、缓存命中、输出三列，语音 token 表按多模态收录 |
+| `data:minimax` | 静态 HTML 表格 | 「原价 折后价」取折后；优先服务标签页（1.5 倍）不并入 |
+| `data:baidu` | 静态 HTML 表格 | 官方表偶有漏写 `<tr>`，先补齐再按 rowspan 还原；元/千 tokens 折算，峰谷与长度分档进 `tiers` |
+| `data:aliyun` | 静态 HTML 表格 | 只取「全球」地域；输入一列、输出可能分非思考 / 思考两列，长度分档进 `tiers` |
+| `data:doubao` | 文档中心 JSON | 读 `MDContent` 的 Markdown 表，缓存存储与音频输入价写进说明 |
+| `data:xfyun` | 模型列表 JSON | 只收录开放推理报价的模型，微调底座（`Qwen_v2.x`、`internlm`）跳过 |
+
+腾讯混元的价格表在文档里是图片，Kimi 的表格由前端组件渲染（`.md` 里表格为空），
+两家的 `curl` 与 Markdown 都拿不到价格，因此仍是手工维护；页面改版后重跑脚本或直接改 `pricing.json`。
+
+`data:meta` 给价格数据补模型画像。先按模型名归一化去重（跨平台的同款模型只处理一次），
 再用 DeepSeek Search API 取官方文档、社区资料的摘要，交给可配置的 OpenAI 兼容模型抽取 JSON。
 搜索固定用 DeepSeek，抽取模型可换：`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` 三个环境变量任选供应商，
 默认 DeepSeek `deepseek-flash`。结果含参数规模（MoE 分总参数与激活参数）、深度思考、擅长领域、

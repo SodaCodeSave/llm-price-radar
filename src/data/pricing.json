@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T08:09:32.577Z",
+  "generatedAt": "2026-12-05T10:11:20.315Z",
   "currency": "CNY",
   "vendors": [
     {
@@ -183,6 +183,32 @@
       "note": "华为云 ModelArts Studio 模型即服务平台，预置模型按 token 后付费，部分模型支持前缀缓存。",
       "icon": "HuaweiCloud",
       "badge": "聚合平台"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川智能",
+      "shortName": "BC",
+      "color": "#1A5CFF",
+      "homepage": "https://www.baichuan-ai.com",
+      "pricingUrl": "https://platform.baichuan-ai.com/prices",
+      "apiKeysUrl": "https://platform.baichuan-ai.com/console/apikey",
+      "keyHint": "sk-...",
+      "note": "百川智能官方开放平台，医疗增强模型会自动触发医疗搜索并按次单独计费（未并入 token 价格）。",
+      "icon": "Baichuan",
+      "badge": "官方直营"
+    },
+    {
+      "id": "lingyiwanwu",
+      "name": "零一万物",
+      "shortName": "YI",
+      "color": "#0E7C66",
+      "homepage": "https://www.lingyiwanwu.com",
+      "pricingUrl": "https://platform.lingyiwanwu.com/docs",
+      "apiKeysUrl": "https://platform.lingyiwanwu.com/apikeys",
+      "keyHint": "sk-...",
+      "note": "零一万物官方 API，价格页按「元/百万 tokens」统一单价公示，输入输出合并计费。",
+      "icon": "Yi",
+      "badge": "官方直营"
     }
   ],
   "models": [
@@ -191,34 +217,31 @@
       "vendorId": "deepseek",
       "name": "DeepSeek-V4.1-Flash",
       "modelId": "deepseek-flash",
-      "aliases": [
-        "deepseek-chat",
-        "deepseek-v4-flash"
-      ],
       "contextLength": 1000000,
-      "maxOutput": 384000,
-      "category": "chat",
+      "category": "reasoning",
       "input": 2,
       "cachedInput": 0.04,
       "output": 8,
       "unit": "per_1m_tokens",
       "tags": [
+        "1M 上下文",
         "旗舰",
         "编程",
         "深度思考",
         "长上下文"
       ],
+      "note": "官方直营，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。",
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，含周末与节假日）",
+          "condition": "空闲时段（北京时间 00:30–08:30）",
           "input": 1,
-          "cachedInput": 0.02,
-          "output": 4
+          "cachedInput": null,
+          "output": 4,
+          "unit": "per_1m_tokens"
         }
       ],
-      "note": "旧模型名 deepseek-chat / deepseek-v4-flash 已停止独立计费，请求会路由至本模型并按本价格结算。",
-      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 671,
@@ -269,13 +292,13 @@
       "name": "DeepSeek-V4-Pro",
       "modelId": "deepseek-v4-pro",
       "contextLength": 1000000,
-      "maxOutput": 384000,
       "category": "reasoning",
       "input": 9,
       "cachedInput": 0.3,
       "output": 27,
       "unit": "per_1m_tokens",
       "tags": [
+        "1M 上下文",
         "旗舰",
         "编程",
         "数学",
@@ -285,17 +308,18 @@
         "MoE",
         "Function Call"
       ],
+      "note": "官方直营，区分高峰 / 空闲时段单价，空闲价格为高峰的一半。",
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "tiers": [
         {
-          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，含周末与节假日）",
+          "condition": "空闲时段（北京时间 00:30–08:30）",
           "input": 4.5,
-          "cachedInput": 0.15,
-          "output": 13.5
+          "cachedInput": null,
+          "output": 13.5,
+          "unit": "per_1m_tokens"
         }
       ],
-      "note": "并发上限 500，适合硬推理任务；高峰期成本约为 Flash 的 4.5 倍。",
-      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 1600,
@@ -354,468 +378,19 @@
       }
     },
     {
-      "id": "qwen4-max",
-      "vendorId": "aliyun",
-      "name": "Qwen4-Max",
-      "modelId": "qwen4-max",
-      "contextLength": 1000000,
-      "maxOutput": 262144,
-      "category": "multimodal",
-      "input": 10,
-      "output": 30,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "科学计算",
-        "深度思考",
-        "多模态",
-        "长上下文",
-        "MoE",
-        "Function Call",
-        "前缀缓存"
-      ],
-      "note": "支持文本 / 图像 / 视频输入；Batch File 为 5 元 / 15 元，Batch Chat 限时 5 折。",
-      "sourceUrl": "https://help.aliyun.com/zh/model-studio/qwen4-max",
-      "updatedAt": "2026-12-02",
-      "iconBrand": "Qwen",
-      "aiMeta": {
-        "params": {
-          "totalB": 2400,
-          "activeB": 71,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/zh/press-room/alibaba-unveils-qwen4-max?_p_lc=1&utm_source=toolbit.ai&utm_medium=referral#1",
-            "https://www.alibabagroup.com/zh-HK/document-2060139246777270272"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1784685#1",
-            "https://developer.aliyun.com/article/1785163#1",
-            "https://developer.aliyun.com/article/1793894"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "code",
-            "agent",
-            "vision",
-            "science"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/zh/press-room/alibaba-unveils-qwen4-max?_p_lc=1&utm_source=toolbit.ai&utm_medium=referral#1",
-            "https://www.alibabagroup.com/zh-HK/document-2060139246777270272"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "long_context",
-            "moe",
-            "tool_call",
-            "prefix_cache"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1793894",
-            "https://developer.aliyun.com/article/1785163#1",
-            "https://www.alibabacloud.com/zh/press-room/alibaba-unveils-qwen4-max?_p_lc=1&utm_source=toolbit.ai&utm_medium=referral#1"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1784685#1",
-            "https://developer.aliyun.com/article/1785163#1",
-            "https://www.alibabacloud.com/zh/press-room/alibaba-unveils-qwen4-max?_p_lc=1&utm_source=toolbit.ai&utm_medium=referral#1"
-          ]
-        },
-        "summary": "千问系列旗舰多模态智能体基座模型"
-      }
-    },
-    {
-      "id": "qwen38-max",
-      "vendorId": "aliyun",
-      "name": "Qwen3.8-Max",
-      "modelId": "qwen3.8-max",
-      "contextLength": 1000000,
-      "maxOutput": 131072,
-      "category": "reasoning",
-      "input": 12,
-      "cachedInput": 1.5,
-      "output": 36,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "数学",
-        "智能体",
-        "视觉理解",
-        "科学计算",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "sourceUrl": "https://www.aliyun.com/product/bailian",
-      "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen",
-      "aiMeta": {
-        "params": {
-          "totalB": 2400,
-          "activeB": null,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "math",
-            "agent",
-            "vision",
-            "science"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1753496#1",
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-8-max#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1",
-            "https://platform.qianwenai.com/docs/models/qwen3-8-max"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
-          ]
-        },
-        "summary": "2.4万亿参数MoE旗舰，擅长编程、推理与长程智能体任务"
-      }
-    },
-    {
-      "id": "qwen38-flash",
-      "vendorId": "aliyun",
-      "name": "Qwen3.8-Flash",
-      "modelId": "qwen3.8-flash",
-      "contextLength": 1000000,
-      "maxOutput": 131072,
-      "category": "multimodal",
-      "input": 0.8,
-      "cachedInput": 0.1,
-      "output": 2.7,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "高性价比",
-        "通用",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "note": "1M 上下文全程统一单价，不按输入长度分档加价。",
-      "sourceUrl": "https://www.aliyun.com/product/bailian",
-      "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen",
-      "aiMeta": {
-        "params": {
-          "totalB": 125,
-          "activeB": 6,
-          "confidence": "high",
-          "sources": [
-            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
-            "https://developer.aliyun.com/article/1760425#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
-            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "agent",
-            "vision"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1765074#1",
-            "https://developer.aliyun.com/article/1793119",
-            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1765074#1",
-            "https://developer.aliyun.com/article/1793119",
-            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
-          ]
-        },
-        "tier": {
-          "value": "value",
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1793119",
-            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text"
-          ]
-        },
-        "summary": "高性价比百万上下文多模态MoE模型"
-      }
-    },
-    {
-      "id": "qwen37-plus",
-      "vendorId": "aliyun",
-      "name": "Qwen3.7-Plus",
-      "modelId": "qwen3.7-plus",
-      "contextLength": 1000000,
-      "maxOutput": 131072,
-      "category": "multimodal",
-      "input": 2,
-      "cachedInput": 0.4,
-      "output": 8,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "视觉理解",
-        "智能体",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "tiers": [
-        {
-          "condition": "单次请求输入 > 256K tokens",
-          "input": 6,
-          "output": 24
-        }
-      ],
-      "sourceUrl": "https://www.aliyun.com/product/bailian",
-      "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen",
-      "aiMeta": {
-        "params": {
-          "totalB": 35,
-          "activeB": 17,
-          "confidence": "low",
-          "sources": [
-            "https://developer.aliyun.com/article/1741791#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1761446#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "vision",
-            "agent"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1761446#1",
-            "https://developer.aliyun.com/article/1741791#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1761446#1",
-            "https://developer.aliyun.com/article/1741791#1"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1741791#1"
-          ]
-        },
-        "summary": "均衡型百万上下文多模态旗舰模型"
-      }
-    },
-    {
-      "id": "qwen37-max",
-      "vendorId": "aliyun",
-      "name": "Qwen3.7-Max",
-      "modelId": "qwen3.7-max",
-      "contextLength": 1000000,
-      "maxOutput": 131072,
-      "category": "reasoning",
-      "input": 12,
-      "cachedInput": 1.5,
-      "output": 36,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "智能体",
-        "科学计算",
-        "深度思考",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "sourceUrl": "https://www.aliyun.com/product/bailian",
-      "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen",
-      "aiMeta": {
-        "params": {
-          "totalB": 1000,
-          "activeB": null,
-          "confidence": "low",
-          "sources": [
-            "https://developer.aliyun.com/article/1793638"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max.md",
-            "https://cdn.jsdelivr.net/gh/QianWen-AI/qianwen-ai@HEAD/skills/models/qianwen-model-selector/cdn/references/qianwen-model-list.md#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "code",
-            "agent",
-            "science"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max.md",
-            "https://www.deeplearning.ai/the-batch/qwen3-7-max-adds-speed-and-power#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max.md",
-            "https://developer.aliyun.com/article/1793638",
-            "https://www.deeplearning.ai/the-batch/qwen3-7-max-adds-speed-and-power#1"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max.md",
-            "https://developer.aliyun.com/article/1793638"
-          ]
-        },
-        "summary": "面向长周期智能体任务的旗舰级文本模型"
-      }
-    },
-    {
       "id": "glm-5.4",
       "vendorId": "zhipu",
       "name": "GLM-5.4",
       "modelId": "glm-5.4",
       "contextLength": 1000000,
-      "category": "reasoning",
+      "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
-      "tags": [
-        "Loop Transformer",
-        "旗舰",
-        "编程",
-        "数学",
-        "科学计算",
-        "深度思考",
-        "视觉理解",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文"
-      ],
-      "note": "支持图片 / 视频 / 文件 / 文本输入，缓存存储当前限时免费。",
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 750,
@@ -870,7 +445,19 @@
           ]
         },
         "summary": "采用Loop Transformer的旗舰推理与泛Coding模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "科学计算",
+        "深度思考",
+        "视觉理解",
+        "多模态",
+        "Function Call",
+        "前缀缓存",
+        "长上下文"
+      ]
     },
     {
       "id": "glm-5.3",
@@ -878,22 +465,14 @@
       "name": "GLM-5.3",
       "modelId": "glm-5.3",
       "contextLength": 1000000,
-      "category": "reasoning",
+      "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "智能体",
-        "深度思考",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 753,
@@ -940,7 +519,16 @@
           ]
         },
         "summary": "面向复杂编码与智能体任务的旗舰级MoE模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "智能体",
+        "深度思考",
+        "Function Call",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "glm-5.3-flash",
@@ -948,27 +536,14 @@
       "name": "GLM-5.3-Flash",
       "modelId": "glm-5.3-flash",
       "contextLength": 1000000,
-      "category": "multimodal",
+      "category": "chat",
       "input": 0.8,
       "cachedInput": 0.23,
       "output": 2.8,
       "unit": "per_1m_tokens",
-      "tags": [
-        "高性价比",
-        "通用",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "note": "限时活动价：输入 0.4 元、缓存命中 0.115 元、输出 1.4 元，结束后恢复标准价。",
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 320,
@@ -1029,7 +604,20 @@
           ]
         },
         "summary": "低成本高效的320B原生多模态推理模型"
-      }
+      },
+      "tags": [
+        "高性价比",
+        "通用",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
+        "多模态",
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "glm-5.3-flashx",
@@ -1037,24 +625,14 @@
       "name": "GLM-5.3-FlashX",
       "modelId": "glm-5.3-flashx",
       "contextLength": 1000000,
-      "category": "multimodal",
+      "category": "chat",
       "input": 2,
       "cachedInput": 0.57,
       "output": 7,
       "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "长上下文",
-        "MoE",
-        "前缀缓存"
-      ],
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 320,
@@ -1108,7 +686,18 @@
           ]
         },
         "summary": "高速低成本的原生多模态推理模型"
-      }
+      },
+      "tags": [
+        "轻量",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
+        "多模态",
+        "长上下文",
+        "MoE",
+        "前缀缓存"
+      ]
     },
     {
       "id": "glm-5.2",
@@ -1116,23 +705,14 @@
       "name": "GLM-5.2",
       "modelId": "glm-5.2",
       "contextLength": 1000000,
-      "category": "reasoning",
+      "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "数学",
-        "智能体",
-        "深度思考",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 753,
@@ -1189,29 +769,41 @@
           ]
         },
         "summary": "面向长时程编程与智能体任务的1M上下文旗舰MoE模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "Function Call",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "glm-5.1",
       "vendorId": "zhipu",
       "name": "GLM-5.1",
       "modelId": "glm-5.1",
-      "contextLength": 200000,
-      "category": "reasoning",
+      "contextLength": null,
+      "category": "chat",
       "input": 6,
       "cachedInput": 1.3,
       "output": 24,
       "unit": "per_1m_tokens",
       "tiers": [
         {
-          "condition": "单次请求输入 ≥ 32K tokens",
+          "condition": "输入长度 ≥32K",
           "input": 8,
           "cachedInput": 2,
-          "output": 28
+          "output": 28,
+          "unit": "per_1m_tokens"
         }
       ],
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 744,
@@ -1281,27 +873,13 @@
       "contextLength": 200000,
       "category": "chat",
       "input": 0,
-      "cachedInput": 0,
+      "cachedInput": null,
       "output": 0,
       "unit": "per_1m_tokens",
       "free": true,
-      "tags": [
-        "免费",
-        "轻量",
-        "通用",
-        "编程",
-        "数学",
-        "智能体",
-        "角色扮演",
-        "深度思考",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "note": "输入、输出、缓存全部免费，适合做批量预处理与灰度验证。",
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 30,
@@ -1356,36 +934,44 @@
           ]
         },
         "summary": "轻量级MoE推理与智能编码模型"
-      }
+      },
+      "tags": [
+        "轻量",
+        "通用",
+        "编程",
+        "数学",
+        "智能体",
+        "角色扮演",
+        "深度思考",
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "glm-4.6v",
       "vendorId": "zhipu",
       "name": "GLM-4.6V",
       "modelId": "glm-4.6v",
-      "contextLength": 128000,
+      "contextLength": null,
       "category": "vision",
       "input": 1,
+      "cachedInput": 0.2,
       "output": 3,
       "unit": "per_1m_tokens",
-      "tags": [
-        "视觉理解",
-        "数学",
-        "编程",
-        "深度思考",
-        "多模态",
-        "长上下文",
-        "Function Call"
-      ],
       "tiers": [
         {
-          "condition": "单次请求输入 32K–128K tokens",
+          "condition": "输入长度 [32K, 128K)",
           "input": 2,
-          "output": 6
+          "cachedInput": 0.4,
+          "output": 6,
+          "unit": "per_1m_tokens"
         }
       ],
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 108,
@@ -1432,7 +1018,16 @@
         },
         "tier": null,
         "summary": "面向视觉理解的多模态推理模型"
-      }
+      },
+      "tags": [
+        "视觉理解",
+        "数学",
+        "编程",
+        "深度思考",
+        "多模态",
+        "长上下文",
+        "Function Call"
+      ]
     },
     {
       "id": "glm-ocr",
@@ -1442,19 +1037,12 @@
       "contextLength": 32000,
       "category": "vision",
       "input": 0.2,
+      "cachedInput": null,
       "output": 0.2,
       "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "中文",
-        "视觉理解",
-        "OCR",
-        "多模态",
-        "长上下文"
-      ],
-      "note": "轻量专业 OCR 模型，仅支持 PDF / 图片输入，不支持 Batch API。",
-      "sourceUrl": "https://bigmodel.cn/pricing",
-      "updatedAt": "2026-12-04",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
           "totalB": 0.9,
@@ -1507,7 +1095,15 @@
           ]
         },
         "summary": "轻量级高精度文档OCR模型"
-      }
+      },
+      "tags": [
+        "轻量",
+        "中文",
+        "视觉理解",
+        "OCR",
+        "多模态",
+        "长上下文"
+      ]
     },
     {
       "id": "kimi-k3.1-pro",
@@ -1954,23 +1550,12 @@
       "vendorId": "minimax",
       "name": "MiniMax-M4",
       "modelId": "MiniMax-M4",
-      "category": "multimodal",
+      "category": "chat",
       "input": 5,
       "cachedInput": 0.3,
       "output": 20,
       "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "智能体",
-        "科学计算",
-        "通用",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
+      "note": "MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。",
       "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -2029,7 +1614,19 @@
           ]
         },
         "summary": "原生多模态百万上下文开源旗舰模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "智能体",
+        "科学计算",
+        "通用",
+        "深度思考",
+        "多模态",
+        "Function Call",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "minimax-m3.1-flash",
@@ -2041,16 +1638,7 @@
       "cachedInput": 0.1,
       "output": 4,
       "unit": "per_1m_tokens",
-      "tags": [
-        "高性价比",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "长上下文",
-        "MoE"
-      ],
+      "note": "MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。",
       "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -2101,7 +1689,17 @@
           ]
         },
         "summary": "面向编码与智能体任务的高性价比多模态MoE模型"
-      }
+      },
+      "tags": [
+        "高性价比",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
+        "多模态",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "minimax-m3",
@@ -2113,25 +1711,16 @@
       "cachedInput": 0.42,
       "output": 8.4,
       "unit": "per_1m_tokens",
-      "tags": [
-        "永久五折",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "长上下文",
-        "MoE"
-      ],
       "tiers": [
         {
-          "condition": "输入 > 512K tokens",
+          "condition": "> 512K 输入 tokens",
           "input": 4.2,
           "cachedInput": 0.84,
-          "output": 16.8
+          "output": 16.8,
+          "unit": "per_1m_tokens"
         }
       ],
-      "note": "表内为永久五折后的实际单价，原价 4.20 / 16.80 元；优先服务按 1.5 倍计费。",
+      "note": "MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。",
       "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -2176,7 +1765,16 @@
         },
         "tier": null,
         "summary": "428B MoE原生多模态推理模型"
-      }
+      },
+      "tags": [
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
+        "多模态",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "hunyuan-hy-2.0-think",
@@ -2655,684 +2253,20 @@
       }
     },
     {
-      "id": "doubao-seed-evolving",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-Evolving",
-      "modelId": "doubao-seed-evolving",
-      "contextLength": 1024000,
-      "category": "reasoning",
-      "input": 6,
-      "cachedInput": 1.2,
-      "output": 30,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文"
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/ark/region:cn-beijing/docs/latest-model",
-            "https://docs.volcengine.com/docs/ark/latest-model"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "code",
-            "agent",
-            "vision"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/ark/region:cn-beijing/docs/latest-model",
-            "https://docs.volcengine.com/docs/ark/latest-model"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://docs.volcengine.com/docs/ark/latest-model",
-            "https://docs.volcengine.com/docs/ark/latest-model?lang=zh"
-          ]
-        },
-        "tier": null,
-        "summary": "面向长程Agent与Coding的持续进化模型"
-      }
-    },
-    {
-      "id": "doubao-seed-2.1-pro",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.1-Pro",
-      "modelId": "doubao-seed-2.1-pro",
-      "contextLength": 1024000,
-      "category": "reasoning",
-      "input": 6,
-      "cachedInput": 1.2,
-      "output": 30,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "中文",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文"
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro",
-            "https://pirouter.ai/zh/blog/seed-2-1-family-model-guide"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "agent",
-            "vision",
-            "chinese"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro",
-            "https://beehive.maisolax.com/blog/doubao-seed-2-1/"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro",
-            "https://pirouter.ai/zh/blog/seed-2-1-family-model-guide"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "medium",
-          "sources": [
-            "https://beehive.maisolax.com/blog/doubao-seed-2-1/",
-            "https://www.prompttree.cn/model/6a41f1297f9bc2ee58c7aa0f"
-          ]
-        },
-        "summary": "面向复杂编程与长链Agent的旗舰多模态推理模型"
-      }
-    },
-    {
-      "id": "doubao-seed-2.1-lite",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.1-Lite",
-      "modelId": "doubao-seed-2.1-lite",
-      "contextLength": 1024000,
-      "category": "multimodal",
-      "input": 0.8,
-      "cachedInput": 0.16,
-      "output": 2.7,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "通用",
-        "编程",
-        "视觉理解",
-        "智能体",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文"
-      ],
-      "note": "音频输入单价 12 元/百万 tokens，音频缓存命中 2.4 元。",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite",
-            "https://pirouter.ai/zh/blog/seed-2-1-family-model-guide"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "vision",
-            "agent"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite",
-            "https://pirouter.ai/zh/blog/seed-2-1-family-model-guide"
-          ]
-        },
-        "tier": {
-          "value": "light",
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite",
-            "https://www.datalearner.com/ai-models/pretrained-models/doubao-seed-2-1-lite#1"
-          ]
-        },
-        "summary": "轻量级全模态长上下文推理模型"
-      }
-    },
-    {
-      "id": "doubao-seed-2.1-turbo",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.1-Turbo",
-      "modelId": "doubao-seed-2.1-turbo",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 3,
-      "cachedInput": 0.6,
-      "output": 15,
-      "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-1-turbo",
-            "https://www.datalearner.com/ai-models/pretrained-models/doubao-seed-2-1-turbo#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "agent",
-            "vision"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-1-turbo"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context",
-            "prefix_cache"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-1-turbo",
-            "https://www.datalearner.com/ai-models/pretrained-models/doubao-seed-2-1-turbo#1"
-          ]
-        },
-        "tier": {
-          "value": "value",
-          "confidence": "medium",
-          "sources": [
-            "https://pirouter.ai/zh/blog/seed-2-1-family-model-guide",
-            "https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-1-turbo"
-          ]
-        },
-        "summary": "低成本低延迟的多模态推理模型"
-      },
-      "tags": [
-        "高性价比",
-        "通用",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文",
-        "前缀缓存"
-      ]
-    },
-    {
-      "id": "doubao-seed-2.0-pro",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.0-Pro",
-      "modelId": "doubao-seed-2.0-pro",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 3.2,
-      "cachedInput": 0.64,
-      "output": 16,
-      "unit": "per_1m_tokens",
-      "tiers": [
-        {
-          "condition": "输入 32K–128K",
-          "input": 4.8,
-          "cachedInput": 0.96,
-          "output": 24
-        },
-        {
-          "condition": "输入 128K–256K",
-          "input": 9.6,
-          "cachedInput": 1.92,
-          "output": 48
-        }
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 236,
-          "activeB": null,
-          "confidence": "low",
-          "sources": [
-            "https://ttech.xin/modelmp/model/1001"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "math",
-            "agent",
-            "vision"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro",
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro&Tab=model-info"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro",
-            "https://ttech.xin/modelmp/model/1001"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro",
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro&Tab=model-info"
-          ]
-        },
-        "summary": "旗舰级多模态推理与Agent模型"
-      },
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "数学",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ]
-    },
-    {
-      "id": "doubao-seed-2.0-lite",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.0-Lite",
-      "modelId": "doubao-seed-2.0-lite",
-      "contextLength": 256000,
-      "category": "multimodal",
-      "input": 0.6,
-      "cachedInput": 0.12,
-      "output": 3.6,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "通用",
-        "编程",
-        "智能体",
-        "深度思考",
-        "视觉理解",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
-      "tiers": [
-        {
-          "condition": "输入 32K–128K",
-          "input": 0.9,
-          "cachedInput": 0.18,
-          "output": 5.4
-        },
-        {
-          "condition": "输入 128K–256K",
-          "input": 1.8,
-          "cachedInput": 0.36,
-          "output": 10.8
-        }
-      ],
-      "note": "音频输入单价 9 元/百万 tokens。",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": null,
-          "activeB": 6,
-          "confidence": "low",
-          "sources": [
-            "https://models.sulat.com/models/zenmux-volcenginedoubao-seed-20-lite-d2fab0b0"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-lite",
-            "https://www.yun88.com/models/797.html#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "agent"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-lite",
-            "https://www.qiniu.com/ai/models#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-lite",
-            "https://models.sulat.com/models/zenmux-volcenginedoubao-seed-20-lite-d2fab0b0",
-            "https://modelscan.io/bytedance/doubao-seed-2-0-lite"
-          ]
-        },
-        "tier": {
-          "value": "light",
-          "confidence": "high",
-          "sources": [
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-lite",
-            "https://www.yun88.com/models/797.html#1"
-          ]
-        },
-        "summary": "面向企业规模化部署的轻量级全模态模型"
-      }
-    },
-    {
-      "id": "doubao-seed-2.0-mini",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-2.0-Mini",
-      "modelId": "doubao-seed-2.0-mini",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 0.2,
-      "cachedInput": 0.04,
-      "output": 2,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "通用",
-        "编程",
-        "中文",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文"
-      ],
-      "tiers": [
-        {
-          "condition": "输入 32K–128K",
-          "input": 0.4,
-          "cachedInput": 0.08,
-          "output": 4
-        },
-        {
-          "condition": "输入 128K–256K",
-          "input": 0.8,
-          "cachedInput": 0.16,
-          "output": 8
-        }
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 3,
-          "activeB": null,
-          "confidence": "low",
-          "sources": [
-            "https://ttech.xin/modelmp/model/1003"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/models/doubao-seed-2-0-mini.md",
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-mini"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "chinese",
-            "agent",
-            "vision"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://ark.volcengine.com/models/doubao-seed-2-0-mini.md",
-            "https://ttech.xin/modelmp/model/1003"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/models/doubao-seed-2-0-mini.md",
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-mini"
-          ]
-        },
-        "tier": {
-          "value": "light",
-          "confidence": "high",
-          "sources": [
-            "https://ark.volcengine.com/models/doubao-seed-2-0-mini.md",
-            "https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-mini"
-          ]
-        },
-        "summary": "低时延高并发的轻量全模态模型"
-      }
-    },
-    {
-      "id": "doubao-seed-character",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-Character",
-      "modelId": "doubao-seed-character",
-      "contextLength": 128000,
-      "category": "chat",
-      "input": 0.8,
-      "cachedInput": 0.16,
-      "output": 2,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "角色扮演",
-        "视觉理解",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文"
-      ],
-      "tiers": [
-        {
-          "condition": "输入 32K–128K",
-          "input": 1.2,
-          "cachedInput": 0.16,
-          "output": 6
-        }
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": null,
-        "strengths": {
-          "values": [
-            "roleplay"
-          ],
-          "confidence": "high",
-          "sources": []
-        },
-        "capabilities": {
-          "values": [
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": []
-        },
-        "tier": null,
-        "summary": "面向角色扮演与虚拟陪伴的模型"
-      }
-    },
-    {
-      "id": "doubao-seed-translation",
-      "vendorId": "doubao",
-      "name": "Doubao-Seed-Translation",
-      "modelId": "doubao-seed-translation",
-      "category": "chat",
-      "input": 1.2,
-      "output": 3.6,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "翻译"
-      ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": null,
-        "reasoning": {
-          "supported": false,
-          "confidence": "high",
-          "sources": [
-            "https://modelscan.io/bytedance/doubao-seed-translation"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "translation"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://model.aibase.com/zh/llm/%E5%AD%97%E8%8A%82Seed#1",
-            "https://302.ai/blog/302-ai-benchmark-lab-review-on-doubao-seed-translation/#comments#1"
-          ]
-        },
-        "capabilities": null,
-        "tier": null,
-        "summary": "面向多语言文本翻译的专业模型"
-      }
-    },
-    {
       "id": "doubao-glm-5.4",
       "vendorId": "doubao",
       "name": "GLM-5.4",
       "modelId": "glm-5.4",
       "originVendor": "智谱",
       "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3409,12 +2343,14 @@
       "modelId": "glm-5.3-flash",
       "originVendor": "智谱",
       "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 0.8,
       "cachedInput": 0.23,
       "output": 2.8,
       "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3498,12 +2434,14 @@
       "modelId": "glm-5.2",
       "originVendor": "智谱",
       "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3580,13 +2518,14 @@
       "modelId": "kimi-k3.1-pro",
       "originVendor": "Kimi",
       "iconBrand": "Kimi",
-      "contextLength": 1048576,
-      "category": "reasoning",
+      "contextLength": null,
+      "category": "chat",
       "input": 13,
       "cachedInput": 1.3,
       "output": 68,
       "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3657,24 +2596,26 @@
       "id": "doubao-deepseek-v4.1-flash",
       "vendorId": "doubao",
       "name": "DeepSeek-V4.1-Flash",
-      "modelId": "deepseek-v4-1-flash",
+      "modelId": "deepseek-v4.1-flash",
       "originVendor": "DeepSeek",
       "iconBrand": "DeepSeek",
-      "contextLength": 1000000,
+      "contextLength": null,
       "category": "chat",
       "input": 2,
       "cachedInput": 0.04,
       "output": 8,
       "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
       "tiers": [
         {
           "condition": "空闲时段",
           "input": 1,
           "cachedInput": 0.02,
-          "output": 4
+          "output": 4,
+          "unit": "per_1m_tokens"
         }
       ],
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3722,172 +2663,7 @@
       "tags": [
         "旗舰",
         "编程",
-        "深度思考",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "doubao-deepseek-v4-pro",
-      "vendorId": "doubao",
-      "name": "DeepSeek-V4-Pro",
-      "modelId": "deepseek-v4-pro",
-      "originVendor": "DeepSeek",
-      "iconBrand": "DeepSeek",
-      "contextLength": 1000000,
-      "category": "reasoning",
-      "input": 9,
-      "cachedInput": 0.3,
-      "output": 27,
-      "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 1600,
-          "activeB": 49,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
-            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
-            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "code",
-            "math",
-            "agent"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
-            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
-            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "long_context",
-            "moe",
-            "tool_call"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
-            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
-            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
-          ]
-        },
-        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
-      },
-      "tags": [
-        "旗舰",
-        "编程",
-        "数学",
-        "智能体",
-        "深度思考",
-        "长上下文",
-        "MoE",
-        "Function Call"
-      ]
-    },
-    {
-      "id": "doubao-deepseek-v4-flash",
-      "vendorId": "doubao",
-      "name": "DeepSeek-V4-Flash",
-      "modelId": "deepseek-v4-flash",
-      "originVendor": "DeepSeek",
-      "iconBrand": "DeepSeek",
-      "contextLength": 1000000,
-      "category": "chat",
-      "input": 3,
-      "cachedInput": 0.1,
-      "output": 9,
-      "unit": "per_1m_tokens",
-      "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 284,
-          "activeB": 13,
-          "confidence": "high",
-          "sources": [
-            "https://m.163.com/dy/article/KR9CH61U0511AQHO.html?referFrom=",
-            "https://developer.aliyun.com/article/1730877#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://m.163.com/dy/article/KR9CH61U0511AQHO.html?referFrom=",
-            "https://developer.aliyun.com/article/1730877#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "code",
-            "math",
-            "agent",
-            "science"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1730877#1",
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "long_context",
-            "moe",
-            "tool_call"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
-            "https://m.163.com/dy/article/KR9CH61U0511AQHO.html?referFrom=",
-            "https://ofox.ai/zh/models/deepseek/deepseek-v4-flash-0423"
-          ]
-        },
-        "tier": {
-          "value": "light",
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1730877#1",
-            "https://ofox.ai/zh/models/deepseek/deepseek-v4-flash-0423"
-          ]
-        },
-        "summary": "高效经济的百万上下文MoE模型"
-      },
-      "tags": [
-        "轻量",
-        "编程",
-        "数学",
-        "智能体",
-        "科学计算",
-        "深度思考",
-        "长上下文",
-        "MoE",
-        "Function Call"
+        "深度思考"
       ]
     },
     {
@@ -3895,34 +2671,23 @@
       "vendorId": "baidu",
       "name": "ERNIE-5.5-Flash",
       "modelId": "ernie-5.5-flash",
+      "contextLength": null,
       "category": "chat",
       "input": 1,
       "cachedInput": 0.1,
       "output": 4,
       "unit": "per_1m_tokens",
-      "tags": [
-        "活动价",
-        "预览版",
-        "编程",
-        "智能体",
-        "数学",
-        "科学计算",
-        "中文",
-        "深度思考",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。 高峰时段 8:00–22:00，空闲时段 22:00–次日 8:00。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "tiers": [
         {
-          "condition": "空闲时段 22:00–8:00",
+          "condition": "空闲时段（22:00–次日 8:00）",
           "input": 0.5,
           "cachedInput": 0.05,
-          "output": 2
+          "output": 2,
+          "unit": "per_1m_tokens"
         }
       ],
-      "note": "高峰时段为活动价 1 / 4 元，原价 2 / 8 元；空闲时段为活动价的一半。",
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -3972,7 +2737,19 @@
           ]
         },
         "summary": "面向编程与智能体任务的1M上下文MoE推理模型"
-      }
+      },
+      "tags": [
+        "预览版",
+        "编程",
+        "智能体",
+        "数学",
+        "科学计算",
+        "中文",
+        "深度思考",
+        "Function Call",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "baidu-ernie-5.1",
@@ -3982,16 +2759,20 @@
       "contextLength": 128000,
       "category": "chat",
       "input": 4,
+      "cachedInput": null,
       "output": 18,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "tiers": [
         {
           "condition": "输入 32K–128K",
           "input": 6,
-          "output": 22
+          "cachedInput": null,
+          "output": 22,
+          "unit": "per_1m_tokens"
         }
       ],
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05"
     },
     {
@@ -3999,11 +2780,13 @@
       "vendorId": "baidu",
       "name": "ERNIE-Light-DT",
       "modelId": "ernie-light-dt",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 0.8,
       "output": 28,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4069,13 +2852,13 @@
       "vendorId": "baidu",
       "name": "GLM-5.4",
       "modelId": "glm-5.4",
-      "originVendor": "智谱",
-      "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4151,13 +2934,13 @@
       "vendorId": "baidu",
       "name": "GLM-5.3",
       "modelId": "glm-5.3",
-      "originVendor": "智谱",
-      "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4222,13 +3005,13 @@
       "vendorId": "baidu",
       "name": "GLM-5.3-Flash",
       "modelId": "glm-5.3-flash",
-      "originVendor": "智谱",
-      "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 0.8,
       "cachedInput": 0.23,
       "output": 2.8,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4311,13 +3094,13 @@
       "vendorId": "baidu",
       "name": "GLM-5.2",
       "modelId": "glm-5.2",
-      "originVendor": "智谱",
-      "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 8,
       "cachedInput": 2,
       "output": 28,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4393,13 +3176,13 @@
       "vendorId": "baidu",
       "name": "GLM-5.2-Fast",
       "modelId": "glm-5.2-fast",
-      "originVendor": "智谱",
-      "iconBrand": "Zhipu",
+      "contextLength": null,
       "category": "chat",
       "input": 16,
       "cachedInput": 4,
       "output": 56,
       "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4467,15 +3250,13 @@
       "vendorId": "baidu",
       "name": "Kimi-K2.6",
       "modelId": "kimi-k2.6",
-      "originVendor": "Kimi",
-      "iconBrand": "Kimi",
-      "contextLength": 262144,
+      "contextLength": null,
       "category": "chat",
       "input": 6.5,
       "cachedInput": 1.1,
       "output": 27,
       "unit": "per_1m_tokens",
-      "note": "千帆页面标注为即将下线。",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4536,357 +3317,6 @@
       ]
     },
     {
-      "id": "baidu-qwen3.5-397b-a17b",
-      "vendorId": "baidu",
-      "name": "Qwen3.5-397B-A17B",
-      "modelId": "qwen3.5-397b-a17b",
-      "originVendor": "千问",
-      "iconBrand": "Qwen",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 1.2,
-      "output": 7.2,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "数学",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
-      "tiers": [
-        {
-          "condition": "输入 128K–256K",
-          "input": 3,
-          "output": 18
-        }
-      ],
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 397,
-          "activeB": 17,
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-397b-a17b#1",
-            "https://mp.weixin.qq.com/s/8GE07MflCJcS6IcJFkd68g?"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://mp.weixin.qq.com/s/8GE07MflCJcS6IcJFkd68g?",
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-397b-a17b#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "math",
-            "agent",
-            "vision"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-397b-a17b#1",
-            "https://mp.weixin.qq.com/s/8GE07MflCJcS6IcJFkd68g?"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-397b-a17b#1",
-            "https://mp.weixin.qq.com/s/8GE07MflCJcS6IcJFkd68g?"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://mp.weixin.qq.com/s/8GE07MflCJcS6IcJFkd68g?"
-          ]
-        },
-        "summary": "旗舰级原生视觉语言MoE模型，擅长代码与智能体任务"
-      }
-    },
-    {
-      "id": "baidu-qwen3.5-122b-a10b",
-      "vendorId": "baidu",
-      "name": "Qwen3.5-122B-A10B",
-      "modelId": "qwen3.5-122b-a10b",
-      "originVendor": "千问",
-      "iconBrand": "Qwen",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 0.8,
-      "output": 6.4,
-      "unit": "per_1m_tokens",
-      "tiers": [
-        {
-          "condition": "输入 128K–256K",
-          "input": 2,
-          "output": 16
-        }
-      ],
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 122,
-          "activeB": 10,
-          "confidence": "low",
-          "sources": [
-            "https://aihub.caict.ac.cn/models/Qwen/Qwen3.5-122B-A10B#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-122b-a10b#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "math",
-            "vision"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://aihub.caict.ac.cn/models/Qwen/Qwen3.5-122B-A10B#1",
-            "https://developer.aliyun.com/article/1713238#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "prefix_cache",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
-            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-5-122b-a10b#1"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1713238#1"
-          ]
-        },
-        "summary": "旗舰级开源多模态稀疏MoE模型"
-      },
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "数学",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ]
-    },
-    {
-      "id": "baidu-qwen3.5-27b",
-      "vendorId": "baidu",
-      "name": "Qwen3.5-27B",
-      "modelId": "qwen3.5-27b",
-      "originVendor": "千问",
-      "iconBrand": "Qwen",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 0.6,
-      "output": 4.8,
-      "unit": "per_1m_tokens",
-      "tiers": [
-        {
-          "condition": "输入 128K–256K",
-          "input": 1.8,
-          "output": 14.4
-        }
-      ],
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 27,
-          "activeB": 27,
-          "confidence": "low",
-          "sources": [
-            "https://cloud.tencent.cn/developer/article/2633077?policyId=1003#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://help.aliyun.com/zh/model-studio/qwen3-5-27b.md",
-            "https://platform.qianwenai.com/docs/models/qwen3-5-27b"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "vision",
-            "agent"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://cloud.luchentech.com/models/qwen/qwen-3.5-27b",
-            "https://cloud.tencent.cn/developer/article/2633077?policyId=1003#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://help.aliyun.com/zh/model-studio/qwen3-5-27b.md",
-            "https://platform.qianwenai.com/docs/models/qwen3-5-27b"
-          ]
-        },
-        "tier": null,
-        "summary": "27B密集型原生视觉语言模型，支持混合推理"
-      },
-      "tags": [
-        "通用",
-        "编程",
-        "视觉理解",
-        "智能体",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "baidu-qwen3.5-35b-a3b",
-      "vendorId": "baidu",
-      "name": "Qwen3.5-35B-A3B",
-      "modelId": "qwen3.5-35b-a3b",
-      "originVendor": "千问",
-      "iconBrand": "Qwen",
-      "contextLength": 256000,
-      "category": "chat",
-      "input": 0.4,
-      "output": 3.2,
-      "unit": "per_1m_tokens",
-      "tags": [
-        "轻量",
-        "通用",
-        "编程",
-        "数学",
-        "视觉理解",
-        "智能体",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
-      "tiers": [
-        {
-          "condition": "输入 128K–256K",
-          "input": 1.6,
-          "output": 12.8
-        }
-      ],
-      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 35.1,
-          "activeB": 3,
-          "confidence": "high",
-          "sources": [
-            "https://huggingface.co/open-athena/Qwen3.5-35B-A3B-Chat-Aligned-Base-2026.10.31?local-app=vllm#1"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1713238#1",
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-35b-a3b#1"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "math",
-            "vision",
-            "agent"
-          ],
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1713238#1",
-            "https://huggingface.co/open-athena/Qwen3.5-35B-A3B-Chat-Aligned-Base-2026.10.31?local-app=vllm#1"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "vision",
-            "multimodal",
-            "tool_call",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://developer.aliyun.com/article/1713238#1",
-            "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-35b-a3b#1",
-            "https://huggingface.co/open-athena/Qwen3.5-35B-A3B-Chat-Aligned-Base-2026.10.31?local-app=vllm#1"
-          ]
-        },
-        "tier": {
-          "value": "light",
-          "confidence": "medium",
-          "sources": [
-            "https://developer.aliyun.com/article/1713238#1"
-          ]
-        },
-        "summary": "高效轻量的35B稀疏多模态推理模型"
-      }
-    },
-    {
       "id": "stepfun-step-5",
       "vendorId": "stepfun",
       "name": "Step-5",
@@ -4896,18 +3326,7 @@
       "cachedInput": 0.7,
       "output": 20,
       "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "编程",
-        "智能体",
-        "视觉理解",
-        "深度思考",
-        "多模态",
-        "Function Call",
-        "前缀缓存",
-        "长上下文",
-        "MoE"
-      ],
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -4962,19 +3381,31 @@
           ]
         },
         "summary": "面向长上下文智能体与多模态任务的旗舰MoE模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
+        "多模态",
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "stepfun-step-5-preview",
       "vendorId": "stepfun",
-      "name": "Step-5 Preview",
+      "name": "Step-5-Preview",
       "modelId": "step-5-preview",
       "category": "chat",
       "input": 7,
       "cachedInput": 0.7,
       "output": 20,
       "unit": "per_1m_tokens",
-      "note": "缓存命中价自 2026-10-14 起由 0.35 元调整为 0.70 元；此前已按量付费的用户仍适用旧价。",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -5057,6 +3488,7 @@
       "cachedInput": 0.27,
       "output": 8.1,
       "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -5137,17 +3569,7 @@
       "cachedInput": 0.14,
       "output": 2.1,
       "unit": "per_1m_tokens",
-      "tags": [
-        "旗舰",
-        "通用",
-        "编程",
-        "数学",
-        "智能体",
-        "深度思考",
-        "Function Call",
-        "长上下文",
-        "MoE"
-      ],
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -5202,19 +3624,30 @@
           ]
         },
         "summary": "高速推理与智能体任务优化的旗舰级稀疏MoE模型"
-      }
+      },
+      "tags": [
+        "旗舰",
+        "通用",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "Function Call",
+        "长上下文",
+        "MoE"
+      ]
     },
     {
       "id": "stepfun-step-3.5-flash-2603",
       "vendorId": "stepfun",
-      "name": "Step-3.5-Flash (2603)",
+      "name": "Step-3.5-Flash-2603",
       "modelId": "step-3.5-flash-2603",
       "category": "chat",
       "input": 0.7,
       "cachedInput": 0.14,
       "output": 2.1,
       "unit": "per_1m_tokens",
-      "note": "固定版本快照，价格与 Step-3.5-Flash 一致。",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -5290,11 +3723,7 @@
       "cachedInput": 0.5,
       "output": 8,
       "unit": "per_1m_tokens",
-      "tags": [
-        "上一代旗舰",
-        "视觉理解",
-        "多模态"
-      ],
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
       "updatedAt": "2026-12-05",
       "aiMeta": {
@@ -5334,30 +3763,25 @@
           ]
         },
         "summary": "阶跃星辰上一代视觉理解模型"
-      }
+      },
+      "tags": [
+        "上一代旗舰",
+        "视觉理解",
+        "多模态"
+      ]
     },
     {
       "id": "xfyun-spark-x2.6",
       "vendorId": "xfyun",
       "name": "Spark-X2.6",
-      "modelId": "spark-x2.6",
-      "contextLength": 1048576,
-      "category": "reasoning",
+      "modelId": "Spark-X2.6",
+      "category": "chat",
       "input": 0.9,
       "cachedInput": 0.08,
       "output": 3.6,
       "unit": "per_1m_tokens",
-      "tags": [
-        "限时 6 折",
-        "旗舰",
-        "编程",
-        "智能体",
-        "长上下文",
-        "MoE",
-        "深度思考"
-      ],
-      "note": "页面临时折扣价，原价以官网为准；上下文长度 1M，参数规模 293B-A30B。",
-      "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
+      "note": "输入原价 1.5 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -5401,108 +3825,29 @@
           "sources": []
         },
         "summary": "科大讯飞1M上下文MoE旗舰模型"
-      }
-    },
-    {
-      "id": "xfyun-spark-x2.5",
-      "vendorId": "xfyun",
-      "name": "Spark-X2.5",
-      "modelId": "spark-x2.5",
-      "contextLength": 1048576,
-      "category": "chat",
-      "input": 0.96,
-      "cachedInput": 0.14,
-      "output": 3.6,
-      "unit": "per_1m_tokens",
+      },
       "tags": [
-        "限时 3 折",
         "旗舰",
-        "通用",
         "编程",
         "智能体",
-        "数学",
-        "深度思考",
         "长上下文",
-        "MoE"
-      ],
-      "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
-      "updatedAt": "2026-12-05",
-      "aiMeta": {
-        "params": {
-          "totalB": 293,
-          "activeB": 30,
-          "confidence": "high",
-          "sources": [
-            "https://www.xfyun.cn:443/doc/spark/Spark-X2.5模型介绍.html",
-            "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1%20%E6%98%9F%E7%81%AB%E6%A8%A1%E5%9E%8B.html"
-          ]
-        },
-        "reasoning": {
-          "supported": true,
-          "confidence": "medium",
-          "sources": [
-            "https://www.xfyun.cn:443/doc/spark/Spark-X2.5模型介绍.html",
-            "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1%20%E6%98%9F%E7%81%AB%E6%A8%A1%E5%9E%8B.html"
-          ]
-        },
-        "strengths": {
-          "values": [
-            "general",
-            "code",
-            "agent",
-            "math"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.xfyun.cn:443/doc/spark/Spark-X2.5模型介绍.html",
-            "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1%20%E6%98%9F%E7%81%AB%E6%A8%A1%E5%9E%8B.html"
-          ]
-        },
-        "capabilities": {
-          "values": [
-            "reasoning",
-            "long_context",
-            "moe"
-          ],
-          "confidence": "high",
-          "sources": [
-            "https://www.xfyun.cn:443/doc/spark/Spark-X2.5模型介绍.html"
-          ]
-        },
-        "tier": {
-          "value": "flagship",
-          "confidence": "medium",
-          "sources": [
-            "https://www.xfyun.cn:443/doc/spark/Spark-X2.5模型介绍.html",
-            "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1%20%E6%98%9F%E7%81%AB%E6%A8%A1%E5%9E%8B.html"
-          ]
-        },
-        "summary": "面向复杂推理、代码与智能体任务的MoE模型"
-      }
+        "MoE",
+        "深度思考"
+      ]
     },
     {
       "id": "xfyun-spark-x2.6-4b",
       "vendorId": "xfyun",
       "name": "Spark-X2.6-4B",
-      "modelId": "spark-x2.6-4b",
-      "contextLength": 1048576,
+      "modelId": "Spark-X2.6-4B",
       "category": "chat",
       "input": 0,
+      "cachedInput": null,
       "output": 0,
       "unit": "per_1m_tokens",
       "free": true,
-      "tags": [
-        "限时免费",
-        "轻量",
-        "通用",
-        "编程",
-        "智能体",
-        "翻译",
-        "深度思考",
-        "Function Call",
-        "长上下文"
-      ],
-      "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -5556,33 +3901,31 @@
           ]
         },
         "summary": "面向端侧智能体的轻量级通用模型"
-      }
+      },
+      "tags": [
+        "轻量",
+        "通用",
+        "编程",
+        "智能体",
+        "翻译",
+        "深度思考",
+        "Function Call",
+        "长上下文"
+      ]
     },
     {
       "id": "xfyun-spark-x2.5-1.7b",
       "vendorId": "xfyun",
       "name": "Spark-X2.5-1.7B",
-      "modelId": "spark-x2.5-1.7b",
-      "contextLength": 1048576,
+      "modelId": "Spark-X2.5-1.7B",
       "category": "chat",
       "input": 0,
+      "cachedInput": null,
       "output": 0,
       "unit": "per_1m_tokens",
       "free": true,
-      "tags": [
-        "免费",
-        "轻量",
-        "通用",
-        "编程",
-        "数学",
-        "中文",
-        "翻译",
-        "智能体",
-        "深度思考",
-        "Function Call",
-        "长上下文"
-      ],
-      "sourceUrl": "https://xinghuo.xfyun.cn/sparkapi",
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
       "updatedAt": "2026-12-05",
       "aiMeta": {
         "params": {
@@ -5637,7 +3980,19 @@
           ]
         },
         "summary": "轻量级端侧长上下文推理与智能体模型"
-      }
+      },
+      "tags": [
+        "轻量",
+        "通用",
+        "编程",
+        "数学",
+        "中文",
+        "翻译",
+        "智能体",
+        "深度思考",
+        "Function Call",
+        "长上下文"
+      ]
     },
     {
       "id": "sf-deepseek-ai-deepseek-v4-1-flash",
@@ -16837,6 +15192,2958 @@
         "tier": null,
         "summary": "支持百万上下文与多模态推理的Flash模型"
       }
+    },
+    {
+      "id": "bc-baichuan-m3-plus",
+      "vendorId": "baichuan",
+      "name": "Baichuan-M3-Plus",
+      "modelId": "Baichuan-M3-Plus",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 5,
+      "output": 9,
+      "unit": "per_1m_tokens",
+      "note": "包括对话全流程节点产生的Token总数 此外，调用过程会自动触发“医疗搜索”并单独计费见下表",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan-m3",
+      "vendorId": "baichuan",
+      "name": "Baichuan-M3",
+      "modelId": "Baichuan-M3",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 10,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan-m2-plus",
+      "vendorId": "baichuan",
+      "name": "Baichuan-M2-Plus",
+      "modelId": "Baichuan-M2-Plus",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 10,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "note": "包括对话全流程节点产生的Token总数 此外，调用过程会自动触发“医疗搜索”并单独计费见下表",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan-m2",
+      "vendorId": "baichuan",
+      "name": "Baichuan-M2",
+      "modelId": "Baichuan-M2",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 2,
+      "output": 20,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan4-turbo",
+      "vendorId": "baichuan",
+      "name": "Baichuan4-Turbo",
+      "modelId": "Baichuan4-Turbo",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 15,
+      "output": 15,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan4-air",
+      "vendorId": "baichuan",
+      "name": "Baichuan4-Air",
+      "modelId": "Baichuan4-Air",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 0.98,
+      "output": 0.98,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan4",
+      "vendorId": "baichuan",
+      "name": "Baichuan4",
+      "modelId": "Baichuan4",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 100,
+      "output": 100,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan3-turbo",
+      "vendorId": "baichuan",
+      "name": "Baichuan3-Turbo",
+      "modelId": "Baichuan3-Turbo",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 12,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan3-turbo-128k",
+      "vendorId": "baichuan",
+      "name": "Baichuan3-Turbo-128k",
+      "modelId": "Baichuan3-Turbo-128k",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 24,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan2-turbo",
+      "vendorId": "baichuan",
+      "name": "Baichuan2-Turbo",
+      "modelId": "Baichuan2-Turbo",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan2-53b",
+      "vendorId": "baichuan",
+      "name": "Baichuan2-53B",
+      "modelId": "Baichuan2-53B",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 20,
+      "output": 20,
+      "unit": "per_1m_tokens",
+      "note": "官方按输入输出合并计价，此处输入价与输出价取同一单价。 包含输入和输出",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "tiers": [
+        {
+          "condition": "00:00 ~ 8:00 时段",
+          "input": 10,
+          "output": 10,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "bc-baichuan-text-embedding",
+      "vendorId": "baichuan",
+      "name": "Baichuan-Text-Embedding",
+      "modelId": "Baichuan-Text-Embedding",
+      "category": "embedding",
+      "input": 0.5,
+      "output": null,
+      "unit": "per_1m_tokens",
+      "note": "向量模型按输入 tokens 计费。",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "yi-yi-lightning",
+      "vendorId": "lingyiwanwu",
+      "name": "yi-lightning",
+      "modelId": "yi-lightning",
+      "contextLength": 16000,
+      "category": "chat",
+      "input": 0.99,
+      "output": 0.99,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "智能路由"
+      ],
+      "note": "官方按「价格/1M token」合并计价，输入与输出取同一单价。 最新高性能模型，保证高质量输出同时，推理速度大幅提升，会根据用户输入，智能路由到 DeepSeek-V3、Qwen3-30B-A3B、Yi-Lightning 等，提供更高性价比的服务。 适用于实时交互，高复杂推理场景，极高的性价比能够为商业产品提供极好的产品支撑",
+      "sourceUrl": "https://platform.lingyiwanwu.com/docs",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "yi-yi-vision-v2",
+      "vendorId": "lingyiwanwu",
+      "name": "yi-vision-v2",
+      "modelId": "yi-vision-v2",
+      "contextLength": 16000,
+      "category": "vision",
+      "input": 6,
+      "output": 6,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "智能路由"
+      ],
+      "note": "官方按「价格/1M token」合并计价，输入与输出取同一单价。 复杂视觉任务模型，提供基于多张图片的高性能理解、分析能力，会根据用户输入，智能路由到 Qwen2.5-VL-72B-Instruct、Yi-Vision-V2 等，提供更高性价比的服务。 适合需要分析和解释图像、图表的场景，如图片问答、图表理解、OCR、视觉推理、教育、研究报告理解或多语种文档阅读等。",
+      "sourceUrl": "https://platform.lingyiwanwu.com/docs",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-5.3-flashx-legal",
+      "vendorId": "zhipu",
+      "name": "GLM-5.3-FlashX-Legal",
+      "modelId": "glm-5.3-flashx-legal",
+      "contextLength": 1000000,
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.57,
+      "output": 7,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-5-turbo",
+      "vendorId": "zhipu",
+      "name": "GLM-5-Turbo",
+      "modelId": "glm-5-turbo",
+      "contextLength": null,
+      "category": "chat",
+      "input": 5,
+      "cachedInput": 1.2,
+      "output": 22,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入长度 ≥32K",
+          "input": 7,
+          "cachedInput": 1.8,
+          "output": 26,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-5",
+      "vendorId": "zhipu",
+      "name": "GLM-5",
+      "modelId": "glm-5",
+      "contextLength": null,
+      "category": "chat",
+      "input": 4,
+      "cachedInput": 1,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入长度 ≥32K",
+          "input": 6,
+          "cachedInput": 1.5,
+          "output": 22,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.7",
+      "vendorId": "zhipu",
+      "name": "GLM-4.7",
+      "modelId": "glm-4.7",
+      "contextLength": null,
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.4,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 [0, 32K)，输出 ≥0.2K",
+          "input": 3,
+          "cachedInput": 0.6,
+          "output": 14,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 [32K, 200K)",
+          "input": 4,
+          "cachedInput": 0.8,
+          "output": 16,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.5-air",
+      "vendorId": "zhipu",
+      "name": "GLM-4.5-Air",
+      "modelId": "glm-4.5-air",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "cachedInput": 0.16,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 [0, 32K)，输出 ≥0.2K",
+          "input": 0.8,
+          "cachedInput": 0.16,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 [32K, 128K)",
+          "input": 1.2,
+          "cachedInput": 0.24,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.7-flashx",
+      "vendorId": "zhipu",
+      "name": "GLM-4.7-FlashX",
+      "modelId": "glm-4.7-flashx",
+      "contextLength": 200000,
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": 0.1,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-plus",
+      "vendorId": "zhipu",
+      "name": "GLM-4-Plus",
+      "modelId": "glm-4-plus",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 5,
+      "cachedInput": 2.5,
+      "output": 5,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-air-250414",
+      "vendorId": "zhipu",
+      "name": "GLM-4-Air-250414",
+      "modelId": "glm-4-air-250414",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": 0.25,
+      "output": 0.5,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-airx",
+      "vendorId": "zhipu",
+      "name": "GLM-4-AirX",
+      "modelId": "glm-4-airx",
+      "contextLength": 8000,
+      "category": "chat",
+      "input": 10,
+      "cachedInput": null,
+      "output": 10,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-long",
+      "vendorId": "zhipu",
+      "name": "GLM-4-Long",
+      "modelId": "glm-4-long",
+      "contextLength": 1000000,
+      "category": "chat",
+      "input": 1,
+      "cachedInput": 0.5,
+      "output": 1,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-assistant",
+      "vendorId": "zhipu",
+      "name": "GLM-4-Assistant",
+      "modelId": "glm-4-assistant",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 5,
+      "cachedInput": null,
+      "output": 5,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-z1-air",
+      "vendorId": "zhipu",
+      "name": "GLM-Z1-Air",
+      "modelId": "glm-z1-air",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 0.5,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-z1-airx",
+      "vendorId": "zhipu",
+      "name": "GLM-Z1-AirX",
+      "modelId": "glm-z1-airx",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 5,
+      "cachedInput": null,
+      "output": 5,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-z1-flashx",
+      "vendorId": "zhipu",
+      "name": "GLM-Z1-FlashX",
+      "modelId": "glm-z1-flashx",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.1,
+      "cachedInput": null,
+      "output": 0.1,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-flashx-250414",
+      "vendorId": "zhipu",
+      "name": "GLM-4-FlashX-250414",
+      "modelId": "glm-4-flashx-250414",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.1,
+      "cachedInput": 0.05,
+      "output": 0.1,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4-flash-250414",
+      "vendorId": "zhipu",
+      "name": "GLM-4-Flash-250414",
+      "modelId": "glm-4-flash-250414",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-z1-flash",
+      "vendorId": "zhipu",
+      "name": "GLM-Z1-Flash",
+      "modelId": "glm-z1-flash",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-5v-turbo",
+      "vendorId": "zhipu",
+      "name": "GLM-5V-Turbo",
+      "modelId": "glm-5v-turbo",
+      "contextLength": null,
+      "category": "vision",
+      "input": 5,
+      "cachedInput": 1.2,
+      "output": 22,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入长度 ≥32K",
+          "input": 7,
+          "cachedInput": 1.8,
+          "output": 26,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.6v-flashx",
+      "vendorId": "zhipu",
+      "name": "GLM-4.6V-FlashX",
+      "modelId": "glm-4.6v-flashx",
+      "contextLength": null,
+      "category": "vision",
+      "input": 0.15,
+      "cachedInput": 0.03,
+      "output": 1.5,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入长度 [32K, 128K)",
+          "input": 0.3,
+          "cachedInput": 0.03,
+          "output": 3,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.6v-flash",
+      "vendorId": "zhipu",
+      "name": "GLM-4.6V-Flash",
+      "modelId": "glm-4.6v-flash",
+      "contextLength": null,
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.5v",
+      "vendorId": "zhipu",
+      "name": "GLM-4.5V",
+      "modelId": "glm-4.5v",
+      "contextLength": null,
+      "category": "vision",
+      "input": 2,
+      "cachedInput": 0.4,
+      "output": 6,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入长度 [32K, 64K)",
+          "input": 4,
+          "cachedInput": 0.8,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4v-plus-0111",
+      "vendorId": "zhipu",
+      "name": "GLM-4V-Plus-0111",
+      "modelId": "glm-4v-plus-0111",
+      "contextLength": 16000,
+      "category": "vision",
+      "input": 4,
+      "cachedInput": 2,
+      "output": 4,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4v-flash",
+      "vendorId": "zhipu",
+      "name": "GLM-4V-Flash",
+      "modelId": "glm-4v-flash",
+      "contextLength": 4000,
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.1v-thinking-flashx",
+      "vendorId": "zhipu",
+      "name": "GLM-4.1V-Thinking-FlashX",
+      "modelId": "glm-4.1v-thinking-flashx",
+      "contextLength": 64000,
+      "category": "vision",
+      "input": 2,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "glm-4.1v-thinking-flash",
+      "vendorId": "zhipu",
+      "name": "GLM-4.1V-Thinking-Flash",
+      "modelId": "glm-4.1v-thinking-flash",
+      "contextLength": 64000,
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "智谱官方平台，部分模型按输入长度分档，缓存命中价单独计费。",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "stepfun-stepaudio-2.5-realtime",
+      "vendorId": "stepfun",
+      "name": "StepAudio-2.5-Realtime",
+      "modelId": "stepaudio-2.5-realtime",
+      "category": "multimodal",
+      "input": 13,
+      "cachedInput": 3,
+      "output": 90,
+      "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "stepfun-stepaudio-2.5-chat",
+      "vendorId": "stepfun",
+      "name": "StepAudio-2.5-Chat",
+      "modelId": "stepaudio-2.5-chat",
+      "category": "multimodal",
+      "input": 13,
+      "cachedInput": 3,
+      "output": 32,
+      "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "stepfun-step-1o-audio",
+      "vendorId": "stepfun",
+      "name": "Step-1o-Audio",
+      "modelId": "step-1o-audio",
+      "category": "multimodal",
+      "input": 25,
+      "cachedInput": 5,
+      "output": 60,
+      "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "stepfun-step-audio-2",
+      "vendorId": "stepfun",
+      "name": "Step-Audio-2",
+      "modelId": "step-audio-2",
+      "category": "multimodal",
+      "input": 10,
+      "cachedInput": 2,
+      "output": 70,
+      "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "stepfun-step-audio-r1.5",
+      "vendorId": "stepfun",
+      "name": "Step-Audio-R1.5",
+      "modelId": "step-audio-r1.5",
+      "category": "multimodal",
+      "input": 10,
+      "cachedInput": 2,
+      "output": 105,
+      "unit": "per_1m_tokens",
+      "note": "阶跃星辰官方定价，单位为元/百万 tokens。",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "minimax-h3-context-ir",
+      "vendorId": "minimax",
+      "name": "MiniMax-H3-Context-IR",
+      "modelId": "MiniMax-H3-Context-IR",
+      "category": "chat",
+      "input": 5.8,
+      "cachedInput": null,
+      "output": 23,
+      "unit": "per_1m_tokens",
+      "note": "MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。",
+      "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-evolving",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-Evolving",
+      "modelId": "doubao-seed-evolving",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 1024000,
+      "category": "chat",
+      "input": 6,
+      "cachedInput": 1.2,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.1-pro",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.1-Pro",
+      "modelId": "doubao-seed-2.1-pro",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 1024000,
+      "category": "chat",
+      "input": 6,
+      "cachedInput": 1.2,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.1-lite",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.1-Lite",
+      "modelId": "doubao-seed-2.1-lite",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 1024000,
+      "category": "chat",
+      "input": 0.8,
+      "cachedInput": 0.16,
+      "output": 2.7,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。 音频输入 12 元/百万 tokens。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.1-turbo",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.1-Turbo",
+      "modelId": "doubao-seed-2.1-turbo",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.6,
+      "output": 15,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.0-pro",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.0-Pro",
+      "modelId": "doubao-seed-2.0-pro",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 3.2,
+      "cachedInput": 0.64,
+      "output": 16,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "tiers": [
+        {
+          "condition": "输入长度 (32, 128]",
+          "input": 4.8,
+          "cachedInput": 0.96,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入长度 (128, 256]",
+          "input": 9.6,
+          "cachedInput": 1.92,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.0-lite",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.0-Lite",
+      "modelId": "doubao-seed-2.0-lite",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 0.6,
+      "cachedInput": 0.12,
+      "output": 3.6,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。 音频输入 9 元/百万 tokens。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "tiers": [
+        {
+          "condition": "输入长度 (32, 128]",
+          "input": 0.9,
+          "cachedInput": 0.18,
+          "output": 5.4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入长度 (128, 256]",
+          "input": 1.8,
+          "cachedInput": 0.36,
+          "output": 10.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-2.0-mini",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-2.0-Mini",
+      "modelId": "doubao-seed-2.0-mini",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 0.2,
+      "cachedInput": 0.04,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。 音频输入 3 元/百万 tokens。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "tiers": [
+        {
+          "condition": "输入长度 (32, 128]",
+          "input": 0.4,
+          "cachedInput": 0.08,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入长度 (128, 256]",
+          "input": 0.8,
+          "cachedInput": 0.16,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-character",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-Character",
+      "modelId": "doubao-seed-character",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 0.8,
+      "cachedInput": 0.16,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "tiers": [
+        {
+          "condition": "输入长度 (32, 128]",
+          "input": 1.2,
+          "cachedInput": 0.16,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-doubao-seed-translation",
+      "vendorId": "doubao",
+      "name": "Doubao-Seed-Translation",
+      "modelId": "doubao-seed-translation",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "contextLength": null,
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 3.6,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-spark-x2.6-1.7b",
+      "vendorId": "xfyun",
+      "name": "Spark-X2.6-1.7B",
+      "modelId": "Spark-X2.6-1.7B",
+      "category": "chat",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-spark-x2.5-4b",
+      "vendorId": "xfyun",
+      "name": "Spark-X2.5-4B",
+      "modelId": "Spark-X2.5-4B",
+      "category": "chat",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-glm-5.3",
+      "vendorId": "xfyun",
+      "name": "GLM-5.3",
+      "modelId": "GLM-5.3",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-deepseek-v4-pro-0813",
+      "vendorId": "xfyun",
+      "name": "DeepSeek-V4-Pro-0813",
+      "modelId": "DeepSeek-V4-Pro-0813",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 9,
+      "cachedInput": 0.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-deepseek-v4-flash-0731",
+      "vendorId": "xfyun",
+      "name": "DeepSeek-V4-Flash-0731",
+      "modelId": "DeepSeek-V4-Flash-0731",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.1,
+      "output": 9,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-kimi-k2.7-code",
+      "vendorId": "xfyun",
+      "name": "Kimi-K2.7-Code",
+      "modelId": "Kimi-K2.7-Code",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": null,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-glm-5.2",
+      "vendorId": "xfyun",
+      "name": "GLM-5.2",
+      "modelId": "GLM-5.2",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-kimi-k2.6",
+      "vendorId": "xfyun",
+      "name": "Kimi-K2.6",
+      "modelId": "Kimi-K2.6",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": 1.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3.6-35b-a3b",
+      "vendorId": "xfyun",
+      "name": "Qwen3.6-35B-A3B",
+      "modelId": "Qwen3.6-35B-A3B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1.08,
+      "cachedInput": null,
+      "output": 6.48,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 1.8 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-hy-mt2-7b",
+      "vendorId": "xfyun",
+      "name": "Hy-MT2-7B",
+      "modelId": "Hy-MT2-7B",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-paddleocr-vl-1.6",
+      "vendorId": "xfyun",
+      "name": "PaddleOCR-VL-1.6",
+      "modelId": "PaddleOCR-VL-1.6",
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-spark-x2-flash",
+      "vendorId": "xfyun",
+      "name": "Spark-X2-Flash",
+      "modelId": "Spark-X2-Flash",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-glm-5.1",
+      "vendorId": "xfyun",
+      "name": "GLM-5.1",
+      "modelId": "GLM-5.1",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 1.6,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3.5-2b",
+      "vendorId": "xfyun",
+      "name": "Qwen3.5-2B",
+      "modelId": "Qwen3.5-2B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.2,
+      "cachedInput": null,
+      "output": 0.4,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3.5-397b-a17b",
+      "vendorId": "xfyun",
+      "name": "Qwen3.5-397B-A17B",
+      "modelId": "Qwen3.5-397B-A17B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-minimax-m2.5",
+      "vendorId": "xfyun",
+      "name": "MiniMax-M2.5",
+      "modelId": "MiniMax-M2.5",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "chat",
+      "input": 2.1,
+      "cachedInput": null,
+      "output": 8.4,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-glm-5",
+      "vendorId": "xfyun",
+      "name": "GLM-5",
+      "modelId": "GLM-5",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 6,
+      "cachedInput": 1.2,
+      "output": 22,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-kimi-k2.5",
+      "vendorId": "xfyun",
+      "name": "Kimi-K2.5",
+      "modelId": "Kimi-K2.5",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": null,
+      "output": 21,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-glm-4.7-flash",
+      "vendorId": "xfyun",
+      "name": "GLM-4.7-Flash",
+      "modelId": "GLM-4.7-Flash",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": null,
+      "output": 1.5,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-vl-32b-instruct",
+      "vendorId": "xfyun",
+      "name": "Qwen3-VL-32B-Instruct",
+      "modelId": "Qwen3-VL-32B-Instruct",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "vision",
+      "input": 2,
+      "cachedInput": null,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-deepseek-ocr",
+      "vendorId": "xfyun",
+      "name": "DeepSeek-OCR",
+      "modelId": "DeepSeek-OCR",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-hunyuanocr",
+      "vendorId": "xfyun",
+      "name": "HunyuanOCR",
+      "modelId": "HunyuanOCR",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "vision",
+      "input": 0,
+      "cachedInput": null,
+      "output": 0,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-next-80b-a3b-instruct",
+      "vendorId": "xfyun",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
+      "modelId": "Qwen3-Next-80B-A3B-Instruct",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.6,
+      "cachedInput": null,
+      "output": 2.4,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 1 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-235b-a22b-instruct-2507",
+      "vendorId": "xfyun",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "modelId": "Qwen3-235B-A22B-Instruct-2507",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 2 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-30b-a3b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-30B-A3B",
+      "modelId": "Qwen3-30B-A3B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.45,
+      "cachedInput": null,
+      "output": 4.5,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 0.75 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-32b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-32B",
+      "modelId": "Qwen3-32B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 2 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-deepseek-r1-distill-qwen-32b",
+      "vendorId": "xfyun",
+      "name": "DeepSeek-R1-Distill-Qwen-32B",
+      "modelId": "DeepSeek-R1-Distill-Qwen-32B",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 1.6,
+      "cachedInput": null,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "note": "输入原价 2 元，现按活动价结算。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-reranker-8b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-Reranker-8B",
+      "modelId": "Qwen3-Reranker-8B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "embedding",
+      "input": 0,
+      "cachedInput": null,
+      "output": null,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-embedding-8b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-Embedding-8B",
+      "modelId": "Qwen3-Embedding-8B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "embedding",
+      "input": 0,
+      "cachedInput": null,
+      "output": null,
+      "unit": "per_1m_tokens",
+      "free": true,
+      "note": "当前免费开放。",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-0.6b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-0.6B",
+      "modelId": "Qwen3-0.6B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.3,
+      "cachedInput": null,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-4b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-4B",
+      "modelId": "Qwen3-4B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.3,
+      "cachedInput": null,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen2.5-7b-instruct",
+      "vendorId": "xfyun",
+      "name": "Qwen2.5-7B-Instruct",
+      "modelId": "Qwen2.5-7B-Instruct",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 1,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-14b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-14B",
+      "modelId": "Qwen3-14B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": null,
+      "output": 10,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "xfyun-qwen3-8b",
+      "vendorId": "xfyun",
+      "name": "Qwen3-8B",
+      "modelId": "Qwen3-8B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 5,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://maas.xfyun.cn/modelSquare",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-deepseek-v4.1-flash",
+      "vendorId": "baidu",
+      "name": "DeepSeek-V4.1-Flash",
+      "modelId": "deepseek-v4.1-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。 高峰时段 8:00–22:00，空闲时段 22:00–次日 8:00。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "空闲时段（22:00–次日 8:00）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-deepseek-v4-pro",
+      "vendorId": "baidu",
+      "name": "DeepSeek-V4-Pro",
+      "modelId": "deepseek-v4-pro",
+      "contextLength": null,
+      "category": "chat",
+      "input": 9,
+      "cachedInput": 0.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。 高峰时段 8:00–22:00，空闲时段 22:00–次日 8:00。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "空闲时段（22:00–次日 8:00）",
+          "input": 4.5,
+          "cachedInput": 0.15,
+          "output": 13.5,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "其它档位",
+          "input": 12,
+          "cachedInput": 1,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-deepseek-v4-flash",
+      "vendorId": "baidu",
+      "name": "DeepSeek-V4-Flash",
+      "modelId": "deepseek-v4-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.1,
+      "output": 9,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。 高峰时段 8:00–22:00，空闲时段 22:00–次日 8:00。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "空闲时段（22:00–次日 8:00）",
+          "input": 1.5,
+          "cachedInput": 0.05,
+          "output": 4.5,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-deepseek-ocr",
+      "vendorId": "baidu",
+      "name": "DeepSeek-OCR",
+      "modelId": "deepseek-ocr",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.3,
+      "cachedInput": null,
+      "output": 1.2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-qianfan-ocr",
+      "vendorId": "baidu",
+      "name": "Qianfan-OCR",
+      "modelId": "qianfan-ocr",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.45,
+      "cachedInput": null,
+      "output": 1.8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-qwen3.5-397b-a17b",
+      "vendorId": "baidu",
+      "name": "Qwen3.5-397B-A17B",
+      "modelId": "qwen3.5-397b-a17b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "输入 128K–256K",
+          "input": 3,
+          "cachedInput": null,
+          "output": 18,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-qwen3.5-122b-a10b",
+      "vendorId": "baidu",
+      "name": "Qwen3.5-122B-A10B",
+      "modelId": "qwen3.5-122b-a10b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 0.8,
+      "cachedInput": null,
+      "output": 6.4,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "输入 128K–256K",
+          "input": 2,
+          "cachedInput": null,
+          "output": 16,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-qwen3.5-27b",
+      "vendorId": "baidu",
+      "name": "Qwen3.5-27B",
+      "modelId": "qwen3.5-27b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 0.6,
+      "cachedInput": null,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "输入 128K–256K",
+          "input": 1.8,
+          "cachedInput": null,
+          "output": 14.4,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "baidu-qwen3.5-35b-a3b",
+      "vendorId": "baidu",
+      "name": "Qwen3.5-35B-A3B",
+      "modelId": "qwen3.5-35b-a3b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 0.4,
+      "cachedInput": null,
+      "output": 3.2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 tokens 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+      "tiers": [
+        {
+          "condition": "输入 128K–256K",
+          "input": 1.6,
+          "cachedInput": null,
+          "output": 12.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-max-2026-06-08",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-max-2026-06-08",
+      "modelId": "qwen3.7-max-2026-06-08",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-max-2026-05-20",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-max-2026-05-20",
+      "modelId": "qwen3.7-max-2026-05-20",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-max-2026-05-17",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-max-2026-05-17",
+      "modelId": "qwen3.7-max-2026-05-17",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-max",
+      "vendorId": "aliyun",
+      "name": "qwen-max",
+      "modelId": "qwen-max",
+      "contextLength": null,
+      "category": "chat",
+      "input": 2.4,
+      "output": 9.6,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-plus-2026-04-02",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-plus-2026-04-02",
+      "modelId": "qwen3.6-plus-2026-04-02",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 2,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 8,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-plus-2026-04-20",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-plus-2026-04-20",
+      "modelId": "qwen3.5-plus-2026-04-20",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-plus-2026-02-15",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-plus-2026-02-15",
+      "modelId": "qwen3.5-plus-2026-02-15",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2025-12-01",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2025-12-01",
+      "modelId": "qwen-plus-2025-12-01",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 64,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 0<Token≤128K",
+          "input": 0.8,
+          "output": 2,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 20,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2025-07-14",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2025-07-14",
+      "modelId": "qwen-plus-2025-07-14",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 无阶梯计价",
+          "input": 0.8,
+          "output": 2,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2025-04-28",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2025-04-28",
+      "modelId": "qwen-plus-2025-04-28",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 无阶梯计价",
+          "input": 0.8,
+          "output": 2,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2025-01-25",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2025-01-25",
+      "modelId": "qwen-plus-2025-01-25",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2025-01-12",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2025-01-12",
+      "modelId": "qwen-plus-2025-01-12",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-2024-12-20",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-2024-12-20",
+      "modelId": "qwen-plus-2024-12-20",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-flash-2026-07-15",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-flash-2026-07-15",
+      "modelId": "qwen3.7-flash-2026-07-15",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.2,
+      "output": 0.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤256K",
+          "input": 0.6,
+          "output": 2.4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 4.8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.6,
+          "output": 2.4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 4.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-flash-2026-04-16",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-flash-2026-04-16",
+      "modelId": "qwen3.6-flash-2026-04-16",
+      "contextLength": null,
+      "category": "chat",
+      "input": 1.2,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 28.8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 4.8,
+          "output": 28.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-flash-2026-02-23",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-flash-2026-02-23",
+      "modelId": "qwen3.5-flash-2026-02-23",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.2,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 0.8,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.8,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-flash-2025-07-28",
+      "vendorId": "aliyun",
+      "name": "qwen-flash-2025-07-28",
+      "modelId": "qwen-flash-2025-07-28",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.15,
+      "output": 1.5,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 0.6,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.6,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3-coder-flash-2025-07-28",
+      "vendorId": "aliyun",
+      "name": "qwen3-coder-flash-2025-07-28",
+      "modelId": "qwen3-coder-flash-2025-07-28",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 1,
+      "output": 4,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤128K",
+          "input": 1.5,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.5,
+          "output": 10,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 5,
+          "output": 25,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-35b-a3b",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-35b-a3b",
+      "modelId": "qwen3.6-35b-a3b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 1.8,
+      "output": 10.8,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-27b",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-27b",
+      "modelId": "qwen3.6-27b",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 3,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-397b-a17b",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-397b-a17b",
+      "modelId": "qwen3.5-397b-a17b",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 1.2,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 3,
+          "output": 18,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-122b-a10b",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-122b-a10b",
+      "modelId": "qwen3.5-122b-a10b",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 6.4,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2,
+          "output": 16,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-27b",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-27b",
+      "modelId": "qwen3.5-27b",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.6,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 1.8,
+          "output": 14.4,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-35b-a3b",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-35b-a3b",
+      "modelId": "qwen3.5-35b-a3b",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.4,
+      "output": 3.2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 1.6,
+          "output": 12.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5.3",
+      "vendorId": "aliyun",
+      "name": "glm-5.3",
+      "modelId": "glm-5.3",
+      "contextLength": null,
+      "category": "chat",
+      "input": 8,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5.2",
+      "vendorId": "aliyun",
+      "name": "glm-5.2",
+      "modelId": "glm-5.2",
+      "contextLength": null,
+      "category": "chat",
+      "input": 8,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5.2-fast-preview",
+      "vendorId": "aliyun",
+      "name": "glm-5.2-fast-preview",
+      "modelId": "glm-5.2-fast-preview",
+      "contextLength": null,
+      "category": "chat",
+      "input": 16,
+      "output": 56,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5.3-prime",
+      "vendorId": "aliyun",
+      "name": "glm-5.3-prime",
+      "modelId": "glm-5.3-prime",
+      "contextLength": null,
+      "category": "chat",
+      "input": 16,
+      "output": 56,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5.1",
+      "vendorId": "aliyun",
+      "name": "glm-5.1",
+      "modelId": "glm-5.1",
+      "contextLength": null,
+      "category": "chat",
+      "input": 6,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤200K",
+          "input": 8,
+          "output": 28,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 8,
+          "output": 28,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-glm-5",
+      "vendorId": "aliyun",
+      "name": "glm-5",
+      "modelId": "glm-5",
+      "contextLength": null,
+      "category": "chat",
+      "input": 4,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤198K",
+          "input": 6,
+          "output": 22,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 6,
+          "output": 22,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen4-max",
+      "vendorId": "aliyun",
+      "name": "qwen4-max",
+      "modelId": "qwen4-max",
+      "contextLength": null,
+      "category": "chat",
+      "input": 10,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.8-max",
+      "vendorId": "aliyun",
+      "name": "qwen3.8-max",
+      "modelId": "qwen3.8-max",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus-latest",
+      "vendorId": "aliyun",
+      "name": "qwen-plus-latest",
+      "modelId": "qwen-plus-latest",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 64,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 0<Token≤128K",
+          "input": 0.8,
+          "output": 2,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 20,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3-vl-plus",
+      "vendorId": "aliyun",
+      "name": "qwen3-vl-plus",
+      "modelId": "qwen3-vl-plus",
+      "contextLength": null,
+      "category": "vision",
+      "input": 1,
+      "output": 10,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤128K",
+          "input": 1.5,
+          "output": 15,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 3,
+          "output": 30,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.5,
+          "output": 15,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 3,
+          "output": 30,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen4-35b-a3b",
+      "vendorId": "aliyun",
+      "name": "qwen4-35b-a3b",
+      "modelId": "qwen4-35b-a3b",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.4,
+      "output": 2.4,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.8-max-0902",
+      "vendorId": "aliyun",
+      "name": "qwen3.8-max-0902",
+      "modelId": "qwen3.8-max-0902",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-max",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-max",
+      "modelId": "qwen3.7-max",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-max-preview",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-max-preview",
+      "modelId": "qwen3.7-max-preview",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-plus",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-plus",
+      "modelId": "qwen3.7-plus",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 2,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 6,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-plus-2026-05-26",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-plus-2026-05-26",
+      "modelId": "qwen3.7-plus-2026-05-26",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 2,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 6,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-plus",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-plus",
+      "modelId": "qwen3.6-plus",
+      "contextLength": 256000,
+      "category": "chat",
+      "input": 2,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 8,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-plus",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-plus",
+      "modelId": "qwen3.5-plus",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 4.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-plus",
+      "vendorId": "aliyun",
+      "name": "qwen-plus",
+      "modelId": "qwen-plus",
+      "contextLength": 128000,
+      "category": "chat",
+      "input": 0.8,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 24,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 64,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 0<Token≤128K",
+          "input": 0.8,
+          "output": 2,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.4,
+          "output": 20,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 48,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.8-flash",
+      "vendorId": "aliyun",
+      "name": "qwen3.8-flash",
+      "modelId": "qwen3.8-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.8,
+      "output": 2.7,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.7-flash",
+      "vendorId": "aliyun",
+      "name": "qwen3.7-flash",
+      "modelId": "qwen3.7-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.2,
+      "output": 0.8,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤256K",
+          "input": 0.6,
+          "output": 2.4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 4.8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.6,
+          "output": 2.4,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 4.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.6-flash",
+      "vendorId": "aliyun",
+      "name": "qwen3.6-flash",
+      "modelId": "qwen3.6-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 1.2,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 4.8,
+          "output": 28.8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 4.8,
+          "output": 28.8,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.5-flash",
+      "vendorId": "aliyun",
+      "name": "qwen3.5-flash",
+      "modelId": "qwen3.5-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.2,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 0.8,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.8,
+          "output": 8,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen-flash",
+      "vendorId": "aliyun",
+      "name": "qwen-flash",
+      "modelId": "qwen-flash",
+      "contextLength": null,
+      "category": "chat",
+      "input": 0.15,
+      "output": 1.5,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 0.6,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 0.6,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 非思考和思考模式",
+          "input": 1.2,
+          "output": 12,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3-coder-flash",
+      "vendorId": "aliyun",
+      "name": "qwen3-coder-flash",
+      "modelId": "qwen3-coder-flash",
+      "contextLength": 32000,
+      "category": "chat",
+      "input": 1,
+      "output": 4,
+      "unit": "per_1m_tokens",
+      "tiers": [
+        {
+          "condition": "输入 32K<Token≤128K",
+          "input": 1.5,
+          "output": 6,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 128K<Token≤256K",
+          "input": 2.5,
+          "output": 10,
+          "unit": "per_1m_tokens"
+        },
+        {
+          "condition": "输入 256K<Token≤1M",
+          "input": 5,
+          "output": 25,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.8-2.4t-a95b",
+      "vendorId": "aliyun",
+      "name": "qwen3.8-2.4t-a95b",
+      "modelId": "qwen3.8-2.4t-a95b",
+      "contextLength": null,
+      "category": "chat",
+      "input": 12,
+      "output": 36,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-qwen3.8-27b",
+      "vendorId": "aliyun",
+      "name": "qwen3.8-27b",
+      "modelId": "qwen3.8-27b",
+      "contextLength": null,
+      "category": "chat",
+      "input": 3,
+      "output": 12,
+      "unit": "per_1m_tokens",
+      "note": "阿里云百炼官方价，单位为元/百万 Token；仅收录「全球」地域。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-deepseek-v4.1-flash-eco",
+      "vendorId": "doubao",
+      "name": "DeepSeek-V4.1-Flash经济版",
+      "modelId": "deepseek-v4.1-flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "contextLength": null,
+      "category": "chat",
+      "input": 1.6,
+      "cachedInput": 0.032,
+      "output": 6.4,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "tiers": [
+        {
+          "condition": "空闲时段",
+          "input": 0.8,
+          "cachedInput": 0.016,
+          "output": 3.2,
+          "unit": "per_1m_tokens"
+        }
+      ],
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-deepseek-v4-pro-official",
+      "vendorId": "doubao",
+      "name": "DeepSeek-V4-Pro正式版",
+      "modelId": "deepseek-v4-pro",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "contextLength": null,
+      "category": "chat",
+      "input": 9,
+      "cachedInput": 0.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "doubao-deepseek-v4-flash-official",
+      "vendorId": "doubao",
+      "name": "DeepSeek-V4-Flash正式版",
+      "modelId": "deepseek-v4-flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "contextLength": null,
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.1,
+      "output": 9,
+      "unit": "per_1m_tokens",
+      "note": "缓存存储另计 0.017 元/百万 tokens/小时。",
+      "sourceUrl": "https://www.volcengine.com/docs/82379/1544106",
+      "updatedAt": "2026-12-05"
     }
   ]
 }
