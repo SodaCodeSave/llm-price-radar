@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T05:54:44.631Z",
+  "generatedAt": "2026-12-05T05:58:35.043Z",
   "currency": "CNY",
   "vendors": [
     {
@@ -2597,7 +2597,7 @@
       "category": "embedding",
       "input": 0,
       "cachedInput": null,
-      "output": 0,
+      "output": null,
       "unit": "per_1m_tokens",
       "free": true,
       "sourceUrl": "https://siliconflow.cn/pricing",
