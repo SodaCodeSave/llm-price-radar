@@ -6,7 +6,6 @@ import type {
   PriceTier,
   PriceUnit,
   PricingDataset,
-  RefreshInterval,
   ThemeMode,
   Vendor,
 } from '../types';
@@ -58,20 +57,6 @@ export function formatContext(tokens: number | null | undefined): string {
   if (tokens >= 1000000) return `${trimZeros((tokens / 1000000).toFixed(2))}M`;
   if (tokens >= 1000) return `${Math.round(tokens / 1000)}K`;
   return String(tokens);
-}
-
-/** 相对时间描述 */
-export function formatRelative(iso: string): string {
-  const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return iso;
-  const diff = Date.now() - then;
-  if (diff < 0) return '刚刚';
-  const day = 86400000;
-  if (diff < 60000) return '刚刚';
-  if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`;
-  if (diff < day) return `${Math.floor(diff / 3600000)} 小时前`;
-  if (diff < day * 30) return `${Math.floor(diff / day)} 天前`;
-  return new Date(then).toLocaleDateString('zh-CN');
 }
 
 /** 时间戳格式化 */
@@ -155,35 +140,11 @@ export function matchQuery(view: ModelView, query: string): boolean {
   return q.split(/\s+/).every((token) => haystack.includes(token));
 }
 
-/** 刷新间隔 -> 毫秒 */
-export const REFRESH_INTERVAL_MS: Record<RefreshInterval, number> = {
-  off: Number.POSITIVE_INFINITY,
-  daily: 86400000,
-  weekly: 604800000,
-  monthly: 2592000000,
-};
-
-export const REFRESH_LABEL: Record<RefreshInterval, string> = {
-  off: '关闭',
-  daily: '每天',
-  weekly: '每周',
-  monthly: '每月',
-};
-
 export const THEME_LABEL: Record<ThemeMode, string> = {
   system: '跟随系统',
   light: '浅色',
   dark: '深色',
 };
-
-/** 判断是否到了自动刷新时间 */
-export function isRefreshDue(interval: RefreshInterval, lastSyncedAt: string | null, now = Date.now()): boolean {
-  if (interval === 'off') return false;
-  if (!lastSyncedAt) return true;
-  const last = new Date(lastSyncedAt).getTime();
-  if (Number.isNaN(last)) return true;
-  return now - last >= REFRESH_INTERVAL_MS[interval];
-}
 
 /** 复制到剪贴板，兼容非安全上下文 */
 export async function copyText(text: string): Promise<boolean> {
@@ -204,11 +165,6 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/** 稳定生成模型详情锚点 id */
-export function modelAnchor(id: string): string {
-  return `model-${id.replace(/[^a-zA-Z0-9-]/g, '-')}`;
 }
 
 /* ============================================================

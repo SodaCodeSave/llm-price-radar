@@ -2,7 +2,7 @@
  * 抓取腾讯云 TokenHub 广州地域的语言模型按量计费表。
  * 页面是 slate 结构 HTML，语言模型为第一个表格，含 rowspan 的峰谷/长度分档。
  *
- * 用法：node scripts/scrape-tokenhub.mjs
+ * 用法：node scripts/scrapers/scrape-tokenhub.mjs
  * 输出：scripts/.cache/th-rows.json
  */
 import { mkdirSync, writeFileSync } from 'node:fs';

@@ -5,12 +5,12 @@
  * OpenCode / Command Code / OpenDesign 定价页等）。纯静态页用 curl 就够了，别走这里。
  *
  * 用法：
- *   node scripts/grab.mjs <url>                      # 表格 + 价格行，打印前 200 行
- *   node scripts/grab.mjs <url> --grep M Plan        # 只看命中关键词的段落
- *   node scripts/grab.mjs <url> --lines 400          # 放宽打印行数
- *   node scripts/grab.mjs <url> --text               # 直接打印全文（滚完懒加载）
- *   node scripts/grab.mjs <url> --json               # 输出 JSON，便于脚本消费
- *   node scripts/grab.mjs <url> --expand             # 先点开「展开更多 / 月付 / 年付」类按钮
+ *   node scripts/scrapers/grab.mjs <url>                      # 表格 + 价格行，打印前 200 行
+ *   node scripts/scrapers/grab.mjs <url> --grep M Plan        # 只看命中关键词的段落
+ *   node scripts/scrapers/grab.mjs <url> --lines 400          # 放宽打印行数
+ *   node scripts/scrapers/grab.mjs <url> --text               # 直接打印全文（滚完懒加载）
+ *   node scripts/scrapers/grab.mjs <url> --json               # 输出 JSON，便于脚本消费
+ *   node scripts/scrapers/grab.mjs <url> --expand             # 先点开「展开更多 / 月付 / 年付」类按钮
  *
  * 输出同时落盘到 scripts/.cache/<slug>.txt，完整文本不截断。
  */
@@ -18,7 +18,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findBrowser, headlessArgs } from './lib/browser.mjs';
+import { findBrowser, headlessArgs } from '../lib/browser.mjs';
 
 /* ---------------- 参数 ---------------- */
 
@@ -31,7 +31,7 @@ const value = (name, fallback) => {
 };
 
 if (!url) {
-  console.error('用法: node scripts/grab.mjs <url> [--grep 关键词] [--lines 200] [--text] [--json] [--expand]');
+  console.error('用法: node scripts/scrapers/grab.mjs <url> [--grep 关键词] [--lines 200] [--text] [--json] [--expand]');
   process.exit(1);
 }
 

@@ -2,13 +2,13 @@
  * 抓取硅基流动价格页的全部对话模型价格。
  * 站点价格表按厂商折叠，需要先点开所有「展开更多」再取行文本。
  *
- * 用法：node scripts/scrape-siliconflow.mjs
+ * 用法：node scripts/scrapers/scrape-siliconflow.mjs
  * 输出：scripts/.cache/sf-rows.json
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { findBrowser, headlessArgs } from './lib/browser.mjs';
+import { findBrowser, headlessArgs } from '../lib/browser.mjs';
 
 const PORT = 9455;
 const URL = 'https://www.siliconflow.cn/pricing';

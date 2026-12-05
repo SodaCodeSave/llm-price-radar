@@ -2,10 +2,10 @@
  * 把京东云抓取结果解析成标准模型条目，并合并进 src/data/pricing.json。
  * 官方按元/千 token 公示，统一折算为元/百万 tokens；长度分档以低档为基准。
  *
- * 用法：node scripts/build-jdcloud.mjs
+ * 用法：node scripts/builders/build-jdcloud.mjs
  */
 import { readFileSync } from 'node:fs';
-import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
+import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.JD_ROWS ?? 'scripts/.cache/jd-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';

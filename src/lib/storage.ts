@@ -34,20 +34,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   usdCnyRate: 7.2,
 };
 
-export interface SyncState {
-  lastSyncedAt: string | null;
-  lastResult: 'ok' | 'error' | 'never';
-  lastMessage: string;
-  datasetGeneratedAt: string | null;
-}
-
-export const DEFAULT_SYNC: SyncState = {
-  lastSyncedAt: null,
-  lastResult: 'never',
-  lastMessage: '尚未检查更新',
-  datasetGeneratedAt: null,
-};
-
 function read<T>(key: string): T | null {
   try {
     const raw = window.localStorage.getItem(key);
@@ -91,14 +77,6 @@ export function saveSettings(settings: AppSettings): void {
   write(STORAGE_KEYS.settings, settings);
 }
 
-export function loadSyncState(): SyncState {
-  return { ...DEFAULT_SYNC, ...(read<Partial<SyncState>>(STORAGE_KEYS.sync) ?? {}) };
-}
-
-export function saveSyncState(state: SyncState): void {
-  write(STORAGE_KEYS.sync, state);
-}
-
 export function loadCachedDataset<T>(): { dataset: T; cachedAt: string } | null {
   const stored = read<{ dataset: T; cachedAt: string }>(STORAGE_KEYS.dataset);
   if (!stored || !stored.dataset) return null;
@@ -117,28 +95,6 @@ export function clearLocalData(): void {
   remove(STORAGE_KEYS.aaDataset);
   remove(STORAGE_KEYS.sync);
   remove(STORAGE_KEYS.settings);
-}
-
-export interface AASyncState {
-  lastSyncedAt: string | null;
-  lastResult: 'ok' | 'error' | 'never';
-  lastMessage: string;
-  source: 'snapshot' | 'live';
-}
-
-export const DEFAULT_AA_SYNC: AASyncState = {
-  lastSyncedAt: null,
-  lastResult: 'never',
-  lastMessage: '使用内置快照',
-  source: 'snapshot',
-};
-
-export function loadAASyncState(): AASyncState {
-  return { ...DEFAULT_AA_SYNC, ...(read<Partial<AASyncState>>(STORAGE_KEYS.aa) ?? {}) };
-}
-
-export function saveAASyncState(state: AASyncState): void {
-  write(STORAGE_KEYS.aa, state);
 }
 
 export function loadCachedAA<T>(): { dataset: T; cachedAt: string } | null {

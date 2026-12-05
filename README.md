@@ -120,19 +120,23 @@ npm run preview
 │  ├─ data/pricing.json        # 静态副本（构建时同步，直接拿 JSON 的场景用）
 │  └─ manifest.webmanifest     # 可安装为 PWA
 ├─ scripts/
-│  ├─ scrape-siliconflow.mjs   # 无头 Edge 点开折叠区，抓硅基流动全部价格行
-│  ├─ build-siliconflow.mjs    # 解析价格行并合并进 pricing.json
-│  ├─ scrape-huaweicloud.mjs   # 抓华为云 MaaS 计费表（含 rowspan 还原）与模型元数据
-│  ├─ build-huaweicloud.mjs    # 解析华为云价格与分档并合并进 pricing.json
-│  ├─ scrape-tokenhub.mjs      # 抓腾讯云 TokenHub 广州语言模型价格表（含峰谷/长度分档）
-│  ├─ build-tokenhub.mjs       # 解析腾讯云价格并合并进 pricing.json
-│  ├─ scrape-jdcloud.mjs       # 抓京东云在线推理 markdown 价格表（元/千 token）
-│  ├─ build-jdcloud.mjs        # 折算并合并进 pricing.json
-│  ├─ fetch-aa.mjs             # 从 AA 排行榜页提取评测快照
+│  ├─ scrapers/                # 抓取原始数据
+│  │  ├─ scrape-siliconflow.mjs  # 无头 Edge 点开折叠区，抓硅基流动全部价格行
+│  │  ├─ scrape-huaweicloud.mjs  # 抓华为云 MaaS 计费表（含 rowspan 还原）与模型元数据
+│  │  ├─ scrape-tokenhub.mjs     # 抓腾讯云 TokenHub 广州语言模型价格表（含峰谷/长度分档）
+│  │  ├─ scrape-jdcloud.mjs      # 抓京东云在线推理 markdown 价格表（元/千 token）
+│  │  ├─ fetch-aa.mjs            # 从 AA 排行榜页提取评测快照
+│  │  └─ grab.mjs                # 通用无头浏览器抓取（客户端渲染页面）
+│  ├─ builders/                # 解析抓取结果并合并进 pricing.json
+│  │  ├─ build-siliconflow.mjs
+│  │  ├─ build-huaweicloud.mjs
+│  │  ├─ build-tokenhub.mjs
+│  │  └─ build-jdcloud.mjs
+│  ├─ lib/                     # 浏览器探测 / 幂等写入等公共模块
+│  ├─ assets/                  # app-icon.{html,png} 图标源文件
 │  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
 │  ├─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
-│  ├─ sync-data.mjs            # 数据同步
-│  └─ app-icon.{html,png}      # 图标源文件
+│  └─ sync-data.mjs            # 数据同步
 ├─ src/
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
@@ -141,6 +145,7 @@ npm run preview
 │  ├─ lib/
 │  │  ├─ pricing.ts            # 单位换算、格式化、搜索、排序
 │  │  ├─ aa.ts                 # AA 归一化、名称匹配、性价比、实时拉取
+│  │  ├─ scroll.ts             # 横向滚轮交互
 │  │  └─ storage.ts            # localStorage
 │  ├─ hooks/useAppState.ts     # 数据加载（内置 JSON + 本地缓存，无网络请求）
 │  ├─ ui/md.tsx                # @material/web 的 React 封装
@@ -255,15 +260,15 @@ node scripts/enrich-meta.mjs --dry-run    # 只看待处理清单和 query，不
 node scripts/enrich-meta.mjs --refresh    # 强制重跑已缓存的模型
 ```
 
-**`scripts/grab.mjs`：给「静态 HTML 抓不到」的页面用**。Kimi 文档表格、MiniMax M Plan、GLM Coding Plan、
+**`scripts/scrapers/grab.mjs`：给「静态 HTML 抓不到」的页面用**。Kimi 文档表格、MiniMax M Plan、GLM Coding Plan、
 OpenCode / Command Code / OpenDesign 定价页都是客户端渲染，`curl` 只拿到空壳；这个脚本自己拉起无头浏览器，
 用 CDP 渲染、滚完懒加载、可选点开「展开更多」，然后输出页面里的所有 `<table>`（管道分隔）和价格相关文本行。
 
 ```bash
-node scripts/grab.mjs https://www.minimax.cn/m-plan          # 表格 + 价格行
-node scripts/grab.mjs https://platform.kimi.com/docs/pricing/chat --lines 60
-node scripts/grab.mjs https://opencode.ai/go --json          # 给脚本消费
-node scripts/grab.mjs https://www.siliconflow.cn/pricing --expand   # 先点开折叠区
+node scripts/scrapers/grab.mjs https://www.minimax.cn/m-plan          # 表格 + 价格行
+node scripts/scrapers/grab.mjs https://platform.kimi.com/docs/pricing/chat --lines 60
+node scripts/scrapers/grab.mjs https://opencode.ai/go --json          # 给脚本消费
+node scripts/scrapers/grab.mjs https://www.siliconflow.cn/pricing --expand   # 先点开折叠区
 ```
 
 输出会同时落到 `scripts/.cache/<slug>.txt`（全文不截断）。价格常被拆成「¥ / 118 / 月」三个节点，
@@ -349,7 +354,7 @@ npm run android:init                      # 首次生成 android 工程（需 An
 npm run android:build                     # APK / AAB
 ```
 
-图标已用 `npm run icons` 从 `scripts/app-icon.png` 生成到 `src-tauri/icons/`（含 Android mipmap）。
+图标已用 `npm run icons` 从 `scripts/assets/app-icon.png` 生成到 `src-tauri/icons/`（含 Android mipmap）。
 不装 Rust / Android 工具链时，`dist/` 可直接部署为静态站点，或用浏览器「安装应用」当 PWA。
 
 ## 数据准确性与边界

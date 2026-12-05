@@ -2,7 +2,7 @@
  * 抓取京东云 JoyBuilder 在线推理按 token 后付费价格表。
  * 表以 markdown 转义字符串嵌在页面里，单价单位为元/千 token。
  *
- * 用法：node scripts/scrape-jdcloud.mjs
+ * 用法：node scripts/scrapers/scrape-jdcloud.mjs
  * 输出：scripts/.cache/jd-rows.json
  */
 import { mkdirSync, writeFileSync } from 'node:fs';

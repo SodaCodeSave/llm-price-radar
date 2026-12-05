@@ -2,7 +2,7 @@
  * 抓取华为云 MaaS 文本生成模型的计费表与模型元数据。
  * 计费页是静态 HTML，表格含 rowspan，按列状态机还原每行七列。
  *
- * 用法：node scripts/scrape-huaweicloud.mjs
+ * 用法：node scripts/scrapers/scrape-huaweicloud.mjs
  * 输出：scripts/.cache/hw-rows.json
  */
 import { mkdirSync, writeFileSync } from 'node:fs';

@@ -1,10 +1,10 @@
 /**
  * 把抓取到的硅基流动价格行解析成标准模型条目，并合并进 src/data/pricing.json。
  *
- * 用法：node scripts/build-siliconflow.mjs
+ * 用法：node scripts/builders/build-siliconflow.mjs
  */
 import { readFileSync } from 'node:fs';
-import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
+import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.SF_ROWS ?? 'scripts/.cache/sf-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';

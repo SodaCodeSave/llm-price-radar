@@ -2,10 +2,10 @@
  * 把腾讯云 TokenHub 抓取结果解析成标准模型条目，并合并进 src/data/pricing.json。
  * 峰谷价以高峰时段为基准、空闲时段进 tiers；长度分档以低档为基准。
  *
- * 用法：node scripts/build-tokenhub.mjs
+ * 用法：node scripts/builders/build-tokenhub.mjs
  */
 import { readFileSync } from 'node:fs';
-import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
+import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.TH_ROWS ?? 'scripts/.cache/th-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';

@@ -2,10 +2,10 @@
  * 把华为云抓取结果解析成标准模型条目，并合并进 src/data/pricing.json。
  * 主时段 / 低 Token 档作为基准价，其余档位进 tiers。
  *
- * 用法：node scripts/build-huaweicloud.mjs
+ * 用法：node scripts/builders/build-huaweicloud.mjs
  */
 import { readFileSync } from 'node:fs';
-import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
+import { mergeVendorModels, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const CACHE = process.env.HW_ROWS ?? 'scripts/.cache/hw-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';

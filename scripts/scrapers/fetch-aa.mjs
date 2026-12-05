@@ -2,11 +2,11 @@
  * 从 Artificial Analysis 排行榜页面提取模型评测数据，生成离线快照。
  * 线上实时数据需要 AA API Key，快照用于无 Key 时兜底。
  *
- * 用法：node scripts/fetch-aa.mjs
+ * 用法：node scripts/scrapers/fetch-aa.mjs
  * 输出：src/data/aa-leaderboard.json
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { signature, writeJsonIfChanged } from './lib/idempotent.mjs';
+import { signature, writeJsonIfChanged } from '../lib/idempotent.mjs';
 
 const TARGET = 'src/data/aa-leaderboard.json';
 const URL = 'https://artificialanalysis.ai/leaderboards/models';
