@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-data
@@ -64,14 +65,24 @@ jobs:
         run: npm run sync:data
 
       - name: 提交数据变更
+        id: commit
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -z "$(git status --porcelain)" ]; then
             echo "没有数据变化，跳过提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git add src/data public/data
           git commit -m "chore(data): 自动更新价格与排行榜数据"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # 用 GITHUB_TOKEN 推送的提交不会自动触发 deploy 工作流，这里显式派发一次
+      - name: 触发部署
+        if: ${{ steps.commit.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
