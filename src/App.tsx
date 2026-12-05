@@ -233,6 +233,33 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
 
 const INITIAL_ROUTE = readRoute(window.location.hash);
 
+interface ChipBrandProps {
+  slot: 'icon' | 'selected-icon';
+  icon?: string | null;
+  name?: string | null;
+  vendorIcon?: string | null;
+  vendorName?: string | null;
+  fallbackColor?: string;
+  fallbackLabel?: string;
+}
+
+/** 筛选 chip 的厂家图标：选中态复用同一图标，避免勾选后 chip 宽度跳动 */
+function ChipBrand({ slot, icon, name, vendorIcon, vendorName, fallbackColor, fallbackLabel }: ChipBrandProps) {
+  return (
+    <span slot={slot} className="chip-brand">
+      <BrandIcon
+        icon={icon}
+        name={name}
+        vendorIcon={vendorIcon}
+        vendorName={vendorName}
+        size={18}
+        fallbackColor={fallbackColor}
+        fallbackLabel={fallbackLabel}
+      />
+    </span>
+  );
+}
+
 /** 模型比较器，供条目排序与分组排序共用 */
 function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<string, AAMetric>): number {
   switch (sort) {
@@ -673,9 +700,8 @@ export default function App() {
                             selected={originFilter.includes(origin)}
                             onClick={() => toggleOrigin(origin)}
                           >
-                            <span slot="icon" className="chip-brand">
-                              <BrandIcon icon={origin} name={origin} size={18} fallbackLabel={origin.slice(0, 2)} />
-                            </span>
+                            <ChipBrand slot="icon" icon={origin} name={origin} fallbackLabel={origin.slice(0, 2)} />
+                            <ChipBrand slot="selected-icon" icon={origin} name={origin} fallbackLabel={origin.slice(0, 2)} />
                           </FilterChip>
                         ))}
                       </div>
@@ -699,17 +725,24 @@ export default function App() {
                             selected={vendorFilter.includes(vendor.id)}
                             onClick={() => toggleVendor(vendor.id)}
                           >
-                            <span slot="icon" className="chip-brand">
-                              <BrandIcon
-                                icon={vendor.icon}
-                                vendorIcon={vendor.icon}
-                                vendorName={vendor.name}
-                                name={vendor.name}
-                                size={18}
-                                fallbackColor={vendor.color}
-                                fallbackLabel={vendor.shortName}
-                              />
-                            </span>
+                            <ChipBrand
+                              slot="icon"
+                              icon={vendor.icon}
+                              vendorIcon={vendor.icon}
+                              vendorName={vendor.name}
+                              name={vendor.name}
+                              fallbackColor={vendor.color}
+                              fallbackLabel={vendor.shortName}
+                            />
+                            <ChipBrand
+                              slot="selected-icon"
+                              icon={vendor.icon}
+                              vendorIcon={vendor.icon}
+                              vendorName={vendor.name}
+                              name={vendor.name}
+                              fallbackColor={vendor.color}
+                              fallbackLabel={vendor.shortName}
+                            />
                           </FilterChip>
                         ))}
                       </div>
@@ -733,17 +766,24 @@ export default function App() {
                             selected={vendorFilter.includes(vendor.id)}
                             onClick={() => toggleVendor(vendor.id)}
                           >
-                            <span slot="icon" className="chip-brand">
-                              <BrandIcon
-                                icon={vendor.icon}
-                                vendorIcon={vendor.icon}
-                                vendorName={vendor.name}
-                                name={vendor.name}
-                                size={18}
-                                fallbackColor={vendor.color}
-                                fallbackLabel={vendor.shortName}
-                              />
-                            </span>
+                            <ChipBrand
+                              slot="icon"
+                              icon={vendor.icon}
+                              vendorIcon={vendor.icon}
+                              vendorName={vendor.name}
+                              name={vendor.name}
+                              fallbackColor={vendor.color}
+                              fallbackLabel={vendor.shortName}
+                            />
+                            <ChipBrand
+                              slot="selected-icon"
+                              icon={vendor.icon}
+                              vendorIcon={vendor.icon}
+                              vendorName={vendor.name}
+                              name={vendor.name}
+                              fallbackColor={vendor.color}
+                              fallbackLabel={vendor.shortName}
+                            />
                           </FilterChip>
                         ))}
                       </div>
@@ -836,7 +876,7 @@ export default function App() {
                     </OutlinedTextField>
                   </div>
 
-                  <div className="stats">
+                  <div className="stats stats--strip">
                 <div className="stat">
                   <div className="stat__label">
                     <Icon name="grid" size={12} className="ic--sm" />
@@ -883,7 +923,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="result-bar">
+              <div className="result-bar result-bar--slim">
                 <span className="result-bar__count">
                   共 {groups.length} 款{merged && groups.length !== filtered.length ? `（${filtered.length} 个在售条目）` : ''}
                 </span>

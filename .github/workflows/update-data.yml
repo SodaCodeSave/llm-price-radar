@@ -27,6 +27,9 @@ on:
           - aliyun
           - doubao
           - xfyun
+          - sensenova
+          - ppio
+          - mimo
           - aa
           - meta
 
@@ -129,6 +132,23 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'xfyun'
         continue-on-error: true
         run: npm run data:xfyun
+
+      - name: 抓商汤日日新价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'sensenova'
+        continue-on-error: true
+        run: npm run data:sensenova
+
+      - name: 抓 PPIO 派欧云价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ppio'
+        continue-on-error: true
+        run: npm run data:ppio
+
+      - name: 抓小米 MiMo 价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'mimo'
+        continue-on-error: true
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run data:mimo
 
       - name: 抓 Artificial Analysis 排行榜
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'

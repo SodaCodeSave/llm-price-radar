@@ -11,11 +11,12 @@
 - **排行榜**：AA 智能指数 ÷ 综合价 = 性价比，直接告诉你「谁更能打、谁更划算」
 - **套餐对比**：Coding Plan 订阅横评，只比价格与权益，列出可用模型
 
-当前收录 **351 个模型 / 16 家平台**：
+当前收录 **419 个模型 / 19 家平台**：
 
 | 平台 | 模型数 | 说明 |
 | --- | --- | --- |
 | 硅基流动 SiliconCloud | 69 | 聚合平台，价格页按厂商折叠、含 2:00–8:00 错峰价，数据由抓取脚本生成 |
+| PPIO 派欧云 | 57 | 开源模型聚合平台，￥/百万 tokens，缓存写入单独计价，数据由抓取脚本生成 |
 | 阿里云百炼 · 千问 | 51 | 通义千问官方平台，按单次请求输入长度分档，只收录「全球」地域，数据由抓取脚本生成 |
 | 讯飞星火 | 37 | 讯飞星辰 MaaS 推理定价，含 Spark X2 系列与托管的 GLM / Kimi / DeepSeek，数据由抓取脚本生成 |
 | 腾讯云 TokenHub | 37 | 腾讯云 MaaS 聚合平台，一个 OpenAI 兼容端点调多家模型；广州地域刊例价，DeepSeek 分峰谷，数据由抓取脚本生成 |
@@ -24,11 +25,13 @@
 | 百度千帆 · 文心 | 18 | ERNIE 系列 + 托管的 GLM / Kimi / Qwen3.5，官方按元/千 tokens 公示，数据由抓取脚本生成 |
 | 火山方舟 · 豆包 | 17 | 豆包 Seed 系列 + 托管的 GLM / Kimi / DeepSeek，含缓存存储费说明，数据由抓取脚本生成 |
 | 百川智能 | 12 | Baichuan-M / Baichuan4 / 3 / 2 系列，部分模型输入输出合并计价，数据由抓取脚本生成 |
+| 商汤日日新 | 8 | SenseNova V6 / V6.5 与 SenseChat 系列，元/千 tokens 折算，数据由抓取脚本生成 |
 | 阶跃星辰 | 11 | Step 系列 + 语音模型，缓存命中价约为输入价 1/10，数据由抓取脚本生成 |
 | 腾讯混元 | 7 | 刊例价，HY 2.0 按 32K / 128K 分档；官方价格表为图片，暂为手工维护 |
 | 华为云 MaaS | 7 | ModelArts Studio 预置模型，价格页抓取；openPangu 3 个 + GLM 3 个 + DeepSeek 1 个，含忙闲时与 32K 分档 |
 | Kimi · 月之暗面 | 6 | K3 / K2 系列，1M 上下文，缓存写入按 TTL 单独计费；价格表由前端组件渲染，暂为手工维护 |
 | MiniMax | 4 | 按输入长度分档，M3 系列为永久五折价，数据由抓取脚本生成 |
+| 小米 MiMo | 3 | 实时推理为基准价、批量推理五折进分档；页面纯前端渲染，抓取时走无头浏览器 |
 | DeepSeek | 2 | 官方直营，高峰 / 空闲两档单价，数据由抓取脚本生成 |
 | 零一万物 | 2 | Yi-Lightning / Yi-Vision-V2，按「价格/1M token」合并计价，数据由抓取脚本生成 |
 
@@ -140,6 +143,9 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  ├─ scrape-aliyun.mjs       # 抓阿里百炼 token 价格表（按地域与长度分档）
 │  │  ├─ scrape-doubao.mjs       # 抓火山方舟文档 API 里的 MDContent
 │  │  ├─ scrape-xfyun.mjs        # 抓讯飞星辰 MaaS 模型列表接口
+│  │  ├─ scrape-sensenova.mjs    # 抓商汤日日新计费表（元/千 tokens）
+│  │  ├─ scrape-ppio.mjs         # 抓 PPIO 派欧云模型价格表（￥/百万 tokens）
+│  │  ├─ scrape-mimo.mjs         # 走无头浏览器渲染小米 MiMo 按量计费页
 │  │  ├─ fetch-aa.mjs            # 从 AA 排行榜页提取评测快照
 │  │  └─ grab.mjs                # 通用无头浏览器抓取（客户端渲染页面）
 │  ├─ builders/                # 解析抓取结果并合并进 pricing.json
@@ -156,7 +162,10 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  ├─ build-baidu.mjs
 │  │  ├─ build-aliyun.mjs
 │  │  ├─ build-doubao.mjs
-│  │  └─ build-xfyun.mjs
+│  │  ├─ build-xfyun.mjs
+│  │  ├─ build-sensenova.mjs
+│  │  ├─ build-ppio.mjs
+│  │  └─ build-mimo.mjs
 │  ├─ lib/                     # 浏览器探测 / 幂等写入 / HTML 网格 / Markdown 表格
 │  ├─ assets/                  # app-icon.{html,png} 图标源文件
 │  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
@@ -256,6 +265,9 @@ npm run data:baidu                   # 只抓百度千帆（纯 fetch）
 npm run data:aliyun                  # 只抓阿里云百炼（纯 fetch）
 npm run data:doubao                  # 只抓火山方舟（纯 fetch，读文档 API）
 npm run data:xfyun                   # 只抓讯飞星辰 MaaS（纯 fetch）
+npm run data:sensenova               # 只抓商汤日日新（纯 fetch）
+npm run data:ppio                    # 只抓 PPIO 派欧云（纯 fetch）
+npm run data:mimo                    # 只抓小米 MiMo（需要本机 Edge / Chrome）
 npm run data:aa                      # 只刷 AA 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
@@ -288,9 +300,13 @@ npm run data:page -- <url>           # 渲染任意客户端渲染页，导出�
 | `data:aliyun` | 静态 HTML 表格 | 只取「全球」地域；输入一列、输出可能分非思考 / 思考两列，长度分档进 `tiers` |
 | `data:doubao` | 文档中心 JSON | 读 `MDContent` 的 Markdown 表，缓存存储与音频输入价写进说明 |
 | `data:xfyun` | 模型列表 JSON | 只收录开放推理报价的模型，微调底座（`Qwen_v2.x`、`internlm`）跳过 |
+| `data:sensenova` | 静态 HTML 表格 | 元/千 tokens 折算；表头只有「计费项」，按数据行识别输入 / 输出列 |
+| `data:ppio` | 静态 HTML 表格 | 取第一个 ￥ 价；多阶梯进 `tiers`，向量模型表只有一列价格 |
+| `data:mimo` | 无头浏览器渲染 | 复用 `grab.mjs --json`；只取人民币表，实时推理为基准、批量推理进 `tiers` |
 
 腾讯混元的价格表在文档里是图片，Kimi 的表格由前端组件渲染（`.md` 里表格为空），
 两家的 `curl` 与 Markdown 都拿不到价格，因此仍是手工维护；页面改版后重跑脚本或直接改 `pricing.json`。
+美团 LongCat 的文档整站是客户端渲染的 SPA，本地无头浏览器只能拿到空白页，暂未接入。
 
 `data:meta` 给价格数据补模型画像。先按模型名归一化去重（跨平台的同款模型只处理一次），
 再用 DeepSeek Search API 取官方文档、社区资料的摘要，交给可配置的 OpenAI 兼容模型抽取 JSON。

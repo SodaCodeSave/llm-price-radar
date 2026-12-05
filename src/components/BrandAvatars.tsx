@@ -20,6 +20,8 @@ import Mistral from '@lobehub/icons/es/Mistral/components/Color';
 import Moonshot from '@lobehub/icons/es/Moonshot/components/Mono';
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
 import Qwen from '@lobehub/icons/es/Qwen/components/Color';
+import PPIO from '@lobehub/icons/es/PPIO/components/Color';
+import SenseNova from '@lobehub/icons/es/SenseNova/components/Color';
 import SiliconCloud from '@lobehub/icons/es/SiliconCloud/components/Color';
 import Spark from '@lobehub/icons/es/Spark/components/Color';
 import Stepfun from '@lobehub/icons/es/Stepfun/components/Mono';
@@ -86,6 +88,8 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Moonshot,
   OpenAI,
   Qwen,
+  PPIO,
+  SenseNova,
   SiliconCloud,
   Spark,
   Stepfun,
@@ -211,6 +215,13 @@ export const BRAND_ALIASES: Record<string, string> = {
   中国电信: 'Tianyi',
   mimo: 'XiaomiMiMo',
   小米: 'XiaomiMiMo',
+  sensenova: 'SenseNova',
+  商汤: 'SenseNova',
+  商汤日日新: 'SenseNova',
+  日日新: 'SenseNova',
+  ppio: 'PPIO',
+  派欧: 'PPIO',
+  派欧云: 'PPIO',
   未标注: 'Unbranded',
   未知: 'Unbranded',
 };
@@ -238,6 +249,8 @@ const NAME_RULES: Array<[RegExp, string]> = [
   [/gemma|gemini/i, 'Google'],
   [/gpt|openai|(^|[^a-z])o[13](-|$)/i, 'OpenAI'],
   [/mimo|小米/i, 'XiaomiMiMo'],
+  [/sensenova|商汤|日日新/i, 'SenseNova'],
+  [/ppio|派欧/i, 'PPIO'],
   [/jdcloud|京东/i, 'JDCloud'],
   [/tianyi|中国电信|天翼|天翼云|天翼 ai/i, 'Tianyi'],
   [/claude|anthropic/i, 'Anthropic'],

@@ -178,8 +178,9 @@ a {
   padding: 0 16px 112px;
 }
 
+/* 价格页内容与顶部标题同宽，不再居中收窄 */
 .content:has(.catalog-layout) {
-  max-width: 1440px;
+  max-width: none;
 }
 
 .mnav {
@@ -282,7 +283,7 @@ a {
 
   .topbar {
     padding-left: 32px;
-    padding-right: 24px;
+    padding-right: 32px;
   }
 }
 
@@ -308,11 +309,11 @@ a {
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 11px 14px;
+  padding: 13px 16px;
   border: 0;
   background: none;
   color: var(--md-sys-color-on-surface);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   font-weight: 500;
   cursor: pointer;
@@ -337,7 +338,7 @@ a {
 
 .filter-sidebar__inner {
   display: none;
-  padding: 0 12px 10px;
+  padding: 0 14px 12px;
 }
 
 .filter-sidebar--open .filter-sidebar__inner {
@@ -348,15 +349,15 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 2px 6px;
+  padding: 14px 2px 8px;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
 }
 
 .filter-group {
-  padding: 12px 0 10px;
+  padding: 14px 0 12px;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
@@ -369,17 +370,17 @@ a {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 600;
   letter-spacing: 0.4px;
 }
 
 .filter-group__title small {
-  font-size: 10px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 15px;
   font-weight: 400;
   letter-spacing: 0;
   opacity: 0.75;
@@ -388,12 +389,15 @@ a {
 .filter-group__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .filter-group__chips md-filter-chip {
-  --md-filter-chip-container-height: 30px;
-  --md-filter-chip-label-text-size: 12px;
+  --md-filter-chip-container-height: 34px;
+  --md-filter-chip-label-text-size: 13px;
+  /* 与 md-icon 对齐：图标 18px，图标与文字间距 6px */
+  --md-filter-chip-icon-size: 18px;
+  --md-filter-chip-icon-label-space: 6px;
 }
 
 .catalog-main {
@@ -402,8 +406,9 @@ a {
 
 @media (min-width: 1000px) {
   .catalog-layout {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 24px;
+    /* 筛选栏随视口从 280px 平滑加宽到 320px */
+    grid-template-columns: clamp(280px, 19vw, 320px) minmax(0, 1fr);
+    gap: 28px;
   }
 
   .filter-sidebar {
@@ -433,7 +438,7 @@ a {
   position: sticky;
   top: var(--app-bar-height);
   z-index: 20;
-  padding: 6px 0 8px;
+  padding: 4px 0 6px;
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--md-sys-color-surface) 97%, transparent) 0%,
@@ -475,7 +480,8 @@ a {
 .chip-brand {
   display: inline-flex;
   align-items: center;
-  margin-right: 2px;
+  /* 覆盖 chip 默认的 2px，图标与文字间距靠这里撑开 */
+  margin-right: 6px;
 }
 
 md-filter-chip {
@@ -545,12 +551,90 @@ md-filter-chip {
   white-space: nowrap;
 }
 
+/* 价格页：四格统计压成一条指标带，减少首屏纵向占用 */
+.stats--strip {
+  gap: 1px;
+  margin: 4px 0 6px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 14px;
+  background: var(--md-sys-color-outline-variant);
+  overflow: hidden;
+}
+
+.stats--strip .stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 8px 12px 9px;
+  border: 0;
+  border-radius: 0;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.stats--strip .stat__value {
+  margin-top: 0;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.2px;
+}
+
+.stats--strip .stat__value small {
+  font-size: 11px;
+}
+
+.stats--strip .stat__sub {
+  flex-basis: 100%;
+  margin-top: 0;
+  font-size: 10px;
+  line-height: 14px;
+  opacity: 0.85;
+}
+
 .result-bar {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   padding: 14px 2px 12px;
+}
+
+/* 价格页：结果条收成一行工具条 */
+.result-bar--slim {
+  gap: 8px;
+  padding: 6px 2px 8px;
+}
+
+.result-bar--slim .result-bar__count {
+  font-size: 13px;
+}
+
+.result-bar--slim .result-bar__hint {
+  font-size: 11px;
+}
+
+.result-bar--slim md-text-button {
+  --md-text-button-container-height: 30px;
+  --md-text-button-label-text-size: 12px;
+  --md-text-button-leading-space: 8px;
+  --md-text-button-trailing-space: 8px;
+}
+
+.result-bar--slim .sort-control {
+  height: 32px;
+  padding: 0 9px;
+}
+
+.result-bar--slim .sort-control select {
+  font-size: 12px;
+}
+
+/* 窄屏把提示文案放到第二行，保证「数量 + 排序」在同一行 */
+@media (max-width: 719px) {
+  .result-bar--slim .result-bar__hint {
+    flex-basis: 100%;
+    order: 9;
+  }
 }
 
 .result-bar__count {
@@ -659,14 +743,28 @@ md-filter-chip {
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
+/* 大屏逐级加列，避免卡片被拉得过宽 */
+@media (min-width: 1680px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 2100px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 md-elevated-card.mcard {
   --vendor: var(--md-sys-color-primary);
+  min-width: 0;
   cursor: pointer;
   border: 1px solid var(--md-sys-color-outline-variant);
   transition: box-shadow var(--app-dur-medium) var(--app-ease-standard),
@@ -745,6 +843,19 @@ md-elevated-card.mcard:focus-visible {
   line-height: 16px;
   color: var(--md-sys-color-on-surface-variant);
   min-width: 0;
+  overflow: hidden;
+}
+
+.card__meta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__meta > .card__vendor {
+  flex: none;
+  max-width: 100%;
 }
 
 .card__vendor {
