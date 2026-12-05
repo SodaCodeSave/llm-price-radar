@@ -1,9 +1,12 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js';
 import { BrandIcon } from './components/BrandIcon';
+import { CompareTray } from './components/CompareTray';
 import { Icon } from './components/Icons';
 import { ModelCard } from './components/ModelCard';
+import { ModelIconGrid } from './components/ModelIconGrid';
 import { ModelSheet } from './components/ModelSheet';
+import { ModelTable } from './components/ModelTable';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
@@ -219,6 +222,10 @@ interface RouteState {
   tagFilter: string[];
   sort: SortKey;
   mergeSame: boolean;
+  /** 深链打开的模型分组 key */
+  model: string | null;
+  /** 对比清单中的模型 id */
+  compare: string[];
 }
 
 const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'plans', 'settings'];
@@ -232,13 +239,22 @@ function parsePage(hash: string): Page {
 /** 从 hash 还原筛选状态，非法值回落到默认 */
 function readRoute(hash: string): RouteState {
   const raw = hash.replace(/^#\/?/, '');
+  const path = raw.split('?')[0];
   const qs = raw.split('?')[1] ?? '';
   const params = new URLSearchParams(qs);
   const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
   const category = params.get('cat');
   const sort = params.get('sort');
+  /* 兼容 #/model/<key> 这种更自然的手写地址 */
+  const deepPath = path.startsWith('model/') ? path.slice('model/'.length) : '';
+  let modelFromPath = '';
+  try {
+    modelFromPath = deepPath ? decodeURIComponent(deepPath) : '';
+  } catch {
+    modelFromPath = '';
+  }
   return {
-    page: parsePage(hash),
+    page: deepPath ? 'pricing' : parsePage(hash),
     hasQuery: qs.length > 0,
     query: params.get('q') ?? '',
     vendorFilter: list('vendor'),
@@ -249,6 +265,8 @@ function readRoute(hash: string): RouteState {
     tagFilter: list('tag').filter((value) => TAG_GROUPS.some((group) => group.value === value)),
     sort: SORT_OPTIONS.some((option) => option.value === sort) ? (sort as SortKey) : 'value',
     mergeSame: params.get('merge') !== '0',
+    model: modelFromPath || params.get('model') || null,
+    compare: list('cmp').slice(0, 6),
   };
 }
 
@@ -265,6 +283,8 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
   if (route.tagFilter.length) params.set('tag', route.tagFilter.join(','));
   if (route.sort !== 'value') params.set('sort', route.sort);
   if (!route.mergeSame) params.set('merge', '0');
+  if (route.model) params.set('model', route.model);
+  if (route.compare.length) params.set('cmp', route.compare.join(','));
   const qs = params.toString();
   return qs ? `#/pricing?${qs}` : '#/pricing';
 }
@@ -324,7 +344,7 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
 
 export default function App() {
   const state = useAppState();
-  const { settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
+  const { ready, settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
 
   const [page, setPage] = useState<Page>(INITIAL_ROUTE.page);
   const [query, setQuery] = useState(INITIAL_ROUTE.query);
@@ -339,7 +359,14 @@ export default function App() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>(INITIAL_ROUTE.sort);
   const [mergeSame, setMergeSame] = useState(INITIAL_ROUTE.mergeSame);
+  const [compareIds, setCompareIds] = useState<string[]>(
+    INITIAL_ROUTE.compare.length ? INITIAL_ROUTE.compare : settings.compareIds,
+  );
+  const [catalogView, setCatalogView] = useState<'card' | 'table' | 'icon'>(settings.catalogView);
   const [activeGroup, setActiveGroup] = useState<ModelGroup | null>(null);
+  const [routeModel, setRouteModel] = useState<string | null>(INITIAL_ROUTE.model);
+  const [scrolled, setScrolled] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const [snack, setSnack] = useState<{ id: number; message: string } | null>(null);
   const searchRef = useRef<MdOutlinedTextField | null>(null);
   const lastHashRef = useRef(window.location.hash);
@@ -359,6 +386,8 @@ export default function App() {
     setTagFilter(route.tagFilter);
     setSort(route.sort);
     setMergeSame(route.mergeSame);
+    /* 分享链接里带了对比清单时才覆盖，避免普通链接清空本地清单 */
+    if (route.compare.length) setCompareIds(route.compare);
   }, []);
 
   /* 主题应用到根节点 */
@@ -392,31 +421,62 @@ export default function App() {
       tagFilter,
       sort,
       mergeSame,
+      model: activeGroup?.key ?? routeModel,
+      compare: compareIds,
     });
     if (next === window.location.hash) {
       lastHashRef.current = next;
       return;
     }
-    const pageChanged = parsePage(lastHashRef.current) !== page;
+    const previous = readRoute(lastHashRef.current);
+    const nextModel = activeGroup?.key ?? routeModel;
+    const pageChanged = previous.page !== page;
+    /* 只在「打开详情」时压历史，关闭时替换当前记录，避免历史里堆积空壳 */
+    const openingModel = !previous.model && Boolean(nextModel);
     lastHashRef.current = next;
     if (pageChanged) {
       window.location.hash = next;
+    } else if (openingModel) {
+      window.history.pushState(null, '', next);
     } else {
       window.history.replaceState(null, '', next);
     }
-  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, mergeSame]);
+  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, mergeSame, activeGroup?.key, routeModel, compareIds]);
 
   useEffect(() => {
     const onHash = () => {
       const route = readRoute(window.location.hash);
       lastHashRef.current = window.location.hash;
       setPage(route.page);
+      setRouteModel(route.model);
       // 只在回到价格页时还原筛选，离开时保留用户当前的筛选状态
       if (route.page === 'pricing') applyRoute(route);
+      // 地址里没有 model 参数时收起详情，支持浏览器后退关闭
+      if (route.page !== 'pricing' || !route.model) setActiveGroup(null);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, [applyRoute]);
+
+  /* 展示方式与对比清单写回本地偏好 */
+  useEffect(() => {
+    patchSettings({ catalogView });
+  }, [catalogView, patchSettings]);
+
+  useEffect(() => {
+    patchSettings({ compareIds });
+  }, [compareIds, patchSettings]);
+
+  /* 顶栏分隔阴影与回到顶部按钮 */
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 4);
+      setShowTop(window.scrollY > 900);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   /* snackbar 自动消失 */
   useEffect(() => {
@@ -494,6 +554,15 @@ export default function App() {
     () => Math.max(1, ...views.map((item) => item.outputPerM ?? 0)),
     [views],
   );
+  /* 价格条按对数刻度绘制，需要知道最小值才能铺满区间 */
+  const minInputBar = useMemo(() => {
+    const list = views.map((item) => item.inputPerM).filter((value): value is number => value !== null && value > 0);
+    return list.length ? Math.min(...list) : 0;
+  }, [views]);
+  const minOutputBar = useMemo(() => {
+    const list = views.map((item) => item.outputPerM).filter((value): value is number => value !== null && value > 0);
+    return list.length ? Math.min(...list) : 0;
+  }, [views]);
 
   const filtered = useMemo(() => {
     const list = views.filter((view) => {
@@ -521,6 +590,50 @@ export default function App() {
     [views, mergeSame],
   );
 
+  /* 深链/分享链接里的 model → 打开对应详情 */
+  useEffect(() => {
+    if (!ready || !routeModel) return;
+    const target = allGroups.find((group) => group.key === routeModel);
+    if (target) {
+      setActiveGroup(target);
+      setRouteModel(null);
+      return;
+    }
+    /* 合并模式切换后 key 会变，回退到按模型 id 反查 */
+    const id = routeModel.startsWith('single:') ? routeModel.slice('single:'.length) : routeModel;
+    const view = views.find((item) => item.id === id);
+    if (!view) {
+      /* 链接里的模型已下线或拼写错误，静默去掉参数 */
+      setRouteModel(null);
+      return;
+    }
+    const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(view));
+    setActiveGroup(mergeSame ? groupViews(sameKey)[0] : singleGroup(view));
+    setRouteModel(null);
+  }, [ready, routeModel, allGroups, views, mergeSame]);
+
+  /* 对比清单按同款合并后展示，避免同一模型重复 */
+  const compareGroups = useMemo(() => {
+    if (!compareIds.length) return [];
+    const selected = views.filter((view) => compareIds.includes(view.id));
+    return groupViews(selected);
+  }, [views, compareIds]);
+
+  const toggleCompare = useCallback(
+    (group: ModelGroup) => {
+      const id = group.primary.id;
+      setCompareIds((prev) => {
+        if (prev.includes(id)) return prev.filter((item) => item !== id);
+        if (prev.length >= 6) {
+          toast('最多同时对比 6 款模型');
+          return prev;
+        }
+        return [...prev, id];
+      });
+    },
+    [toast],
+  );
+
   const cheapest = useMemo(() => {
     const paid = views.filter((item) => !item.free && item.inputPerM !== null);
     if (!paid.length) return null;
@@ -536,6 +649,26 @@ export default function App() {
   const handleCopy = async (text: string, label: string) => {
     const ok = await copyText(text);
     toast(ok ? `${label} 已复制` : '复制失败，请手动选择');
+  };
+
+  /* 分享当前模型详情：保留筛选条件与对比清单，复制完整地址 */
+  const handleShare = () => {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const hash = buildHash({
+      page: 'pricing',
+      query,
+      vendorFilter,
+      category,
+      familyFilter,
+      priceBands,
+      sizeBands,
+      tagFilter,
+      sort,
+      mergeSame,
+      model: activeGroup?.key ?? null,
+      compare: compareIds,
+    });
+    void handleCopy(`${base}${hash}`, '详情链接');
   };
 
   const handleTagClick = (tag: string) => {
@@ -562,6 +695,37 @@ export default function App() {
     vendorFilter.length > 0 || category !== 'all' || familyFilter.length > 0 || priceBands.length > 0 || sizeBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
   const activeFilterCount =
     vendorFilter.length + (category === 'all' ? 0 : 1) + familyFilter.length + priceBands.length + sizeBands.length + tagFilter.length + (query.trim() ? 1 : 0);
+
+  /* 价格数据未就绪时先出骨架，避免首屏空白 */
+  if (!ready) {
+    return (
+      <div className="app" aria-busy="true">
+        <div className="main">
+          <header className="topbar topbar--raised">
+            <div className="topbar__title">
+              <h1>国内大模型价格速查</h1>
+              <span>正在加载价格数据…</span>
+            </div>
+          </header>
+          <div className="content">
+            <div className="catalog-layout">
+              <aside className="filter-sidebar" aria-hidden="true">
+                <div className="skeleton skeleton--rail" />
+              </aside>
+              <div className="catalog-main">
+                <div className="skeleton skeleton--search" />
+                <div className="grid" aria-hidden="true">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div className="skeleton" key={index} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
@@ -617,7 +781,7 @@ export default function App() {
       </nav>
 
       <div className="main">
-        <header className="topbar">
+        <header className={`topbar${scrolled ? ' topbar--raised' : ''}`}>
           <div className="topbar__title">
             <h1>
               {page === 'settings'
@@ -973,6 +1137,35 @@ export default function App() {
                   <span className="result-bar__hint">按官方定价页人工核对，点击卡片看分档与来源</span>
                 )}
                 <span className="result-bar__spacer" />
+                <div className="view-toggle" role="group" aria-label="展示方式">
+                  <button
+                    type="button"
+                    className={catalogView === 'card' ? 'is-on' : undefined}
+                    aria-pressed={catalogView === 'card'}
+                    title="卡片视图"
+                    onClick={() => setCatalogView('card')}
+                  >
+                    <Icon name="grid" size={16} className="ic--sm" />
+                  </button>
+                  <button
+                    type="button"
+                    className={catalogView === 'table' ? 'is-on' : undefined}
+                    aria-pressed={catalogView === 'table'}
+                    title="表格视图"
+                    onClick={() => setCatalogView('table')}
+                  >
+                    <Icon name="table" size={16} className="ic--sm" />
+                  </button>
+                  <button
+                    type="button"
+                    className={catalogView === 'icon' ? 'is-on' : undefined}
+                    aria-pressed={catalogView === 'icon'}
+                    title="图标视图"
+                    onClick={() => setCatalogView('icon')}
+                  >
+                    <Icon name="apps" size={16} className="ic--sm" />
+                  </button>
+                </div>
                 <div className="sort-control">
                   <Icon name="sort" size={16} className="ic--sm" />
                   <select
@@ -1001,6 +1194,19 @@ export default function App() {
                     清空全部筛选
                   </TextButton>
                 </div>
+              ) : catalogView === 'table' ? (
+                <ModelTable
+                  groups={groups}
+                  unit={settings.displayUnit}
+                  metrics={aaMetrics}
+                  compareIds={compareIds}
+                  sort={sort}
+                  onSort={setSort}
+                  onOpen={setActiveGroup}
+                  onToggleCompare={toggleCompare}
+                />
+              ) : catalogView === 'icon' ? (
+                <ModelIconGrid groups={groups} unit={settings.displayUnit} onOpen={setActiveGroup} />
               ) : (
                 <div className="grid">
                   {groups.map((group) => (
@@ -1008,10 +1214,14 @@ export default function App() {
                       key={group.key}
                       group={group}
                       unit={settings.displayUnit}
+                      minInput={minInputBar}
                       maxInput={maxInput}
+                      minOutput={minOutputBar}
                       maxOutput={maxOutput}
+                      inCompare={compareIds.includes(group.primary.id)}
                       onOpen={setActiveGroup}
                       onTagClick={handleTagClick}
+                      onToggleCompare={toggleCompare}
                       metric={aaMetrics.get(group.primary.id)}
                     />
                   ))}
@@ -1051,11 +1261,31 @@ export default function App() {
         </NavigationBar>
       </div>
 
+      <CompareTray
+        groups={compareGroups}
+        unit={settings.displayUnit}
+        metrics={aaMetrics}
+        onRemove={(id) => setCompareIds((prev) => prev.filter((item) => item !== id))}
+        onClear={() => setCompareIds([])}
+      />
+
+      {showTop ? (
+        <button
+          type="button"
+          className="to-top"
+          aria-label="回到顶部"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <Icon name="arrow-up-circle" size={22} className="ic--20" />
+        </button>
+      ) : null}
+
       <ModelSheet
         group={activeGroup}
         unit={settings.displayUnit}
         onClose={() => setActiveGroup(null)}
         onCopy={handleCopy}
+        onShare={handleShare}
       />
 
       {snack ? (

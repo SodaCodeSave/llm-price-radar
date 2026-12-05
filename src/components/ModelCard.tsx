@@ -1,17 +1,19 @@
-import type { KeyboardEvent } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
-import { ElevatedCard } from '../ui/md';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
 import type { AAMetric, DisplayUnit, ModelGroup } from '../types';
 
 interface ModelCardProps {
   group: ModelGroup;
   unit: DisplayUnit;
+  minInput: number;
   maxInput: number;
+  minOutput: number;
   maxOutput: number;
+  inCompare: boolean;
   onOpen: (group: ModelGroup) => void;
   onTagClick: (tag: string) => void;
+  onToggleCompare: (group: ModelGroup) => void;
   metric?: AAMetric;
 }
 
@@ -24,35 +26,48 @@ const CATEGORY_LABEL: Record<string, string> = {
   embedding: '向量',
 };
 
+/**
+ * 价格条宽度：按对数刻度映射到 8%–100%。
+ * 线性刻度下高价模型会把低价模型压成一条细线，对数刻度能保留「差一个数量级」的信息。
+ */
+function barWidth(value: number | null, min: number, max: number): number {
+  if (!value || value <= 0 || min <= 0 || max <= 0) return 0;
+  const lo = Math.log10(min);
+  const hi = Math.log10(max);
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || hi - lo < 1e-9) return 60;
+  return Math.max(8, Math.min(100, 8 + ((Math.log10(value) - lo) / (hi - lo)) * 92));
+}
+
 /** 模型卡片：多平台同款合并后展示最低价 */
-export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick, metric }: ModelCardProps) {
+export function ModelCard({
+  group,
+  unit,
+  minInput,
+  maxInput,
+  minOutput,
+  maxOutput,
+  inCompare,
+  onOpen,
+  onTagClick,
+  onToggleCompare,
+  metric,
+}: ModelCardProps) {
   const model = group.display;
   const inputValue = fromPerMillion(model.inputPerM, unit);
   const outputValue = fromPerMillion(model.outputPerM, unit);
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
   const isFree = model.free === true;
   const multi = group.vendorCount > 1;
-  const inputPct = model.inputPerM && maxInput ? Math.max(4, (model.inputPerM / maxInput) * 100) : 0;
-  const outputPct = model.outputPerM && maxOutput ? Math.max(4, (model.outputPerM / maxOutput) * 100) : 0;
+  const inputPct = barWidth(model.inputPerM, minInput, maxInput);
+  const outputPct = barWidth(model.outputPerM, minOutput, maxOutput);
   const params = model.aiMeta?.params;
   const sizeLabel = params?.totalB ? `${params.totalB}B` : null;
 
   return (
-    <ElevatedCard
+    <article
       className="mcard"
       style={{ ['--vendor' as string]: model.vendor.color }}
       onClick={() => onOpen(group)}
-      onKeyDown={(event: KeyboardEvent) => {
-        // 标签按钮和来源链接的按键会冒泡到这里，不拦会让一次回车同时触发两件事
-        if (event.target !== event.currentTarget) return;
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          onOpen(group);
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`${group.label}，${multi ? `共 ${group.vendorCount} 个平台在售，最低价来自 ${model.vendor.name}，` : `${model.vendor.name}，`}${sizeLabel ? `参数 ${sizeLabel}，` : ''}输入 ${formatPrice(inputValue)} ${unitShort}，输出 ${formatPrice(outputValue)} ${unitShort}`}
     >
       <div className="mcard__inner">
         <div className="card__head">
@@ -91,9 +106,24 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
               <span className="card__modelid">{model.modelId}</span>
             </div>
           </div>
-          <span className="card__chevron" aria-hidden="true">
-            <Icon name="chevron-right" size={20} className="ic--20" />
-          </span>
+          <div className="card__actions">
+            <button
+              type="button"
+              className={`card__cmp card__cmp--icon${inCompare ? ' card__cmp--on' : ''}`}
+              aria-pressed={inCompare}
+              aria-label={`${inCompare ? '移出对比清单' : '加入对比清单'}：${group.label}`}
+              title={inCompare ? '移出对比清单' : '加入对比清单'}
+              onClick={(event) => {
+                event.stopPropagation();
+                onToggleCompare(group);
+              }}
+            >
+              <Icon name={inCompare ? 'check' : 'plus'} size={14} className="ic--sm" />
+            </button>
+            <span className="card__chevron" aria-hidden="true">
+              <Icon name="chevron-right" size={20} className="ic--20" />
+            </span>
+          </div>
         </div>
 
         <div className="card__prices">
@@ -197,10 +227,20 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
             {model.sourceLabel}
           </a>
           <span className="spacer" />
-          <span className="card__more">详情</span>
-          <Icon name="chevron-right" size={14} className="ic--sm" />
+          <button
+            type="button"
+            className="card__open"
+            aria-label={`查看 ${group.label} 详情`}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpen(group);
+            }}
+          >
+            详情
+          </button>
+          <Icon name="chevron-right" size={14} className="ic--sm" aria-hidden="true" />
         </div>
       </div>
-    </ElevatedCard>
+    </article>
   );
 }

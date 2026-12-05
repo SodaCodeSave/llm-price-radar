@@ -23,7 +23,12 @@ export type IconName =
   | 'arrow-up'
   | 'trash'
   | 'tag'
-  | 'grid';
+  | 'grid'
+  | 'apps'
+  | 'plus'
+  | 'table'
+  | 'share'
+  | 'arrow-up-circle';
 
 const PATHS: Record<IconName, string> = {
   search: 'M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6Zm4.9-.2L20.5 21',
@@ -50,6 +55,11 @@ const PATHS: Record<IconName, string> = {
   trash: 'M4 7h16M9 7V4.5h6V7m-8 0 1 13h8l1-13',
   tag: 'M4 11V6a2 2 0 0 1 2-2h5l9 9-7 7-9-9Zm4-4h.5',
   grid: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
+  apps: 'M4 4h4v4H4V4Zm6 0h4v4h-4V4Zm6 0h4v4h-4V4ZM4 10h4v4H4v-4Zm6 0h4v4h-4v-4Zm6 0h4v4h-4v-4ZM4 16h4v4H4v-4Zm6 0h4v4h-4v-4Zm6 0h4v4h-4v-4Z',
+  plus: 'M12 5v14M5 12h14',
+  table: 'M4 5h16v14H4V5Zm0 5h16M4 14.5h16M9.5 5v14M15 5v14',
+  share: 'M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13',
+  'arrow-up-circle': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m0-8-3.5 3.5M12 8l3.5 3.5',
 };
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {

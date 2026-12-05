@@ -200,12 +200,6 @@ md-dialog.detail-dialog {
   width: 640px;
 }
 
-md-elevated-card.mcard {
-  --md-elevated-card-container-shape: 20px;
-  --md-elevated-card-container-color: var(--md-sys-color-surface-container-low);
-  --md-elevated-card-container-elevation: 0;
-}
-
 md-navigation-bar.mnav {
   --md-navigation-bar-container-color: var(--md-sys-color-surface-container);
   --md-navigation-bar-active-indicator-color: var(--md-sys-color-secondary-container);

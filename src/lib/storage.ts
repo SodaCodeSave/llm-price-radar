@@ -17,6 +17,10 @@ export interface AppSettings {
   usdCnyRate: number;
   /** 套餐页是否把美元档折算成人民币展示 */
   plansShowCny: boolean;
+  /** 价格页展示形态：卡片、表格或纯图标 */
+  catalogView: 'card' | 'table' | 'icon';
+  /** 对比清单中的模型 id */
+  compareIds: string[];
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -25,6 +29,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   vendorFilter: [],
   usdCnyRate: 7.2,
   plansShowCny: false,
+  catalogView: 'card',
+  compareIds: [],
 };
 
 function read<T>(key: string): T | null {
@@ -63,6 +69,11 @@ export function loadSettings(): AppSettings {
     vendorFilter: Array.isArray(stored.vendorFilter) ? stored.vendorFilter : [],
     usdCnyRate: Number(stored.usdCnyRate) > 0 ? Number(stored.usdCnyRate) : DEFAULT_SETTINGS.usdCnyRate,
     plansShowCny: typeof stored.plansShowCny === 'boolean' ? stored.plansShowCny : DEFAULT_SETTINGS.plansShowCny,
+    catalogView:
+      stored.catalogView === 'table' || stored.catalogView === 'icon' ? stored.catalogView : 'card',
+    compareIds: Array.isArray(stored.compareIds)
+      ? stored.compareIds.filter((id): id is string => typeof id === 'string').slice(0, 6)
+      : [],
   };
 }
 

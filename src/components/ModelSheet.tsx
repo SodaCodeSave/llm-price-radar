@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TonalButton } from '../ui/md';
+import { useModelDetail } from '../lib/details';
 import {
   formatContext,
   formatDateTime,
@@ -22,6 +23,7 @@ interface ModelSheetProps {
   unit: DisplayUnit;
   onClose: () => void;
   onCopy: (text: string, label: string) => void;
+  onShare: () => void;
 }
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -78,7 +80,7 @@ function hostOf(url: string): string {
 }
 
 /** 模型详情面板：移动端底部抽屉，桌面端居中面板 */
-export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
+export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheetProps) {
   const lastRef = useRef<ModelGroup | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -89,6 +91,8 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
 
   if (group) lastRef.current = group;
   const shown = group ?? lastRef.current;
+  /* 画像与备注按平台懒加载，首屏不背这部分数据 */
+  const detail = useModelDetail(shown?.display ?? null);
 
   /* 切换模型时收起时段明细 */
   useEffect(() => {
@@ -148,6 +152,8 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
   if (!mounted || !shown) return null;
 
   const model = shown.display;
+  const meta = detail?.aiMeta ?? model.aiMeta;
+  const note = detail?.note ?? model.note;
   const official = isOfficialSupplier(model);
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
   const timePriced = hasTimeTier(model);
@@ -445,61 +451,61 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
             </>
           ) : null}
 
-          {model.aiMeta ? (
+          {meta ? (
             <>
               <div className="section-label">
                 <Icon name="sparkle" size={16} className="ic--sm" />
                 模型画像
               </div>
               <div className="ai-meta">
-                {model.aiMeta.summary ? <p className="ai-meta__summary">{model.aiMeta.summary}</p> : null}
+                {meta.summary ? <p className="ai-meta__summary">{meta.summary}</p> : null}
                 <dl className="kv">
-                  {model.aiMeta.params ? (
+                  {meta.params ? (
                     <>
                       <dt>参数规模</dt>
                       <dd>
-                        {model.aiMeta.params.totalB ? `${model.aiMeta.params.totalB}B` : '未公开'}
-                        {model.aiMeta.params.activeB ? ` · 激活 ${model.aiMeta.params.activeB}B` : ''}
-                        <span className={`confidence confidence--${model.aiMeta.params.confidence}`}>
-                          {CONFIDENCE_LABEL[model.aiMeta.params.confidence]}
+                        {meta.params.totalB ? `${meta.params.totalB}B` : '未公开'}
+                        {meta.params.activeB ? ` · 激活 ${meta.params.activeB}B` : ''}
+                        <span className={`confidence confidence--${meta.params.confidence}`}>
+                          {CONFIDENCE_LABEL[meta.params.confidence]}
                         </span>
                       </dd>
                     </>
                   ) : null}
-                  {model.aiMeta.reasoning ? (
+                  {meta.reasoning ? (
                     <>
                       <dt>深度思考</dt>
                       <dd>
-                        {model.aiMeta.reasoning.supported ? '支持' : '不支持'}
-                        <span className={`confidence confidence--${model.aiMeta.reasoning.confidence}`}>
-                          {CONFIDENCE_LABEL[model.aiMeta.reasoning.confidence]}
+                        {meta.reasoning.supported ? '支持' : '不支持'}
+                        <span className={`confidence confidence--${meta.reasoning.confidence}`}>
+                          {CONFIDENCE_LABEL[meta.reasoning.confidence]}
                         </span>
                       </dd>
                     </>
                   ) : null}
-                  {model.aiMeta.tier?.value ? (
+                  {meta.tier?.value ? (
                     <>
                       <dt>定位</dt>
-                      <dd>{META_LABEL[model.aiMeta.tier.value] ?? model.aiMeta.tier.value}</dd>
+                      <dd>{META_LABEL[meta.tier.value] ?? meta.tier.value}</dd>
                     </>
                   ) : null}
-                  {model.aiMeta.strengths?.values.length ? (
+                  {meta.strengths?.values.length ? (
                     <>
                       <dt>擅长</dt>
-                      <dd>{model.aiMeta.strengths.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                      <dd>{meta.strengths.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
                     </>
                   ) : null}
-                  {model.aiMeta.capabilities?.values.length ? (
+                  {meta.capabilities?.values.length ? (
                     <>
                       <dt>能力</dt>
-                      <dd>{model.aiMeta.capabilities.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                      <dd>{meta.capabilities.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
                     </>
                   ) : null}
                 </dl>
-                {collectSources(model.aiMeta).length ? (
+                {collectSources(meta).length ? (
                   <div className="ai-meta__sources">
                     <span>信息来源</span>
-                    {collectSources(model.aiMeta).map((url) => (
+                    {collectSources(meta).map((url) => (
                       <a key={url} href={url} target="_blank" rel="noreferrer noopener">
                         {hostOf(url)}
                       </a>
@@ -545,13 +551,13 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
             <dd>{formatDateTime(model.updatedAt)}</dd>
           </dl>
 
-          {model.note ? (
+          {note ? (
             <>
               <div className="section-label">
                 <Icon name="info" size={16} className="ic--sm" />
                 备注
               </div>
-              <div className="detail-note">{model.note}</div>
+              <div className="detail-note">{note}</div>
             </>
           ) : null}
         </div>
@@ -564,6 +570,10 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
           <TonalButton onClick={() => window.open(model.sourceUrl, '_blank', 'noopener')}>
             <Icon slot="icon" name="external" size={18} className="ic--18" />
             官方定价页
+          </TonalButton>
+          <TonalButton onClick={onShare}>
+            <Icon slot="icon" name="share" size={18} className="ic--18" />
+            分享此模型
           </TonalButton>
         </div>
       </div>

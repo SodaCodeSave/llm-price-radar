@@ -5,8 +5,10 @@
   "type": "module",
   "description": "国内大模型价格速查 - MD3",
   "scripts": {
+    "predev": "node scripts/split-data.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "prebuild": "node scripts/split-data.mjs",
+    "build": "tsc -b && vite build && node scripts/gen-model-pages.mjs",
     "preview": "vite preview",
     "tauri": "npx --yes @tauri-apps/cli@2.13.0",
     "desktop:dev": "npx --yes @tauri-apps/cli@2.13.0 dev",
