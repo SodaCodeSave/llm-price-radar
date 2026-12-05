@@ -3,7 +3,7 @@ import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TonalButton } from '../ui/md';
 import { formatContext, formatDateTime, formatPrice, fromPerMillion, tierPerM, unitLabel } from '../lib/pricing';
-import type { DisplayUnit, ModelGroup } from '../types';
+import type { AiMeta, DisplayUnit, MetaConfidence, ModelGroup } from '../types';
 
 interface ModelSheetProps {
   group: ModelGroup | null;
@@ -19,6 +19,51 @@ const CATEGORY_LABEL: Record<string, string> = {
   vision: '视觉理解',
   multimodal: '多模态',
 };
+
+const CONFIDENCE_LABEL: Record<string, string> = {
+  high: '官方确认',
+  medium: '多来源',
+  low: '社区信息',
+};
+
+const META_LABEL: Record<string, string> = {
+  flagship: '旗舰',
+  previous_flagship: '上一代旗舰',
+  light: '轻量',
+  value: '高性价比',
+  preview: '预览版',
+  general: '通用',
+  code: '编程',
+  math: '数学',
+  chinese: '中文',
+  translation: '翻译',
+  agent: '智能体',
+  roleplay: '角色扮演',
+  vision: '视觉理解',
+  science: '科学计算',
+  reasoning: '深度思考',
+  multimodal: '多模态',
+  ocr: 'OCR',
+  tool_call: '工具调用',
+  prefix_cache: '前缀缓存',
+  long_context: '长上下文',
+  moe: 'MoE',
+};
+
+function collectSources(meta: AiMeta): string[] {
+  const fields = [meta.params, meta.reasoning, meta.strengths, meta.capabilities, meta.tier].filter(
+    Boolean,
+  ) as MetaConfidence[];
+  return [...new Set(fields.flatMap((field) => field.sources))].slice(0, 5);
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
 
 /** 模型详情面板：移动端底部抽屉，桌面端居中面板 */
 export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
@@ -223,6 +268,71 @@ export function ModelSheet({ group, unit, onClose, onCopy }: ModelSheetProps) {
                   ))}
                 </tbody>
               </table>
+            </>
+          ) : null}
+
+          {model.aiMeta ? (
+            <>
+              <div className="section-label">
+                <Icon name="sparkle" size={16} className="ic--sm" />
+                模型画像
+              </div>
+              <div className="ai-meta">
+                {model.aiMeta.summary ? <p className="ai-meta__summary">{model.aiMeta.summary}</p> : null}
+                <dl className="kv">
+                  {model.aiMeta.params ? (
+                    <>
+                      <dt>参数规模</dt>
+                      <dd>
+                        {model.aiMeta.params.totalB ? `${model.aiMeta.params.totalB}B` : '未公开'}
+                        {model.aiMeta.params.activeB ? ` · 激活 ${model.aiMeta.params.activeB}B` : ''}
+                        <span className={`confidence confidence--${model.aiMeta.params.confidence}`}>
+                          {CONFIDENCE_LABEL[model.aiMeta.params.confidence]}
+                        </span>
+                      </dd>
+                    </>
+                  ) : null}
+                  {model.aiMeta.reasoning ? (
+                    <>
+                      <dt>深度思考</dt>
+                      <dd>
+                        {model.aiMeta.reasoning.supported ? '支持' : '不支持'}
+                        <span className={`confidence confidence--${model.aiMeta.reasoning.confidence}`}>
+                          {CONFIDENCE_LABEL[model.aiMeta.reasoning.confidence]}
+                        </span>
+                      </dd>
+                    </>
+                  ) : null}
+                  {model.aiMeta.tier?.value ? (
+                    <>
+                      <dt>定位</dt>
+                      <dd>{META_LABEL[model.aiMeta.tier.value] ?? model.aiMeta.tier.value}</dd>
+                    </>
+                  ) : null}
+                  {model.aiMeta.strengths?.values.length ? (
+                    <>
+                      <dt>擅长</dt>
+                      <dd>{model.aiMeta.strengths.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                    </>
+                  ) : null}
+                  {model.aiMeta.capabilities?.values.length ? (
+                    <>
+                      <dt>能力</dt>
+                      <dd>{model.aiMeta.capabilities.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                    </>
+                  ) : null}
+                </dl>
+                {collectSources(model.aiMeta).length ? (
+                  <div className="ai-meta__sources">
+                    <span>信息来源</span>
+                    {collectSources(model.aiMeta).map((url) => (
+                      <a key={url} href={url} target="_blank" rel="noreferrer noopener">
+                        {hostOf(url)}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             </>
           ) : null}
 

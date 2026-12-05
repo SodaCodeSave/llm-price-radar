@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "search": {
+    "baseUrl": "https://api.deepseek.com",
+    "endpoint": "/v1/tools/search",
+    "count": 6,
+    "needContent": false,
+    "query": "\"{name}\" 大模型 参数量 上下文长度 能力 深度思考 lang:zh,en"
+  },
+  "llm": {
+    "baseUrl": "https://api.deepseek.com/v1",
+    "model": "deepseek-flash",
+    "temperature": 0.1,
+    "maxTokens": 1600
+  },
+  "runtime": {
+    "concurrency": 3,
+    "retries": 2,
+    "retryDelayMs": 1200,
+    "timeoutMs": 60000
+  },
+  "taxonomy": {
+    "tiers": ["flagship", "previous_flagship", "light", "value", "preview"],
+    "strengths": ["general", "code", "math", "chinese", "translation", "agent", "roleplay", "vision", "science"],
+    "capabilities": ["reasoning", "vision", "multimodal", "ocr", "tool_call", "prefix_cache", "long_context", "moe"],
+    "tagLabels": {
+      "flagship": "旗舰",
+      "previous_flagship": "上一代旗舰",
+      "light": "轻量",
+      "value": "高性价比",
+      "preview": "预览版",
+      "general": "通用",
+      "code": "编程",
+      "math": "数学",
+      "chinese": "中文",
+      "translation": "翻译",
+      "agent": "智能体",
+      "roleplay": "角色扮演",
+      "vision": "视觉理解",
+      "science": "科学计算",
+      "reasoning": "深度思考",
+      "multimodal": "多模态",
+      "ocr": "OCR",
+      "tool_call": "Function Call",
+      "prefix_cache": "前缀缓存",
+      "long_context": "长上下文",
+      "moe": "MoE"
+    },
+    "legacyTags": [
+      "支持思考",
+      "支持思考模式",
+      "长程推理",
+      "视觉",
+      "原生多模态",
+      "Agent",
+      "智能体",
+      "长程 Agent",
+      "GUI 操作",
+      "最新旗舰",
+      "均衡之选",
+      "默认推荐",
+      "极低价",
+      "无分段加价",
+      "端侧",
+      "1M 上下文",
+      "200K 上下文",
+      "MoE 293B-A30B"
+    ],
+    "longContextThreshold": 100000
+  }
+}

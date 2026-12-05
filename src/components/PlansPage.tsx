@@ -117,7 +117,7 @@ export function PlansPage() {
         </p>
       </div>
 
-      <div className="filter-row" aria-label="币种筛选" ref={wireWheel}>
+      <div className="filter-row" aria-label="币种筛选">
         <FilterChip label={`全部 ${PAID_PLANS.length}`} selected={currency === 'all' && vendorFilter.length === 0} onClick={resetAll} />
         <FilterChip label="人民币" selected={currency === 'CNY'} onClick={() => setCurrency(currency === 'CNY' ? 'all' : 'CNY')} />
         <FilterChip label="美元" selected={currency === 'USD'} onClick={() => setCurrency(currency === 'USD' ? 'all' : 'USD')} />

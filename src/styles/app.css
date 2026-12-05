@@ -983,6 +983,47 @@ button.tag:hover {
   color: var(--md-sys-color-on-surface-variant);
 }
 
+.ai-meta {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container);
+}
+
+.ai-meta__summary {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.confidence {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  line-height: 16px;
+  vertical-align: 1px;
+}
+
+.ai-meta__sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ai-meta__sources a {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
 .kv {
   display: grid;
   grid-template-columns: 88px 1fr;

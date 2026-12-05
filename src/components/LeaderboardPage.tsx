@@ -1,9 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField } from '../ui/md';
 import { AA_DOC_URL, formatUsd, normalizeName } from '../lib/aa';
 import { formatPrice } from '../lib/pricing';
-import { createWheelWirer } from '../lib/scroll';
 import type { AAEntry, AADataset, AAMetric, LeaderboardSort, ModelView } from '../types';
 
 interface LeaderboardPageProps {
@@ -31,8 +30,6 @@ export function LeaderboardPage({
   const [matchedOnly, setMatchedOnly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   const [reasoningOnly, setReasoningOnly] = useState(false);
-  const wirer = useRef(createWheelWirer());
-  const wireWheel = wirer.current;
   const localByAaId = useMemo(() => {
     // 同一个 AA 模型可能对应多个平台的在售条目，取性价比最高的那条展示
     const map = new Map<string, { model: ModelView; metric: AAMetric }>();
@@ -160,7 +157,7 @@ export function LeaderboardPage({
           ) : null}
         </OutlinedTextField>
 
-        <div className="filter-row" ref={wireWheel}>
+        <div className="filter-row">
           {(Object.keys(SORT_LABEL) as LeaderboardSort[]).map((key) => (
             <FilterChip key={key} label={SORT_LABEL[key]} selected={sort === key} onClick={() => setSort(key)} />
           ))}

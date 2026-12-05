@@ -13,6 +13,22 @@ export interface PriceTier {
   unit?: PriceUnit;
 }
 
+/** 元数据字段的置信度与来源 */
+export interface MetaConfidence {
+  confidence: 'high' | 'medium' | 'low';
+  sources: string[];
+}
+
+/** AI 补充的模型画像 */
+export interface AiMeta {
+  params: (MetaConfidence & { totalB: number | null; activeB: number | null }) | null;
+  reasoning: (MetaConfidence & { supported: boolean | null }) | null;
+  strengths: (MetaConfidence & { values: string[] }) | null;
+  capabilities: (MetaConfidence & { values: string[] }) | null;
+  tier: (MetaConfidence & { value: string | null }) | null;
+  summary: string;
+}
+
 /** 厂商元信息 */
 export interface Vendor {
   id: string;
@@ -50,6 +66,7 @@ export interface ModelEntry {
   free?: boolean;
   tiers?: PriceTier[];
   tags?: string[];
+  aiMeta?: AiMeta | null;
   note?: string;
   sourceUrl?: string;
   updatedAt: string;

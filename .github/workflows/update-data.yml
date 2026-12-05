@@ -1,17 +1,17 @@
 name: update-data
 
-# 价格与排行榜数据每天自动刷新：抓取 → 校验 → 提交回仓库 → 触发部署
+# 价格与排行榜数据每周自动刷新：抓取 → 校验 → 提交回仓库 → 触发部署
 on:
   schedule:
-    # 03:00 (UTC+8)，即 19:00 UTC
-    - cron: '0 19 * * *'
+    # 每周一 03:00 (UTC+8)，即 UTC 周日 19:00
+    - cron: '0 19 * * 0'
   workflow_dispatch:
     inputs:
       target:
         description: '跑哪些抓取'
         type: choice
         default: all
-        options: [all, siliconflow, aa]
+        options: [all, siliconflow, huaweicloud, tokenhub, jdcloud, aa, meta]
 
 permissions:
   contents: write
@@ -41,14 +41,29 @@ jobs:
 
       # 站点改版时抓取会失败，用 continue-on-error 保住上一次的数据继续发布
       - name: 抓硅基流动全量价格
-        if: ${{ github.event.inputs.target != 'aa' }}
+        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' }}
         continue-on-error: true
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run data:siliconflow
 
+      - name: 抓华为云 MaaS 全量价格
+        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'tokenhub' && github.event.inputs.target != 'jdcloud' }}
+        continue-on-error: true
+        run: npm run data:huaweicloud
+
+      - name: 抓腾讯云 TokenHub 全量价格
+        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'jdcloud' }}
+        continue-on-error: true
+        run: npm run data:tokenhub
+
+      - name: 抓京东云 JoyBuilder 全量价格
+        if: ${{ github.event.inputs.target != 'aa' && github.event.inputs.target != 'meta' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'tokenhub' }}
+        continue-on-error: true
+        run: npm run data:jdcloud
+
       - name: 抓 Artificial Analysis 排行榜
-        if: ${{ github.event.inputs.target != 'siliconflow' }}
+        if: ${{ github.event.inputs.target != 'siliconflow' && github.event.inputs.target != 'huaweicloud' && github.event.inputs.target != 'tokenhub' && github.event.inputs.target != 'jdcloud' && github.event.inputs.target != 'meta' }}
         continue-on-error: true
         run: npm run data:aa
 
@@ -60,6 +75,15 @@ jobs:
           path: scripts/.cache/
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: AI 模型画像增量增强
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: npm run data:meta
 
       - name: 同步运行时数据
         run: npm run sync:data

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T05:58:35.043Z",
+  "generatedAt": "2026-12-05T08:09:32.577Z",
   "currency": "CNY",
   "vendors": [
     {
@@ -145,6 +145,44 @@
       "note": "页面价格含限时折扣，以官网实时公示为准；4B 与 1.7B 端侧模型限时免费。",
       "icon": "Spark",
       "badge": "官方直营"
+    },
+    {
+      "id": "tokenhub",
+      "name": "腾讯云 TokenHub",
+      "shortName": "TH",
+      "color": "#0052D9",
+      "homepage": "https://cloud.tencent.com/product/tokenhub",
+      "pricingUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "apiKeysUrl": "https://console.cloud.tencent.com/tokenhub/models",
+      "keyHint": "Bearer Token",
+      "note": "腾讯云大模型服务平台，一个 OpenAI 兼容端点调用多家模型；广州地域按量后付费，DeepSeek 分峰谷时段。",
+      "icon": "TencentCloud",
+      "badge": "聚合平台"
+    },
+    {
+      "id": "jdcloud",
+      "name": "京东云 JoyBuilder",
+      "shortName": "JD",
+      "color": "#E1251B",
+      "homepage": "https://www.jdcloud.com/cn/products/ai-platform",
+      "pricingUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "apiKeysUrl": "https://console.jdcloud.com/",
+      "keyHint": "AccessKey",
+      "note": "京东云 JoyBuilder 模型开发平台 2.0，一个 Key 调用原厂与自研模型；官方价按元/千 token 公示，此处统一折算。",
+      "badge": "聚合平台"
+    },
+    {
+      "id": "huaweicloud",
+      "name": "华为云 MaaS",
+      "shortName": "HW",
+      "color": "#C7000B",
+      "homepage": "https://www.huaweicloud.com/product/modelarts/studio.html",
+      "pricingUrl": "https://support.huaweicloud.com/model-list-maas/model_list_0001.html",
+      "apiKeysUrl": "https://console.huaweicloud.com/modelarts/?region=cn-north-4#/maas/onlineInference",
+      "keyHint": "API Key",
+      "note": "华为云 ModelArts Studio 模型即服务平台，预置模型按 token 后付费，部分模型支持前缀缓存。",
+      "icon": "HuaweiCloud",
+      "badge": "聚合平台"
     }
   ],
   "models": [
@@ -195,8 +233,13 @@
       "unit": "per_1m_tokens",
       "tags": [
         "旗舰",
-        "1M 上下文",
-        "长程推理"
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
       ],
       "tiers": [
         {
@@ -208,7 +251,63 @@
       ],
       "note": "并发上限 500，适合硬推理任务；高峰期成本约为 Flash 的 4.5 倍。",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "updatedAt": "2026-12-04"
+      "updatedAt": "2026-12-04",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      }
     },
     {
       "id": "qwen4-max",
@@ -245,11 +344,78 @@
       "unit": "per_1m_tokens",
       "tags": [
         "旗舰",
-        "智能体"
+        "通用",
+        "编程",
+        "数学",
+        "智能体",
+        "视觉理解",
+        "科学计算",
+        "深度思考",
+        "多模态",
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
       ],
       "sourceUrl": "https://www.aliyun.com/product/bailian",
       "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen"
+      "iconBrand": "Qwen",
+      "aiMeta": {
+        "params": {
+          "totalB": 2400,
+          "activeB": null,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "general",
+            "code",
+            "math",
+            "agent",
+            "vision",
+            "science"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1753496#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "vision",
+            "multimodal",
+            "tool_call",
+            "prefix_cache",
+            "long_context",
+            "moe"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1",
+            "https://platform.qianwenai.com/docs/models/qwen3-8-max"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "summary": "2.4万亿参数MoE旗舰，擅长编程、推理与长程智能体任务"
+      }
     },
     {
       "id": "qwen38-flash",
@@ -265,13 +431,80 @@
       "unit": "per_1m_tokens",
       "tags": [
         "高性价比",
+        "通用",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
         "多模态",
-        "无分段加价"
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
       ],
       "note": "1M 上下文全程统一单价，不按输入长度分档加价。",
       "sourceUrl": "https://www.aliyun.com/product/bailian",
       "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen"
+      "iconBrand": "Qwen",
+      "aiMeta": {
+        "params": {
+          "totalB": 125,
+          "activeB": 6,
+          "confidence": "high",
+          "sources": [
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
+            "https://developer.aliyun.com/article/1760425#1"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "general",
+            "code",
+            "agent",
+            "vision"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1765074#1",
+            "https://developer.aliyun.com/article/1793119",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "vision",
+            "multimodal",
+            "tool_call",
+            "prefix_cache",
+            "long_context",
+            "moe"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1765074#1",
+            "https://developer.aliyun.com/article/1793119",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "tier": {
+          "value": "value",
+          "confidence": "medium",
+          "sources": [
+            "https://developer.aliyun.com/article/1793119",
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text"
+          ]
+        },
+        "summary": "高性价比百万上下文多模态MoE模型"
+      }
     },
     {
       "id": "qwen37-plus",
@@ -1071,7 +1304,73 @@
       "output": 27,
       "unit": "per_1m_tokens",
       "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "doubao-deepseek-v4-flash",
@@ -1561,7 +1860,73 @@
       "output": 24,
       "unit": "per_1m_tokens",
       "sourceUrl": "https://siliconflow.cn/pricing",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "sf-deepseek-ai-deepseek-v3-2",
@@ -2685,6 +3050,1623 @@
       "unit": "per_1m_tokens",
       "sourceUrl": "https://siliconflow.cn/pricing",
       "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy4-flash",
+      "vendorId": "tokenhub",
+      "name": "Hy4 flash",
+      "modelId": "hy4-flash",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "contextLength": 1000000,
+      "category": "reasoning",
+      "input": 0.5,
+      "cachedInput": 0.02,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "1M 上下文",
+        "视觉理解"
+      ],
+      "note": "发布期 5 折优惠已于 2026-11-30 结束，现按目录价结算。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy4",
+      "vendorId": "tokenhub",
+      "name": "Hy4",
+      "modelId": "hy4",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "contextLength": 1000000,
+      "category": "reasoning",
+      "input": 6,
+      "cachedInput": 0.3,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "1M 上下文",
+        "Agent"
+      ],
+      "note": "2026-12-31 前按 5 折结算。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy4-preview",
+      "vendorId": "tokenhub",
+      "name": "Hy4 preview",
+      "modelId": "hy4-preview",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "contextLength": 1000000,
+      "category": "reasoning",
+      "input": 6,
+      "cachedInput": 0.3,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "1M 上下文",
+        "预览版"
+      ],
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy3",
+      "vendorId": "tokenhub",
+      "name": "Hy3",
+      "modelId": "hy3",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": 0.25,
+      "output": 4,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "高性价比"
+      ],
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy-mt3-pro",
+      "vendorId": "tokenhub",
+      "name": "Hy-MT3-Pro",
+      "modelId": "hy-mt3-pro hy-mt2-pro",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy-mt3-plus",
+      "vendorId": "tokenhub",
+      "name": "Hy-MT3-Plus",
+      "modelId": "hy-mt3-plus hy-mt2-plus",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy-mt3-lite",
+      "vendorId": "tokenhub",
+      "name": "Hy-MT3-Lite",
+      "modelId": "hy-mt3-lite hy-mt2-lite",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 0.3,
+      "cachedInput": null,
+      "output": 1.2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy-role-latest",
+      "vendorId": "tokenhub",
+      "name": "Hy-Role-Latest",
+      "modelId": "hunyuan-role-latest",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 2.4,
+      "cachedInput": null,
+      "output": 9.6,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-hy-role",
+      "vendorId": "tokenhub",
+      "name": "Hy-Role",
+      "modelId": "hy-role",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 2.4,
+      "cachedInput": null,
+      "output": 9.6,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-deepseek-v4-1-flash-1017",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4.1-Flash-1017 原厂直供",
+      "modelId": "deepseek/deepseek-flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "contextLength": 1000000,
+      "category": "reasoning",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "原厂直供",
+        "1M 上下文"
+      ],
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-flash-0731",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4-Flash 0731 正式版 原厂直供",
+      "modelId": "deepseek-v4-flash-202605 deepseek/deepseek-v4-flash-0731 deepseek/deepseek-v4-flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-pro-0813",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4-Pro 0813 正式版 原厂直供",
+      "modelId": "deepseek-v4-pro-202606 deepseek/deepseek-v4-pro-0813 deepseek/deepseek-v4-pro",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 9,
+      "cachedInput": 0.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 4.5,
+          "cachedInput": 0.15,
+          "output": 13.5,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-flash-vision-exp",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4-Flash-Vision-Exp 原厂直供",
+      "modelId": "deepseek/deepseek-v4-flash-vision-exp",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-pro-0813-0813",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4-Pro 0813 正式版",
+      "modelId": "deepseek-v4-pro-0813",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 9,
+      "cachedInput": 0.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 4.5,
+          "cachedInput": 0.15,
+          "output": 13.5,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-1-flash-1017-1017",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "modelId": "deepseek-v4.1-flash-1017",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-1-flash",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4.1-Flash",
+      "modelId": "deepseek-v4.1-flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "空闲时段（工作日 9:00–12:00、14:00–18:00 之外，周末全天）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-deepseek-v4-pro",
+      "vendorId": "tokenhub",
+      "name": "DeepSeek-V4-Pro",
+      "modelId": "deepseek-v4-pro",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 12,
+      "cachedInput": 1,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
+    },
+    {
+      "id": "th-glm-5-4",
+      "vendorId": "tokenhub",
+      "name": "GLM-5.4",
+      "modelId": "glm-5.4",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-glm-5-3",
+      "vendorId": "tokenhub",
+      "name": "GLM-5.3",
+      "modelId": "glm-5.3",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-glm-5-3-flash",
+      "vendorId": "tokenhub",
+      "name": "GLM-5.3-Flash",
+      "modelId": "glm-5.3-flash",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "vision",
+      "input": 0.8,
+      "cachedInput": 0.23,
+      "output": 2.8,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "视觉理解"
+      ],
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-glm-5-3-flashx",
+      "vendorId": "tokenhub",
+      "name": "GLM-5.3-FlashX",
+      "modelId": "glm-5.3-flashx",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.57,
+      "output": 7,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-glm-5-2",
+      "vendorId": "tokenhub",
+      "name": "GLM-5.2",
+      "modelId": "glm-5.2",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k3-1-pro-highspeed",
+      "vendorId": "tokenhub",
+      "name": "Kimi K3.1 Pro HighSpeed",
+      "modelId": "kimi-k3.1-pro-highspeed",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 26,
+      "cachedInput": 1.3,
+      "output": 136,
+      "unit": "per_1m_tokens",
+      "note": "缓存写入另计：5 分钟 26 元、1 小时 52 元每百万 tokens。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k3-1-pro",
+      "vendorId": "tokenhub",
+      "name": "Kimi K3.1 Pro",
+      "modelId": "kimi-k3.1-pro",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "contextLength": 1000000,
+      "category": "reasoning",
+      "input": 13,
+      "cachedInput": 1.3,
+      "output": 68,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "1M 上下文",
+        "长程 Agent"
+      ],
+      "note": "缓存写入另计：5 分钟 13 元、1 小时 26 元每百万 tokens。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k3",
+      "vendorId": "tokenhub",
+      "name": "Kimi K3",
+      "modelId": "kimi-k3",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 20,
+      "cachedInput": 2,
+      "output": 100,
+      "unit": "per_1m_tokens",
+      "note": "缓存写入另计：5 分钟 20 元、1 小时 40 元每百万 tokens。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k2-8-preview",
+      "vendorId": "tokenhub",
+      "name": "Kimi K2.8 Preview",
+      "modelId": "kimi-k2.8-preview",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": 1.7,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k2-7-code-highspeed",
+      "vendorId": "tokenhub",
+      "name": "Kimi K2.7 Code HighSpeed",
+      "modelId": "kimi-k2.7-code-highspeed",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 13,
+      "cachedInput": 2.6,
+      "output": 54,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k2-7-code",
+      "vendorId": "tokenhub",
+      "name": "Kimi K2.7 Code",
+      "modelId": "kimi-k2.7-code",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": 1.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-kimi-k2-6",
+      "vendorId": "tokenhub",
+      "name": "Kimi-K2.6",
+      "modelId": "kimi-k2.6",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": 1.1,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-minimax-m4",
+      "vendorId": "tokenhub",
+      "name": "MiniMax-M4",
+      "modelId": "minimax-m4",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "chat",
+      "input": 5,
+      "cachedInput": 0.3,
+      "output": 20,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-minimax-m3-1-flash",
+      "vendorId": "tokenhub",
+      "name": "MiniMax-M3.1-Flash",
+      "modelId": "minimax-m3.1-flash",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "multimodal",
+      "input": 1,
+      "cachedInput": 0.1,
+      "output": 4,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-minimax-m3",
+      "vendorId": "tokenhub",
+      "name": "MiniMax-M3",
+      "modelId": "minimax-m3",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "chat",
+      "input": 2.1,
+      "cachedInput": 0.42,
+      "output": 8.4,
+      "unit": "per_1m_tokens",
+      "note": "广州地域刊例价，分档见 tiers。",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 512k+",
+          "input": 4.2,
+          "cachedInput": 0.84,
+          "output": 16.8,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "th-mimo-v2-6-pro",
+      "vendorId": "tokenhub",
+      "name": "MiMo-V2.6-Pro",
+      "modelId": "mimo-v2.6-pro",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.025,
+      "output": 6,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-mimo-v2-6-flash",
+      "vendorId": "tokenhub",
+      "name": "MiMo-V2.6-Flash",
+      "modelId": "mimo-v2.6-flash",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": 0.02,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-mimo-v2-5-pro",
+      "vendorId": "tokenhub",
+      "name": "MiMo-V2.5-Pro",
+      "modelId": "mimo-v2.5-pro",
+      "originVendor": "腾讯混元",
+      "iconBrand": "Hunyuan",
+      "category": "chat",
+      "input": 3,
+      "cachedInput": 0.025,
+      "output": 6,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-step-5",
+      "vendorId": "tokenhub",
+      "name": "Step 5",
+      "modelId": "step-5",
+      "originVendor": "阶跃星辰",
+      "iconBrand": "Stepfun",
+      "category": "reasoning",
+      "input": 7,
+      "cachedInput": 0.7,
+      "output": 20,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "th-step-5-preview",
+      "vendorId": "tokenhub",
+      "name": "Step 5 Preview",
+      "modelId": "step-5-preview",
+      "originVendor": "阶跃星辰",
+      "iconBrand": "Stepfun",
+      "category": "chat",
+      "input": 7,
+      "cachedInput": 0.35,
+      "output": 20,
+      "unit": "per_1m_tokens",
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-joyai-vl-interaction",
+      "vendorId": "jdcloud",
+      "name": "JoyAI-VL-Interaction",
+      "modelId": "JoyAI-VL-Interaction",
+      "originVendor": "京东云",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v4-pro-third",
+      "vendorId": "jdcloud",
+      "name": "Deepseek-V4-Pro-Third",
+      "modelId": "Deepseek-V4-Pro-Third",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 12,
+      "cachedInput": 1,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v4-flash-third",
+      "vendorId": "jdcloud",
+      "name": "DeepSeek-V4-Flash-Third",
+      "modelId": "DeepSeek-V4-Flash-Third",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": 0.2,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v4-pro",
+      "vendorId": "jdcloud",
+      "name": "Deepseek-V4-Pro",
+      "modelId": "Deepseek-V4-Pro",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 12,
+      "cachedInput": 1,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
+    },
+    {
+      "id": "jd-deepseek-v4-flash",
+      "vendorId": "jdcloud",
+      "name": "DeepSeek-V4-Flash",
+      "modelId": "DeepSeek-V4-Flash",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 1,
+      "cachedInput": 0.2,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v3-2-third",
+      "vendorId": "jdcloud",
+      "name": "DeepSeek-V3.2-Third",
+      "modelId": "DeepSeek-V3.2-Third",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.2,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-doubao-seed-2-1-pro-260628",
+      "vendorId": "jdcloud",
+      "name": "doubao-seed-2-1-pro-260628",
+      "modelId": "doubao-seed-2-1-pro-260628",
+      "originVendor": "豆包",
+      "iconBrand": "Doubao",
+      "category": "chat",
+      "input": 6,
+      "cachedInput": 1.2,
+      "output": 30,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-kimi-k2-6",
+      "vendorId": "jdcloud",
+      "name": "Kimi-K2.6",
+      "modelId": "Kimi-K2.6",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": null,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-5-35b-a3b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3.5-35B-A3B",
+      "modelId": "Qwen3.5-35B-A3B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.4,
+      "cachedInput": null,
+      "output": 3.2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 > 128K",
+          "input": 1.6,
+          "cachedInput": null,
+          "output": 12.8,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "jd-jd-glm-5-2",
+      "vendorId": "jdcloud",
+      "name": "jd/glm-5.2",
+      "modelId": "jd/glm-5.2",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "第三方供给"
+      ],
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-glm-5-2",
+      "vendorId": "jdcloud",
+      "name": "GLM-5.2",
+      "modelId": "GLM-5.2",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-glm-5-1",
+      "vendorId": "jdcloud",
+      "name": "GLM-5.1",
+      "modelId": "GLM-5.1",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 6,
+      "cachedInput": null,
+      "output": 24,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 > 32K",
+          "input": 8,
+          "cachedInput": null,
+          "output": 28,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "jd-minimax-m2-7",
+      "vendorId": "jdcloud",
+      "name": "MiniMax-M2.7",
+      "modelId": "MiniMax-M2.7",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "chat",
+      "input": 2.1,
+      "cachedInput": null,
+      "output": 8.4,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-minimax-m3",
+      "vendorId": "jdcloud",
+      "name": "MiniMax-M3",
+      "modelId": "MiniMax-M3",
+      "originVendor": "MiniMax",
+      "iconBrand": "Minimax",
+      "category": "chat",
+      "input": 4.2,
+      "cachedInput": 0.84,
+      "output": 16.8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 > 512K",
+          "input": 8.4,
+          "cachedInput": 1.68,
+          "output": 33.6,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "jd-qwen3-5-397b-a17b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3.5-397B-A17B",
+      "modelId": "Qwen3.5-397B-A17B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 1.2,
+      "cachedInput": null,
+      "output": 7.2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-5-122b-a10b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3.5-122B-A10B",
+      "modelId": "Qwen3.5-122B-A10B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.8,
+      "cachedInput": null,
+      "output": 6.4,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 > 128K",
+          "input": 2,
+          "cachedInput": null,
+          "output": 16,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "jd-joyai-llm-flash",
+      "vendorId": "jdcloud",
+      "name": "JoyAI-LLM-Flash",
+      "modelId": "JoyAI-LLM-Flash",
+      "originVendor": "京东云",
+      "category": "chat",
+      "input": 0.75,
+      "cachedInput": null,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-joyai-llm-1-3t",
+      "vendorId": "jdcloud",
+      "name": "JoyAI-LLM-1.3T",
+      "modelId": "JoyAI-LLM-1.3T",
+      "originVendor": "京东云",
+      "category": "chat",
+      "input": 3.5,
+      "cachedInput": null,
+      "output": 14,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-kimi-k2-5",
+      "vendorId": "jdcloud",
+      "name": "Kimi-K2.5",
+      "modelId": "Kimi-K2.5",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": null,
+      "output": 21,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-kimi-k2-turbo",
+      "vendorId": "jdcloud",
+      "name": "Kimi-K2-turbo",
+      "modelId": "Kimi-K2-turbo",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 8,
+      "cachedInput": null,
+      "output": 58,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-kimi-k2-7-code",
+      "vendorId": "jdcloud",
+      "name": "kimi-k2.7-code",
+      "modelId": "kimi-k2.7-code",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 6.5,
+      "cachedInput": 1.3,
+      "output": 27,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-eurollm-9b",
+      "vendorId": "jdcloud",
+      "name": "EuroLLM-9B",
+      "modelId": "EuroLLM-9B",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-minicpm-4-5",
+      "vendorId": "jdcloud",
+      "name": "Minicpm-4.5",
+      "modelId": "Minicpm-4.5",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v3-2",
+      "vendorId": "jdcloud",
+      "name": "DeepSeek-V3.2",
+      "modelId": "DeepSeek-V3.2",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": 0.2,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v3-0324",
+      "vendorId": "jdcloud",
+      "name": "DeepSeek-V3-0324",
+      "modelId": "DeepSeek-V3-0324",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": null,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-deepseek-v3",
+      "vendorId": "jdcloud",
+      "name": "Deepseek-V3",
+      "modelId": "Deepseek-V3",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": null,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-kimi-k2-0905",
+      "vendorId": "jdcloud",
+      "name": "Kimi-K2-0905",
+      "modelId": "Kimi-K2-0905",
+      "originVendor": "Kimi",
+      "iconBrand": "Kimi",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": null,
+      "output": 16,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-8b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3-8B",
+      "modelId": "Qwen3-8B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.5,
+      "cachedInput": null,
+      "output": 2,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-30b-a3b-instuct-2507",
+      "vendorId": "jdcloud",
+      "name": "Qwen3-30b-a3b-instuct-2507",
+      "modelId": "Qwen3-30b-a3b-instuct-2507",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 0.75,
+      "cachedInput": null,
+      "output": 3,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-235b-a22b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3-235B-A22B",
+      "modelId": "Qwen3-235B-A22B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 2,
+      "cachedInput": null,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-coder",
+      "vendorId": "jdcloud",
+      "name": "Qwen3-Coder",
+      "modelId": "Qwen3-Coder",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 15,
+      "cachedInput": null,
+      "output": 60,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-glm-5",
+      "vendorId": "jdcloud",
+      "name": "GLM-5",
+      "modelId": "GLM-5",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": 1,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "输入长度 > 32K",
+          "input": 6,
+          "cachedInput": 1.5,
+          "output": 22,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "jd-glm-4-7",
+      "vendorId": "jdcloud",
+      "name": "GLM-4.7",
+      "modelId": "GLM-4.7",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": null,
+      "output": 16,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-glm-4-5",
+      "vendorId": "jdcloud",
+      "name": "GLM-4.5",
+      "modelId": "GLM-4.5",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "category": "chat",
+      "input": 4,
+      "cachedInput": null,
+      "output": 16,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-citrus1-0-qwen-72b",
+      "vendorId": "jdcloud",
+      "name": "Citrus1.0-Qwen-72B",
+      "modelId": "Citrus1.0-Qwen-72B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 16,
+      "cachedInput": null,
+      "output": 48,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-ernie-4-5-21b-a3b-pt",
+      "vendorId": "jdcloud",
+      "name": "Ernie-4.5-21b-a3b-pt",
+      "modelId": "Ernie-4.5-21b-a3b-pt",
+      "originVendor": "文心",
+      "iconBrand": "Wenxin",
+      "category": "chat",
+      "input": 16,
+      "cachedInput": null,
+      "output": 48,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "jd-qwen3-6-27b",
+      "vendorId": "jdcloud",
+      "name": "Qwen3.6-27B",
+      "modelId": "Qwen3.6-27B",
+      "originVendor": "千问",
+      "iconBrand": "Qwen",
+      "category": "chat",
+      "input": 3,
+      "cachedInput": null,
+      "output": 18,
+      "unit": "per_1m_tokens",
+      "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
+      "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "hw-openpangu-2-1-pro",
+      "vendorId": "huaweicloud",
+      "name": "openPangu-2.1-Pro",
+      "modelId": "openpangu-2-1-pro",
+      "contextLength": 524288,
+      "maxOutput": 393216,
+      "category": "reasoning",
+      "input": 0.8,
+      "cachedInput": 0.016,
+      "output": 3.2,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "hw-openpangu-2-0-pro",
+      "vendorId": "huaweicloud",
+      "name": "openPangu-2.0-Pro",
+      "modelId": "openpangu-2-0-pro",
+      "contextLength": 524288,
+      "maxOutput": 131072,
+      "category": "reasoning",
+      "input": 3.2,
+      "cachedInput": 0.8,
+      "output": 14.5,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。 按元/百万 tokens 计费；时段1 为 08:00–20:59，时段2 为 21:00–次日 07:59。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "单次请求 Token≥32K",
+          "input": 4.8,
+          "cachedInput": 1.2,
+          "output": 17.6,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "hw-openpangu-2-0-flash",
+      "vendorId": "huaweicloud",
+      "name": "openPangu-2.0-Flash",
+      "modelId": "openpangu-2-0-flash",
+      "contextLength": 524288,
+      "maxOutput": 131072,
+      "category": "reasoning",
+      "input": 0.8,
+      "cachedInput": 0.2,
+      "output": 1.6,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "hw-glm-5-3",
+      "vendorId": "huaweicloud",
+      "name": "GLM-5.3",
+      "modelId": "glm-5-3",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "contextLength": 1048576,
+      "maxOutput": 131072,
+      "category": "reasoning",
+      "input": 8,
+      "cachedInput": 2,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "hw-glm-5-2-arkts-spark",
+      "vendorId": "huaweicloud",
+      "name": "GLM-5.2-Arkts-Spark",
+      "modelId": "glm-5-2-arkts-spark",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "contextLength": 202752,
+      "maxOutput": 131072,
+      "category": "reasoning",
+      "input": 9.6,
+      "cachedInput": 2.4,
+      "output": 33.6,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "hw-glm-5-2",
+      "vendorId": "huaweicloud",
+      "name": "GLM-5.2",
+      "modelId": "glm-5-2",
+      "originVendor": "智谱",
+      "iconBrand": "Zhipu",
+      "contextLength": 1048576,
+      "maxOutput": 131072,
+      "category": "reasoning",
+      "input": 8,
+      "cachedInput": null,
+      "output": 28,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。 按元/百万 tokens 计费；时段1 为 08:00–20:59，时段2 为 21:00–次日 07:59。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "时段2（21:00–次日 07:59）",
+          "input": 5.6,
+          "cachedInput": null,
+          "output": 19.6,
+          "unit": "per_1m_tokens"
+        }
+      ]
+    },
+    {
+      "id": "hw-deepseek-v4-1-flash-1017",
+      "vendorId": "huaweicloud",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "modelId": "deepseek-v4-1-flash-1017",
+      "originVendor": "DeepSeek",
+      "iconBrand": "DeepSeek",
+      "contextLength": 1048576,
+      "maxOutput": 393216,
+      "category": "reasoning",
+      "input": 2,
+      "cachedInput": 0.04,
+      "output": 8,
+      "unit": "per_1m_tokens",
+      "tags": [
+        "深度思考",
+        "前缀缓存",
+        "Function Call"
+      ],
+      "note": "华为云 ModelArts Studio 预置模型。 按元/百万 tokens 计费；时段1 为 08:00–20:59，时段2 为 21:00–次日 07:59。",
+      "sourceUrl": "https://support.huaweicloud.com/price-maas/price-maas-0002.html",
+      "updatedAt": "2026-12-05",
+      "tiers": [
+        {
+          "condition": "时段2（21:00–次日 07:59）",
+          "input": 1,
+          "cachedInput": 0.02,
+          "output": 4,
+          "unit": "per_1m_tokens"
+        }
+      ]
     }
   ]
 }

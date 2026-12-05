@@ -11,7 +11,7 @@
 - **排行榜**：AA 智能指数 ÷ 综合价 = 性价比，直接告诉你「谁更能打、谁更划算」
 - **套餐对比**：Coding Plan 订阅横评，只比价格与权益，列出可用模型
 
-当前收录 **140 个模型 / 11 家平台**：
+当前收录 **221 个模型 / 14 家平台**：
 
 | 平台 | 模型数 | 说明 |
 | --- | --- | --- |
@@ -26,6 +26,9 @@
 | 讯飞星火 | 4 | Spark X2 系列，含两个免费端侧模型 |
 | MiniMax | 3 | 按输入长度分档，M3 系列为永久五折价 |
 | DeepSeek | 2 | 官方直营，高峰 / 空闲两档单价 |
+| 腾讯云 TokenHub | 37 | 腾讯云 MaaS 聚合平台，一个 OpenAI 兼容端点调多家模型；广州地域刊例价，DeepSeek 分峰谷，数据由抓取脚本生成 |
+| 京东云 JoyBuilder | 37 | 京东云模型开发平台 2.0，官方价按元/千 token 公示，此处统一折算；含第三方供给模型，数据由抓取脚本生成 |
+| 华为云 MaaS | 7 | ModelArts Studio 预置模型，价格页抓取；openPangu 3 个 + GLM 3 个 + DeepSeek 1 个，含忙闲时与 32K 分档 |
 
 > 硅基流动的生图 / 语音 / 视频模型按张、按秒、按字符计费，与 token 口径不同，暂未并入（抓取时自动跳过并打印清单）。
 
@@ -51,7 +54,7 @@
 
 **其他**
 
-- 数据更新：仓库 Actions 每天抓取并提交，推送即重新部署；页面本身零请求、零 Key
+- 数据更新：仓库 Actions 每周抓取并提交，推送即重新部署；页面本身零请求、零 Key
 - 隐私：没有登录、没有埋点、没有第三方脚本，偏好只写在 localStorage
 - 主题：浅色 / 深色 / 跟随系统，全量 MD3 token 覆盖
 
@@ -119,12 +122,21 @@ npm run preview
 ├─ scripts/
 │  ├─ scrape-siliconflow.mjs   # 无头 Edge 点开折叠区，抓硅基流动全部价格行
 │  ├─ build-siliconflow.mjs    # 解析价格行并合并进 pricing.json
+│  ├─ scrape-huaweicloud.mjs   # 抓华为云 MaaS 计费表（含 rowspan 还原）与模型元数据
+│  ├─ build-huaweicloud.mjs    # 解析华为云价格与分档并合并进 pricing.json
+│  ├─ scrape-tokenhub.mjs      # 抓腾讯云 TokenHub 广州语言模型价格表（含峰谷/长度分档）
+│  ├─ build-tokenhub.mjs       # 解析腾讯云价格并合并进 pricing.json
+│  ├─ scrape-jdcloud.mjs       # 抓京东云在线推理 markdown 价格表（元/千 token）
+│  ├─ build-jdcloud.mjs        # 折算并合并进 pricing.json
 │  ├─ fetch-aa.mjs             # 从 AA 排行榜页提取评测快照
+│  ├─ enrich-meta.mjs          # DeepSeek 搜索 + 可配置 LLM 补模型画像
+│  ├─ ai-meta.config.json      # 标签词表、端点与并发配置（不含密钥）
 │  ├─ sync-data.mjs            # 数据同步
 │  └─ app-icon.{html,png}      # 图标源文件
 ├─ src/
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
+│  │  ├─ model-meta.json       # AI 画像缓存（跨抓取保留，按模型名复用）
 │  │  └─ aa-leaderboard.json   # AA 评测快照（脚本生成）
 │  ├─ lib/
 │  │  ├─ pricing.ts            # 单位换算、格式化、搜索、排序
@@ -183,7 +195,7 @@ npm run preview
 
 | 工作流 | 触发 | 做什么 |
 | --- | --- | --- |
-| `update-data.yml` | 每天 03:00（UTC+8）+ 手动 | 抓硅基流动全量价格、刷新 AA 快照，提交 `src/data` 与 `public/data` 变更 |
+| `update-data.yml` | 每周一 03:00（UTC+8）+ 手动 | 抓各厂商全量价格、刷新 AA 快照与增量模型画像，提交 `src/data` 与 `public/data` 变更 |
 | `deploy.yml` | push 到 `main` + 手动 | `npm ci && npm run build`，产物发布到 GitHub Pages |
 
 ```
@@ -201,14 +213,45 @@ Actions 抓取 ──▶ src/data/*.json（打包进 bundle）
 ### 本地维护数据
 
 ```bash
-npm run data:all                     # 硅基流动 + AA 快照 + 同步到 public
+npm run data:all                     # 硅基流动 + 华为云 + TokenHub + JoyBuilder + AA 快照 + 同步
 npm run data:siliconflow             # 只抓硅基流动（需要本机 Edge / Chrome）
+npm run data:huaweicloud             # 只抓华为云 MaaS（纯 fetch，无需浏览器）
+npm run data:tokenhub                # 只抓腾讯云 TokenHub（纯 fetch）
+npm run data:jdcloud                 # 只抓京东云 JoyBuilder（纯 fetch）
 npm run data:aa                      # 只刷 AA 快照
+npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
 ```
 
 `data:siliconflow` 用无头浏览器打开价格页、逐个点开「展开更多」，再按行文本解析：
 识别峰谷时段价、长度分档价、免费与「-」，按模型 id 前缀映射原厂与图标，生图 / 语音类按次计费模型自动跳过。
+
+`data:huaweicloud` 抓华为云的两张官方表：计费页给出缓存 / 输入 / 输出单价与忙闲时、32K 分档，
+模型列表页给出上下文长度与最大输出。计费表含 rowspan，爬虫按列状态机还原每行七列，
+再以主时段 / 低 Token 档为基准价、其余档位进 `tiers`。只收录有 token 单价的文本模型，
+按次计费的向量 / 图片 / 视频模型不并入。静态页面直接 `fetch`，不依赖浏览器。
+
+`data:tokenhub` 抓腾讯云广州地域的语言模型计费表（页面首个表格），峰谷价以高峰时段为基准、
+空闲时段进 `tiers`，长度分档以低档为基准；缓存写入价写进说明。`data:jdcloud` 抓京东云
+「在线推理按 token 后付费」表格，官方按元/千 token 公示，脚本统一 ×1000 折算成元/百万 tokens，
+长度分档解析出阈值并进 `tiers`；按小时 / 按字符计费的模型自动跳过。两家都是静态页，直接 `fetch`。
+
+`data:meta` 给价格数据补模型画像。先按模型名归一化去重（221 条压到 162 个唯一模型），
+再用 DeepSeek Search API 取官方文档、社区资料的摘要，交给可配置的 OpenAI 兼容模型抽取 JSON。
+搜索固定用 DeepSeek，抽取模型可换：`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` 三个环境变量任选供应商，
+默认 DeepSeek `deepseek-flash`。结果含参数规模（MoE 分总参数与激活参数）、深度思考、擅长领域、
+能力与来源 URL，每个字段带置信度。`src/data/model-meta.json` 是长期缓存，已增强的模型不再重复调用；
+每次运行都会从缓存恢复标签，因此每周价格抓取不会冲掉画像。无密钥时只做缓存恢复并跳过 API 调用。
+
+受控词表与默认端点在 `scripts/ai-meta.config.json`，`tags` 只从词表派生，旧的「支持思考 / 视觉 / Agent」
+等同义标签会被清理。社区来源可以填参数，但置信度标 `low`，详情面板里显示为「社区信息」。
+
+```bash
+DEEPSEEK_API_KEY=... LLM_MODEL=gpt-4o-mini LLM_BASE_URL=https://api.openai.com/v1 LLM_API_KEY=... \
+  npm run data:meta -- --limit 5
+node scripts/enrich-meta.mjs --dry-run    # 只看待处理清单和 query，不调 API
+node scripts/enrich-meta.mjs --refresh    # 强制重跑已缓存的模型
+```
 
 **`scripts/grab.mjs`：给「静态 HTML 抓不到」的页面用**。Kimi 文档表格、MiniMax M Plan、GLM Coding Plan、
 OpenCode / Command Code / OpenDesign 定价页都是客户端渲染，`curl` 只拿到空壳；这个脚本自己拉起无头浏览器，

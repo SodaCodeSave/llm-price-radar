@@ -19,9 +19,13 @@
     "android:build": "tauri android build",
     "icons": "tauri icon scripts/app-icon.png -o src-tauri/icons",
     "data:siliconflow": "node scripts/scrape-siliconflow.mjs && node scripts/build-siliconflow.mjs",
+    "data:huaweicloud": "node scripts/scrape-huaweicloud.mjs && node scripts/build-huaweicloud.mjs",
+    "data:tokenhub": "node scripts/scrape-tokenhub.mjs && node scripts/build-tokenhub.mjs",
+    "data:jdcloud": "node scripts/scrape-jdcloud.mjs && node scripts/build-jdcloud.mjs",
     "data:aa": "node scripts/fetch-aa.mjs",
+    "data:meta": "node scripts/enrich-meta.mjs",
     "data:page": "node scripts/grab.mjs",
-    "data:all": "npm run data:siliconflow && npm run data:aa && npm run sync:data"
+    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:aa && npm run data:meta && npm run sync:data"
   },
   "dependencies": {
     "@lit/react": "^1.0.8",
