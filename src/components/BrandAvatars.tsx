@@ -31,6 +31,7 @@ import Yi from '@lobehub/icons/es/Yi/components/Color';
 import Zhipu from '@lobehub/icons/es/Zhipu/components/Color';
 import OpenCode from '@lobehub/icons/es/OpenCode/components/Mono';
 import CommandCode from '@lobehub/icons/es/CommandCode/components/Color';
+import XiaomiMiMo from '@lobehub/icons/es/XiaomiMiMo/components/Mono';
 
 export type BrandGlyphProps = {
   size?: number | string;
@@ -95,6 +96,7 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Yi,
   Zhipu,
   OpenCode,
+  XiaomiMiMo,
   CommandCode,
   JDCloud: GenericCloud,
   Tianyi: GenericCloud,
@@ -107,6 +109,7 @@ export const BRAND_TINT: Record<string, string> = {
   Stepfun: '#0F62FE',
   Anthropic: '#D97757',
   Moonshot: '#111111',
+  XiaomiMiMo: '#EC6617',
   OpenAI: '#111111',
   OpenCode: '#111111',
   JDCloud: '#e1251b',
@@ -207,6 +210,8 @@ export const BRAND_ALIASES: Record<string, string> = {
   天翼: 'Tianyi',
   天翼云: 'Tianyi',
   中国电信: 'Tianyi',
+  mimo: 'XiaomiMiMo',
+  小米: 'XiaomiMiMo',
   未标注: 'Unbranded',
   未知: 'Unbranded',
 };
@@ -233,6 +238,9 @@ const NAME_RULES: Array<[RegExp, string]> = [
   [/mistral|mixtral|devstral/i, 'Mistral'],
   [/gemma|gemini/i, 'Google'],
   [/gpt|openai|(^|[^a-z])o[13](-|$)/i, 'OpenAI'],
+  [/mimo|小米/i, 'XiaomiMiMo'],
+  [/jdcloud|京东/i, 'JDCloud'],
+  [/tianyi|中国电信|天翼|天翼云|天翼 ai/i, 'Tianyi'],
   [/claude|anthropic/i, 'Anthropic'],
   [/siliconcloud|siliconflow/i, 'SiliconCloud'],
 ];
