@@ -3,9 +3,10 @@
  *
  * 用法：node scripts/enrich-meta.mjs [--limit N] [--refresh] [--dry-run] [--only vendorId]
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { signature, writeJsonIfChanged } from './lib/idempotent.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TARGET = process.env.PRICING_TARGET ?? path.join(ROOT, 'src/data/pricing.json');
@@ -39,6 +40,7 @@ const cache = existsSync(CACHE_PATH)
   ? JSON.parse(readFileSync(CACHE_PATH, 'utf8'))
   : { schemaVersion: 1, generatedAt: null, entries: {} };
 if (!cache.entries || typeof cache.entries !== 'object') cache.entries = {};
+const entriesBefore = signature(cache.entries);
 
 const STOP_WORDS = /(原厂直供|第三方供给|正式版|预览版|官方|专享|定制)/g;
 
@@ -288,20 +290,86 @@ function applyCache() {
     model.aiMeta = entry.aiMeta;
     model.tags = mergeTags(model.tags, deriveTags(entry.aiMeta, model.contextLength));
   }
-  writeFileSync(TARGET, `${JSON.stringify(dataset, null, 2)}\n`);
+  writeJsonIfChanged(TARGET, dataset, 'meta');
 }
 
-async function runPool(items, concurrency, worker) {
+const PROGRESS_TTY = Boolean(process.stdout.isTTY);
+let progressWidth = 0;
+let progressBucket = -1;
+
+function displayWidth(text) {
+  const wide = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60]/u;
+  return [...String(text)].reduce((sum, char) => sum + (wide.test(char) ? 2 : 1), 0);
+}
+
+function clearProgress() {
+  if (!PROGRESS_TTY || !progressWidth) return;
+  process.stdout.write(`\r${' '.repeat(progressWidth)}\r`);
+  progressWidth = 0;
+}
+
+function formatDuration(ms) {
+  if (ms < 1000) return `${ms}ms`;
+  if (ms < 60000) return `${(ms / 1000).toFixed(1)}s`;
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  return `${minutes}m${String(seconds).padStart(2, '0')}s`;
+}
+
+function renderProgress(completed, succeeded, failed, startedAt) {
+  const total = candidates.length;
+  if (!total) return;
+  const columns = Number(process.stdout.columns) || 80;
+  const width = Math.max(10, Math.min(28, columns - 58));
+  const ratio = completed / total;
+  const filled = Math.round(width * ratio);
+  const bar = `${'█'.repeat(filled)}${'░'.repeat(width - filled)}`;
+  const text = `[meta] [${bar}] ${completed}/${total} (${(ratio * 100).toFixed(1).padStart(5)}%) 成功 ${succeeded} 失败 ${failed} ${formatDuration(Date.now() - startedAt)}`;
+
+  if (!PROGRESS_TTY) {
+    const bucket = Math.floor(ratio * 10);
+    if (completed === 0 || completed === total || bucket !== progressBucket) {
+      console.log(text);
+      progressBucket = bucket;
+    }
+    return;
+  }
+
+  clearProgress();
+  process.stdout.write(text);
+  progressWidth = displayWidth(text);
+}
+
+function renderTaskLine({ index, item, result, error, elapsedMs }) {
+  clearProgress();
+  const name = item.model.name ?? item.key;
+  const vendor = item.model.vendorId ?? '-';
+  const failed = Boolean(result?.error) || error !== null;
+  const prefix = `[${failed ? 'fail' : 'ok  '} ${index + 1}/${candidates.length}]`;
+  const detail = failed
+    ? String(result?.error ?? error ?? '未知错误')
+    : [result.aiMeta?.summary, result.tags?.length ? `标签：${result.tags.join('、')}` : '']
+        .filter(Boolean)
+        .join(' | ');
+  console.log(`${prefix} ${name} (${vendor}) ${formatDuration(elapsedMs)}${detail ? ` | ${detail}` : ''}`);
+}
+
+async function runPool(items, concurrency, worker, onDone) {
   const results = new Array(items.length);
   let cursor = 0;
   const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
     while (cursor < items.length) {
       const index = cursor;
       cursor += 1;
+      const startedAt = Date.now();
       try {
-        results[index] = await worker(items[index]);
+        const result = await worker(items[index], index);
+        results[index] = result;
+        onDone?.({ index, item: items[index], result, error: null, elapsedMs: Date.now() - startedAt });
       } catch (error) {
-        results[index] = { error: String(error?.message ?? error) };
+        const message = String(error?.message ?? error);
+        results[index] = { error: message };
+        onDone?.({ index, item: items[index], result: null, error: message, elapsedMs: Date.now() - startedAt });
       }
     }
   });
@@ -337,22 +405,28 @@ async function enrich({ key, model }) {
 }
 
 console.log(`[meta] 待增强唯一模型 ${candidates.length} 个，模型 ${llmCfg.model} @ ${llmCfg.baseUrl}`);
-const results = await runPool(candidates, runtime.concurrency, enrich);
+let completed = 0;
 let succeeded = 0;
 let failed = 0;
+const startedAt = Date.now();
+renderProgress(0, 0, 0, startedAt);
+
+const results = await runPool(candidates, runtime.concurrency, enrich, (task) => {
+  completed += 1;
+  if (task.result?.error !== undefined || task.error !== null) failed += 1;
+  else succeeded += 1;
+  renderTaskLine(task);
+  renderProgress(completed, succeeded, failed, startedAt);
+});
+
 for (const result of results) {
-  if (!result) continue;
-  if (result.error) {
-    failed += 1;
-    console.error(`[fail] ${result.error}`);
-    continue;
-  }
+  if (!result || result.error) continue;
   cache.entries[result.key] = result;
-  succeeded += 1;
 }
 
-cache.generatedAt = new Date().toISOString();
-writeFileSync(CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`);
+clearProgress();
+if (signature(cache.entries) !== entriesBefore) cache.generatedAt = new Date().toISOString();
+writeJsonIfChanged(CACHE_PATH, cache, 'meta');
 
 applyCache();
-console.log(`[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条`);
+console.log(`[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条，耗时 ${formatDuration(Date.now() - startedAt)}`);

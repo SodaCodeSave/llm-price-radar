@@ -5,8 +5,10 @@
  * 用法：node scripts/fetch-aa.mjs
  * 输出：src/data/aa-leaderboard.json
  */
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { signature, writeJsonIfChanged } from './lib/idempotent.mjs';
 
+const TARGET = 'src/data/aa-leaderboard.json';
 const URL = 'https://artificialanalysis.ai/leaderboards/models';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -96,7 +98,9 @@ const snapshot = {
     .sort((a, b) => (b.intelligenceIndex ?? -1) - (a.intelligenceIndex ?? -1)),
 };
 
-writeFileSync('src/data/aa-leaderboard.json', JSON.stringify(snapshot, null, 2) + '\n');
+const previous = existsSync(TARGET) ? JSON.parse(readFileSync(TARGET, 'utf8')) : null;
+if (previous && signature(previous) === signature(snapshot)) snapshot.fetchedAt = previous.fetchedAt;
+writeJsonIfChanged(TARGET, snapshot, 'aa');
 
 const scored = snapshot.models.filter((m) => m.intelligenceIndex !== null).length;
 console.log(`[aa] ${snapshot.models.length} 个模型，其中 ${scored} 个有智能指数 -> src/data/aa-leaderboard.json`);

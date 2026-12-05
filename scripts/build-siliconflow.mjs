@@ -3,7 +3,8 @@
  *
  * 用法：node scripts/build-siliconflow.mjs
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
 
 const CACHE = process.env.SF_ROWS ?? 'scripts/.cache/sf-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';
@@ -213,14 +214,12 @@ for (const row of cache.rows) {
     ...(tiers.length ? { tiers } : {}),
     tags: modelId.startsWith('Pro/') ? ['Pro 实例'] : undefined,
     sourceUrl: 'https://siliconflow.cn/pricing',
-    updatedAt: new Date().toISOString().slice(0, 10),
   });
 }
 
 // 合并进主数据集
 const dataset = JSON.parse(readFileSync(TARGET, 'utf8'));
-const others = dataset.models.filter((m) => m.vendorId !== VENDOR_ID);
-const existing = dataset.models.length - others.length;
+const existing = dataset.models.filter((m) => m.vendorId === VENDOR_ID).length;
 
 /** 解析数量明显少于现有条目时视为抓取异常，保留原有数据不动 */
 const floor = Math.max(10, Math.floor(existing * 0.6));
@@ -233,9 +232,8 @@ if (models.length < floor) {
   process.exit(1);
 }
 
-dataset.models = [...others, ...models];
-dataset.generatedAt = new Date().toISOString();
-writeFileSync(TARGET, JSON.stringify(dataset, null, 2) + '\n');
+mergeVendorModels(dataset, VENDOR_ID, models, 'siliconflow');
+writeJsonIfChanged(TARGET, dataset, 'siliconflow');
 
 console.log(`[build] 硅基流动 ${models.length} 条 -> ${TARGET}（总计 ${dataset.models.length} 条）`);
 console.log(`[build] 跳过按次计费模型 ${skipped.length} 个：${[...new Set(skipped)].slice(0, 8).join('、')}…`);

@@ -205,6 +205,7 @@ Actions 抓取 ──▶ src/data/*.json（打包进 bundle）
 ```
 
 抓取步骤都加了 `continue-on-error`：某家站点改版导致解析失败时，用上一次的 JSON 继续发布，不会让站点挂掉。
+所有抓取脚本按内容比对写入：价格、榜单或画像没变时保留原时间戳、不碰数据文件，CI 也不会产生空提交。
 想立刻刷新就在 Actions 页手动跑一次 `update-data`，抓完自动触发部署。
 
 **首次发布**：仓库 Settings → Pages → Source 选「GitHub Actions」，push 到 `main` 即可。
@@ -242,6 +243,7 @@ npm run data:page -- <url>           # 渲染任意客户端渲染页，导出�
 默认 DeepSeek `deepseek-flash`。结果含参数规模（MoE 分总参数与激活参数）、深度思考、擅长领域、
 能力与来源 URL，每个字段带置信度。`src/data/model-meta.json` 是长期缓存，已增强的模型不再重复调用；
 每次运行都会从缓存恢复标签，因此每周价格抓取不会冲掉画像。无密钥时只做缓存恢复并跳过 API 调用。
+运行时终端会重绘进度条，每个唯一模型完成后立即输出成功 / 失败、耗时、摘要与派生标签；非交互终端按 10% 里程碑输出进度。
 
 受控词表与默认端点在 `scripts/ai-meta.config.json`，`tags` 只从词表派生，旧的「支持思考 / 视觉 / Agent」
 等同义标签会被清理。社区来源可以填参数，但置信度标 `low`，详情面板里显示为「社区信息」。

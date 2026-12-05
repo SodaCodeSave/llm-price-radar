@@ -4,7 +4,8 @@
  *
  * 用法：node scripts/build-tokenhub.mjs
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
 
 const CACHE = process.env.TH_ROWS ?? 'scripts/.cache/th-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';
@@ -142,7 +143,6 @@ for (const group of groups) {
     ...(extra.tags ? { tags: extra.tags } : {}),
     ...(notes.length ? { note: notes.join('') } : {}),
     sourceUrl: SOURCE_URL,
-    updatedAt: new Date().toISOString().slice(0, 10),
     ...(tiers.length ? { tiers } : {}),
   });
 }
@@ -152,10 +152,8 @@ if (models.length < 10) {
   process.exit(1);
 }
 
-const others = dataset.models.filter((m) => m.vendorId !== VENDOR_ID);
-dataset.models = [...others, ...models];
-dataset.generatedAt = new Date().toISOString();
-writeFileSync(TARGET, JSON.stringify(dataset, null, 2) + '\n');
+mergeVendorModels(dataset, VENDOR_ID, models, 'tokenhub');
+writeJsonIfChanged(TARGET, dataset, 'tokenhub');
 
 console.log(`[build] TokenHub ${models.length} 个模型 -> ${TARGET}（总计 ${dataset.models.length} 条）`);
 for (const m of models.filter((m) => m.tiers?.length)) {

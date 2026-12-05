@@ -4,7 +4,8 @@
  *
  * 用法：node scripts/build-jdcloud.mjs
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { mergeVendorModels, writeJsonIfChanged } from './lib/idempotent.mjs';
 
 const CACHE = process.env.JD_ROWS ?? 'scripts/.cache/jd-rows.json';
 const TARGET = process.env.PRICING_TARGET ?? 'src/data/pricing.json';
@@ -109,7 +110,6 @@ for (const row of cache.rows ?? []) {
     tags: name.includes('/') ? ['第三方供给'] : undefined,
     note: '官方按元/千 token 公示，此处折算为元/百万 tokens。',
     sourceUrl: SOURCE_URL,
-    updatedAt: new Date().toISOString().slice(0, 10),
     ...(parsed.tiers.length ? { tiers: parsed.tiers } : {}),
   });
 }
@@ -119,10 +119,8 @@ if (models.length < 10) {
   process.exit(1);
 }
 
-const others = dataset.models.filter((m) => m.vendorId !== VENDOR_ID);
-dataset.models = [...others, ...models];
-dataset.generatedAt = new Date().toISOString();
-writeFileSync(TARGET, JSON.stringify(dataset, null, 2) + '\n');
+mergeVendorModels(dataset, VENDOR_ID, models, 'jdcloud');
+writeJsonIfChanged(TARGET, dataset, 'jdcloud');
 
 console.log(`[build] JoyBuilder ${models.length} 个模型 -> ${TARGET}（总计 ${dataset.models.length} 条）`);
 console.log(`[build] 跳过按次计费 ${skipped.length} 个：${skipped.join('、')}`);
