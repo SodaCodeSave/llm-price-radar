@@ -30,7 +30,34 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'input', label: '输入价从低到高' },
   { value: 'output', label: '输出价从低到高' },
   { value: 'context', label: '上下文从大到小' },
+  { value: 'params', label: '参数规模从大到小' },
   { value: 'updated', label: '最近更新优先' },
+];
+
+/** 参数规模档位，单位十亿（B） */
+const SIZE_BANDS: { value: string; label: string; test: (view: ModelView) => boolean }[] = [
+  { value: 'lt10', label: '10B 以内', test: (view) => (view.aiMeta?.params?.totalB ?? Infinity) < 10 },
+  {
+    value: '10to70',
+    label: '10 – 70B',
+    test: (view) => {
+      const size = view.aiMeta?.params?.totalB ?? -1;
+      return size >= 10 && size < 70;
+    },
+  },
+  {
+    value: '70to200',
+    label: '70 – 200B',
+    test: (view) => {
+      const size = view.aiMeta?.params?.totalB ?? -1;
+      return size >= 70 && size < 200;
+    },
+  },
+  { value: '200to500', label: '200 – 500B', test: (view) => {
+    const size = view.aiMeta?.params?.totalB ?? -1;
+    return size >= 200 && size < 500;
+  } },
+  { value: 'gt500', label: '500B 以上', test: (view) => (view.aiMeta?.params?.totalB ?? -1) >= 500 },
 ];
 
 /** 输入单价档位，单位统一为元 / 百万 tokens */
@@ -137,6 +164,8 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
       return (a.outputPerM ?? 0) - (b.outputPerM ?? 0);
     case 'context':
       return (b.contextLength ?? 0) - (a.contextLength ?? 0);
+    case 'params':
+      return (b.aiMeta?.params?.totalB ?? -1) - (a.aiMeta?.params?.totalB ?? -1);
     case 'updated':
       return b.updatedAt.localeCompare(a.updatedAt);
     case 'value': {
@@ -168,6 +197,7 @@ export default function App() {
   const [category, setCategory] = useState<ModelCategory | 'all'>('all');
   const [originFilter, setOriginFilter] = useState<string[]>([]);
   const [priceBands, setPriceBands] = useState<string[]>([]);
+  const [sizeBands, setSizeBands] = useState<string[]>([]);
   const [tagFilter, setTagFilter] = useState<string[]>([]);
   const [filterOpen, setFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>('value');
@@ -269,6 +299,10 @@ export default function App() {
     setPriceBands((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
   };
 
+  const toggleSizeBand = (value: string) => {
+    setSizeBands((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
+  };
+
   const toggleTag = (value: string) => {
     setTagFilter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
   };
@@ -288,11 +322,12 @@ export default function App() {
       if (category !== 'all' && view.category !== category) return false;
       if (originFilter.length && !originFilter.includes(originOf(view))) return false;
       if (priceBands.length && !priceBands.some((value) => PRICE_BANDS.find((band) => band.value === value)?.test(view))) return false;
+      if (sizeBands.length && !sizeBands.some((value) => SIZE_BANDS.find((band) => band.value === value)?.test(view))) return false;
       if (tagFilter.length && !tagFilter.some((value) => matchTagGroup(view, value))) return false;
       return matchQuery(view, query);
     });
     return [...list].sort((a, b) => compareModels(a, b, sort, aaMetrics));
-  }, [views, vendorFilter, category, originFilter, priceBands, tagFilter, query, sort, aaMetrics]);
+  }, [views, vendorFilter, category, originFilter, priceBands, sizeBands, tagFilter, query, sort, aaMetrics]);
 
   /* 未指定厂商时按同款合并，组内展示最低价 */
   const merged = mergeSame && vendorFilter.length === 0;
@@ -339,14 +374,15 @@ export default function App() {
     setCategory('all');
     setOriginFilter([]);
     setPriceBands([]);
+    setSizeBands([]);
     setTagFilter([]);
     patchSettings({ vendorFilter: [] });
   };
 
   const hasFilter =
-    vendorFilter.length > 0 || category !== 'all' || originFilter.length > 0 || priceBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
+    vendorFilter.length > 0 || category !== 'all' || originFilter.length > 0 || priceBands.length > 0 || sizeBands.length > 0 || tagFilter.length > 0 || query.trim() !== '';
   const activeFilterCount =
-    vendorFilter.length + (category === 'all' ? 0 : 1) + originFilter.length + priceBands.length + tagFilter.length + (query.trim() ? 1 : 0);
+    vendorFilter.length + (category === 'all' ? 0 : 1) + originFilter.length + priceBands.length + sizeBands.length + tagFilter.length + (query.trim() ? 1 : 0);
 
   return (
     <div className="app">
@@ -602,6 +638,23 @@ export default function App() {
                             label={band.label}
                             selected={priceBands.includes(band.value)}
                             onClick={() => togglePriceBand(band.value)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="filter-group" aria-label="参数规模筛选">
+                      <h3 className="filter-group__title">
+                        参数规模
+                        <small>单位 B · 多选</small>
+                      </h3>
+                      <div className="filter-group__chips">
+                        {SIZE_BANDS.map((band) => (
+                          <FilterChip
+                            key={band.value}
+                            label={band.label}
+                            selected={sizeBands.includes(band.value)}
+                            onClick={() => toggleSizeBand(band.value)}
                           />
                         ))}
                       </div>

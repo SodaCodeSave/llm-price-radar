@@ -107,7 +107,7 @@ export interface ModelGroup {
   maxBlended: number | null;
 }
 
-export type SortKey = 'value' | 'blended' | 'input' | 'output' | 'context' | 'updated';
+export type SortKey = 'value' | 'blended' | 'input' | 'output' | 'context' | 'params' | 'updated';
 export type DisplayUnit = 'per_1m_tokens' | 'per_1k_tokens';
 export type RefreshInterval = 'off' | 'daily' | 'weekly' | 'monthly';
 export type ThemeMode = 'system' | 'light' | 'dark';

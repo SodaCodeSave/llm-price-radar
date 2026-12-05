@@ -34,6 +34,8 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
   const multi = group.vendorCount > 1;
   const inputPct = model.inputPerM && maxInput ? Math.max(4, (model.inputPerM / maxInput) * 100) : 0;
   const outputPct = model.outputPerM && maxOutput ? Math.max(4, (model.outputPerM / maxOutput) * 100) : 0;
+  const params = model.aiMeta?.params;
+  const sizeLabel = params?.totalB ? `${params.totalB}B` : null;
 
   return (
     <ElevatedCard
@@ -48,7 +50,7 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
       }}
       tabIndex={0}
       role="button"
-      aria-label={`${model.name}，${multi ? `共 ${group.vendorCount} 个平台在售，最低价来自 ${model.vendor.name}，` : `${model.vendor.name}，`}输入 ${formatPrice(inputValue)} ${unitShort}，输出 ${formatPrice(outputValue)} ${unitShort}`}
+      aria-label={`${model.name}，${multi ? `共 ${group.vendorCount} 个平台在售，最低价来自 ${model.vendor.name}，` : `${model.vendor.name}，`}${sizeLabel ? `参数 ${sizeLabel}，` : ''}输入 ${formatPrice(inputValue)} ${unitShort}，输出 ${formatPrice(outputValue)} ${unitShort}`}
     >
       <div className="mcard__inner">
         <div className="card__head">
@@ -135,8 +137,14 @@ export function ModelCard({ group, unit, maxInput, maxOutput, onOpen, onTagClick
           </div>
         </div>
 
-        {(model.tags?.length ?? 0) > 0 || (model.tiers?.length ?? 0) > 0 || metric || multi ? (
+        {(model.tags?.length ?? 0) > 0 || (model.tiers?.length ?? 0) > 0 || metric || multi || sizeLabel ? (
           <div className="card__tags">
+            {sizeLabel ? (
+              <span className="tag tag--size" title={`参数规模 ${sizeLabel}${params?.activeB ? `，激活 ${params.activeB}B` : ''}`}>
+                {sizeLabel}
+                {params?.activeB ? `·${params.activeB}B激活` : ''}
+              </span>
+            ) : null}
             {multi ? (
               <span className="tag tag--platform" title="同款模型在多个平台在售，卡片显示最低价，点开可看比价">
                 <Icon name="cloud" size={11} className="ic--sm" />

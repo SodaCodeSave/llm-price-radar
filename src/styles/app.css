@@ -1634,6 +1634,12 @@ button.tag:hover {
   color: var(--md-sys-color-on-primary-container);
 }
 
+.tag--size {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary) 12%, transparent);
+  color: var(--md-sys-color-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 900px) {
   .lb__head {
     display: none;
