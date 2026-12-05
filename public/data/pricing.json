@@ -233,8 +233,13 @@
       "unit": "per_1m_tokens",
       "tags": [
         "旗舰",
-        "1M 上下文",
-        "长程推理"
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
       ],
       "tiers": [
         {
@@ -246,7 +251,63 @@
       ],
       "note": "并发上限 500，适合硬推理任务；高峰期成本约为 Flash 的 4.5 倍。",
       "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "updatedAt": "2026-12-04"
+      "updatedAt": "2026-12-04",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      }
     },
     {
       "id": "qwen4-max",
@@ -283,11 +344,78 @@
       "unit": "per_1m_tokens",
       "tags": [
         "旗舰",
-        "智能体"
+        "通用",
+        "编程",
+        "数学",
+        "智能体",
+        "视觉理解",
+        "科学计算",
+        "深度思考",
+        "多模态",
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
       ],
       "sourceUrl": "https://www.aliyun.com/product/bailian",
       "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen"
+      "iconBrand": "Qwen",
+      "aiMeta": {
+        "params": {
+          "totalB": 2400,
+          "activeB": null,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "general",
+            "code",
+            "math",
+            "agent",
+            "vision",
+            "science"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1753496#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "vision",
+            "multimodal",
+            "tool_call",
+            "prefix_cache",
+            "long_context",
+            "moe"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1",
+            "https://platform.qianwenai.com/docs/models/qwen3-8-max"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max#1"
+          ]
+        },
+        "summary": "2.4万亿参数MoE旗舰，擅长编程、推理与长程智能体任务"
+      }
     },
     {
       "id": "qwen38-flash",
@@ -303,13 +431,80 @@
       "unit": "per_1m_tokens",
       "tags": [
         "高性价比",
+        "通用",
+        "编程",
+        "智能体",
+        "视觉理解",
+        "深度思考",
         "多模态",
-        "无分段加价"
+        "Function Call",
+        "前缀缓存",
+        "长上下文",
+        "MoE"
       ],
       "note": "1M 上下文全程统一单价，不按输入长度分档加价。",
       "sourceUrl": "https://www.aliyun.com/product/bailian",
       "updatedAt": "2026-12-04",
-      "iconBrand": "Qwen"
+      "iconBrand": "Qwen",
+      "aiMeta": {
+        "params": {
+          "totalB": 125,
+          "activeB": 6,
+          "confidence": "high",
+          "sources": [
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
+            "https://developer.aliyun.com/article/1760425#1"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "general",
+            "code",
+            "agent",
+            "vision"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1765074#1",
+            "https://developer.aliyun.com/article/1793119",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "vision",
+            "multimodal",
+            "tool_call",
+            "prefix_cache",
+            "long_context",
+            "moe"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://developer.aliyun.com/article/1765074#1",
+            "https://developer.aliyun.com/article/1793119",
+            "https://www.qiniu.com/ai/model/qwen/qwen3.8-flash-next"
+          ]
+        },
+        "tier": {
+          "value": "value",
+          "confidence": "medium",
+          "sources": [
+            "https://developer.aliyun.com/article/1793119",
+            "https://qwen.ai/blog?id=qwen3.8-flash-next&trk=public_post_comment-text"
+          ]
+        },
+        "summary": "高性价比百万上下文多模态MoE模型"
+      }
     },
     {
       "id": "qwen37-plus",
@@ -1109,7 +1304,73 @@
       "output": 27,
       "unit": "per_1m_tokens",
       "sourceUrl": "https://www.volcengine.com/docs/82379/1099320",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "doubao-deepseek-v4-flash",
@@ -1599,7 +1860,73 @@
       "output": 24,
       "unit": "per_1m_tokens",
       "sourceUrl": "https://siliconflow.cn/pricing",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "sf-deepseek-ai-deepseek-v3-2",
@@ -3072,7 +3399,73 @@
       "output": 24,
       "unit": "per_1m_tokens",
       "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "th-glm-5-4",
@@ -3456,7 +3849,73 @@
       "unit": "per_1m_tokens",
       "note": "官方按元/千 token 公示，此处折算为元/百万 tokens。",
       "sourceUrl": "https://docs.jdcloud.com/cn/jdaip/maas-billing-rules",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-05",
+      "aiMeta": {
+        "params": {
+          "totalB": 1600,
+          "activeB": 49,
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "reasoning": {
+          "supported": true,
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1"
+          ]
+        },
+        "strengths": {
+          "values": [
+            "code",
+            "math",
+            "agent"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "capabilities": {
+          "values": [
+            "reasoning",
+            "long_context",
+            "moe",
+            "tool_call"
+          ],
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.163.com/dy/article/KR9NM4MH051481US.html?spss=adap_pc&referFrom=#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "tier": {
+          "value": "flagship",
+          "confidence": "high",
+          "sources": [
+            "https://www.alibabacloud.com/help/zh/model-studio/deepseek-v4-pro#1",
+            "https://www.sohu.com/a/1013983756_161795?_trans_=020013_zntg"
+          ]
+        },
+        "summary": "旗舰级MoE模型，主打复杂推理、代码与智能体"
+      },
+      "tags": [
+        "旗舰",
+        "编程",
+        "数学",
+        "智能体",
+        "深度思考",
+        "长上下文",
+        "MoE",
+        "Function Call"
+      ]
     },
     {
       "id": "jd-deepseek-v4-flash",

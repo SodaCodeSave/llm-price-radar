@@ -109,7 +109,6 @@ export const BRAND_TINT: Record<string, string> = {
   Stepfun: '#0F62FE',
   Anthropic: '#D97757',
   Moonshot: '#111111',
-  XiaomiMiMo: '#EC6617',
   OpenAI: '#111111',
   OpenCode: '#111111',
   JDCloud: '#e1251b',
