@@ -7,3 +7,6 @@ src-tauri/target/
 src-tauri/gen/schemas/
 scripts/.cache/
 .workbuddy/
+# WorkBuddy 环境自动生成的 pnpm 桩文件，与 npm 工作流无关
+pnpm-lock.yaml
+pnpm-workspace.yaml
