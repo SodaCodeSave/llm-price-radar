@@ -3,6 +3,7 @@ import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilterChip, TextButton } from '../ui/md';
 import { createWheelWirer } from '../lib/scroll';
+import { formatDateTime } from '../lib/pricing';
 import type { PlanDataset, PlanEntry } from '../types';
 import planData from '../data/plans.json';
 
@@ -112,7 +113,7 @@ export function PlansPage() {
       <div className="page-head">
         <p>
           同一份需求的月费横评：只对比<strong>价格与权益</strong>，暂不做额度等价换算。美元套餐按原币展示，不折算人民币。
-          数据核对于 {dataset.generatedAt.slice(0, 10)}，共 {PAID_PLANS.length} 个付费档位 / {vendors.length} 家；免费档不纳入对比。
+          数据核对于 {formatDateTime(dataset.generatedAt).slice(0, 10)}，共 {PAID_PLANS.length} 个付费档位 / {vendors.length} 家；免费档不纳入对比。
         </p>
       </div>
 

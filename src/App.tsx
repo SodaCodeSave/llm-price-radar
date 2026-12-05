@@ -10,7 +10,7 @@ import { SettingsPage } from './components/SettingsPage';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { createWheelWirer } from './lib/scroll';
-import { canonicalKey, copyText, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
+import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
 import { FilterChip, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
 import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey } from './types';
 
@@ -267,7 +267,7 @@ export default function App() {
                     : '国内大模型价格速查'}
             </h1>
             <span>
-              {dataset.models.length} 个模型 · {dataset.vendors.length} 家厂商 · 数据 {dataset.generatedAt.slice(0, 10)}
+              {dataset.models.length} 个模型 · {dataset.vendors.length} 家厂商 · 数据 {formatDateTime(dataset.generatedAt).slice(0, 10)}
             </span>
           </div>
           <div className="topbar__actions">
