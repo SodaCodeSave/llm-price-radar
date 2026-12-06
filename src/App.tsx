@@ -9,6 +9,7 @@ import { ModelTable } from './components/ModelTable';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
+import { HAS_CHANGES } from './lib/changes';
 import { FilterChip, FilledButton, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/controls';
 import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey, Vendor } from './types';
 
@@ -232,8 +233,10 @@ interface RouteState {
 
 const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'changes', 'plans', 'settings'];
 
-/** 移动端底部导航的页面顺序，与 NavigationTab 一一对应 */
-const MOBILE_TABS: Page[] = ['pricing', 'leaderboard', 'changes', 'plans', 'settings'];
+/** 移动端底部导航的页面顺序，与 NavigationTab 一一对应；没有调价记录时不占位 */
+const MOBILE_TABS: Page[] = HAS_CHANGES
+  ? ['pricing', 'leaderboard', 'changes', 'plans', 'settings']
+  : ['pricing', 'leaderboard', 'plans', 'settings'];
 
 /** 列表首屏渲染条数，滚动到末尾再按批追加，避免一次性创建上千个节点 */
 const PAGE_SIZE = 48;
@@ -241,6 +244,8 @@ const PAGE_SIZE = 48;
 /** 从 hash 解析页面名（忽略筛选参数） */
 function parsePage(hash: string): Page {
   const name = hash.replace(/^#\/?/, '').split('?')[0];
+  /* 还没有调价记录时该页面未上线，直接回落到价格速查 */
+  if (name === 'changes' && !HAS_CHANGES) return 'pricing';
   return PAGE_NAMES.includes(name as Page) ? (name as Page) : 'pricing';
 }
 
@@ -811,17 +816,19 @@ export default function App() {
           </span>
           排行榜
         </button>
-        <button
-          type="button"
-          className="rail__item"
-          aria-current={page === 'changes' ? 'page' : undefined}
-          onClick={() => setPage('changes')}
-        >
-          <span className="rail__pill">
-            <Icon name="refresh" size={22} />
-          </span>
-          调价动态
-        </button>
+        {HAS_CHANGES ? (
+          <button
+            type="button"
+            className="rail__item"
+            aria-current={page === 'changes' ? 'page' : undefined}
+            onClick={() => setPage('changes')}
+          >
+            <span className="rail__pill">
+              <Icon name="refresh" size={22} />
+            </span>
+            调价动态
+          </button>
+        ) : null}
         <button
           type="button"
           className="rail__item"
@@ -897,7 +904,7 @@ export default function App() {
                 }}
               />
             </Suspense>
-          ) : page === 'changes' ? (
+          ) : page === 'changes' && HAS_CHANGES ? (
             <Suspense fallback={PAGE_FALLBACK}>
               <ChangesPage
                 onOpenModel={(name) => {
@@ -1362,10 +1369,12 @@ export default function App() {
             <Icon slot="inactive-icon" name="pricing" size={22} />
             <Icon slot="active-icon" name="pricing" size={22} />
           </NavigationTab>
-          <NavigationTab label="调价">
-            <Icon slot="inactive-icon" name="refresh" size={22} />
-            <Icon slot="active-icon" name="refresh" size={22} />
-          </NavigationTab>
+          {HAS_CHANGES ? (
+            <NavigationTab label="调价">
+              <Icon slot="inactive-icon" name="refresh" size={22} />
+              <Icon slot="active-icon" name="refresh" size={22} />
+            </NavigationTab>
+          ) : null}
           <NavigationTab label="套餐">
             <Icon slot="inactive-icon" name="tag" size={22} />
             <Icon slot="active-icon" name="tag" size={22} />
