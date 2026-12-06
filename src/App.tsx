@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js';
 import { BrandIcon } from './components/BrandIcon';
 import { CompareTray } from './components/CompareTray';
 import { Icon } from './components/Icons';
@@ -10,7 +9,7 @@ import { ModelTable } from './components/ModelTable';
 import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, matchQuery, singleGroup } from './lib/pricing';
-import { FilterChip, FilledButton, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/md';
+import { FilterChip, FilledButton, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/controls';
 import type { AAMetric, ModelCategory, ModelGroup, ModelView, SortKey, Vendor } from './types';
 
 /* 非首屏页面按需加载，避免首包带上排行榜与套餐页代码 */
@@ -23,6 +22,9 @@ const PlansPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import('./components/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 );
+const ChangesPage = lazy(() =>
+  import('./components/ChangesPage').then((module) => ({ default: module.ChangesPage })),
+);
 
 const PAGE_FALLBACK = (
   <div className="page-head">
@@ -30,7 +32,7 @@ const PAGE_FALLBACK = (
   </div>
 );
 
-type Page = 'pricing' | 'leaderboard' | 'plans' | 'settings';
+type Page = 'pricing' | 'leaderboard' | 'changes' | 'plans' | 'settings';
 
 const CATEGORIES: { value: ModelCategory | 'all'; label: string }[] = [
   { value: 'all', label: '全部类型' },
@@ -228,7 +230,10 @@ interface RouteState {
   compare: string[];
 }
 
-const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'plans', 'settings'];
+const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'changes', 'plans', 'settings'];
+
+/** 移动端底部导航的页面顺序，与 NavigationTab 一一对应 */
+const MOBILE_TABS: Page[] = ['pricing', 'leaderboard', 'changes', 'plans', 'settings'];
 
 /** 列表首屏渲染条数，滚动到末尾再按批追加，避免一次性创建上千个节点 */
 const PAGE_SIZE = 48;
@@ -347,7 +352,7 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
 
 export default function App() {
   const state = useAppState();
-  const { ready, settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
+  const { ready, loading, loadError, fromCache, reload, settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
 
   const [page, setPage] = useState<Page>(INITIAL_ROUTE.page);
   const [query, setQuery] = useState(INITIAL_ROUTE.query);
@@ -372,7 +377,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [snack, setSnack] = useState<{ id: number; message: string } | null>(null);
-  const searchRef = useRef<MdOutlinedTextField | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const lastHashRef = useRef(window.location.hash);
 
@@ -499,7 +504,7 @@ export default function App() {
       if (event.key === '/') {
         event.preventDefault();
         setPage('pricing');
-        window.setTimeout(() => searchRef.current?.querySelector('input')?.focus(), 30);
+        window.setTimeout(() => searchRef.current?.focus(), 30);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -629,8 +634,8 @@ export default function App() {
       setRouteModel(null);
       return;
     }
-    /* 合并模式切换后 key 会变，回退到按模型 id 反查 */
-    const id = routeModel.startsWith('single:') ? routeModel.slice('single:'.length) : routeModel;
+    /* 合并模式切换后 key 会变，回退到按模型 id 反查；兼容旧链接的 single:/free: 前缀 */
+    const id = routeModel.replace(/^(?:single|free):/, '');
     const view = views.find((item) => item.id === id);
     if (!view) {
       /* 链接里的模型已下线或拼写错误，静默去掉参数 */
@@ -726,8 +731,29 @@ export default function App() {
   const activeFilterCount =
     vendorFilter.length + (category === 'all' ? 0 : 1) + familyFilter.length + priceBands.length + sizeBands.length + tagFilter.length + (query.trim() ? 1 : 0);
 
-  /* 价格数据未就绪时先出骨架，避免首屏空白 */
+  /* 价格数据未就绪时先出骨架，避免首屏空白；加载失败则给出可重试的说明页 */
   if (!ready) {
+    if (!loading) {
+      return (
+        <div className="app">
+          <div className="load-error">
+            <div className="load-error__art">
+              <Icon name="alert" size={30} />
+            </div>
+            <h1>价格数据没有加载出来</h1>
+            <p className="load-error__reason">{loadError ?? '未知错误'}</p>
+            <p className="load-error__hint">
+              页面读取的是随站点发布的内置数据文件，通常是网络中断、代理拦截或浏览器缓存损坏导致的。
+              如果之前成功打开过，会自动退回本地缓存。
+            </p>
+            <div className="load-error__actions">
+              <FilledButton onClick={reload}>重新加载</FilledButton>
+              <TextButton onClick={() => window.location.reload()}>刷新页面</TextButton>
+            </div>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="app" aria-busy="true">
         <div className="main">
@@ -788,6 +814,17 @@ export default function App() {
         <button
           type="button"
           className="rail__item"
+          aria-current={page === 'changes' ? 'page' : undefined}
+          onClick={() => setPage('changes')}
+        >
+          <span className="rail__pill">
+            <Icon name="refresh" size={22} />
+          </span>
+          调价动态
+        </button>
+        <button
+          type="button"
+          className="rail__item"
           aria-current={page === 'plans' ? 'page' : undefined}
           onClick={() => setPage('plans')}
         >
@@ -818,9 +855,11 @@ export default function App() {
                 ? '设置'
                 : page === 'leaderboard'
                   ? 'AA 排行榜'
-                  : page === 'plans'
-                    ? '订阅套餐价格对比'
-                    : '国内大模型价格速查'}
+                  : page === 'changes'
+                    ? '调价动态'
+                    : page === 'plans'
+                      ? '订阅套餐价格对比'
+                      : '国内大模型价格速查'}
             </h1>
             <span>
               价格数据更新于 {formatDateTime(dataset.generatedAt).slice(0, 10)} · 每周自动抓取
@@ -837,6 +876,14 @@ export default function App() {
           </div>
         </header>
 
+        {fromCache ? (
+          <div className="notice notice--warn" role="status">
+            <Icon name="alert" size={16} className="ic--sm" />
+            <span>当前显示的是本地缓存的价格，可能落后于线上版本。</span>
+            <TextButton onClick={reload}>重新获取</TextButton>
+          </div>
+        ) : null}
+
         <div className="content">
           {page === 'leaderboard' ? (
             <Suspense fallback={PAGE_FALLBACK}>
@@ -847,6 +894,16 @@ export default function App() {
                 onOpenModel={(model) => {
                   const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(model));
                   setActiveGroup(sameKey.length > 1 ? groupViews(sameKey)[0] : singleGroup(model));
+                }}
+              />
+            </Suspense>
+          ) : page === 'changes' ? (
+            <Suspense fallback={PAGE_FALLBACK}>
+              <ChangesPage
+                onOpenModel={(name) => {
+                  setQuery(name);
+                  setPage('pricing');
+                  window.scrollTo({ top: 0 });
                 }}
               />
             </Suspense>
@@ -1291,10 +1348,10 @@ export default function App() {
 
       <div className="mnav">
         <NavigationBar
-          activeIndex={page === 'pricing' ? 0 : page === 'leaderboard' ? 1 : page === 'plans' ? 2 : 3}
+          activeIndex={MOBILE_TABS.indexOf(page)}
           onNavigationBarActivated={(event: Event) => {
             const index = (event as CustomEvent<{ activeIndex: number }>).detail.activeIndex;
-            setPage(index === 0 ? 'pricing' : index === 1 ? 'leaderboard' : index === 2 ? 'plans' : 'settings');
+            setPage(MOBILE_TABS[index] ?? 'pricing');
           }}
         >
           <NavigationTab label="价格">
@@ -1304,6 +1361,10 @@ export default function App() {
           <NavigationTab label="排行榜">
             <Icon slot="inactive-icon" name="pricing" size={22} />
             <Icon slot="active-icon" name="pricing" size={22} />
+          </NavigationTab>
+          <NavigationTab label="调价">
+            <Icon slot="inactive-icon" name="refresh" size={22} />
+            <Icon slot="active-icon" name="refresh" size={22} />
           </NavigationTab>
           <NavigationTab label="套餐">
             <Icon slot="inactive-icon" name="tag" size={22} />

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AA_SNAPSHOT, buildMetrics } from '../lib/aa';
 import { buildViews } from '../lib/pricing';
-import { loadSettings, saveSettings } from '../lib/storage';
+import { STORAGE_KEYS, loadSettings, saveSettings } from '../lib/storage';
 import type { AppSettings } from '../lib/storage';
 import type { AADataset, PricingDataset } from '../types';
 
@@ -13,10 +13,53 @@ const EMPTY_DATASET: PricingDataset = {
   models: [],
 };
 
+/** 首屏价格数据按静态资源拉取，路径跟随站点部署目录 */
+const DATA_URL = new URL('data/pricing-core.json', document.baseURI).toString();
+
+function isValidDataset(value: unknown): value is PricingDataset {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as PricingDataset;
+  return Array.isArray(candidate.models) && candidate.models.length > 0 && Array.isArray(candidate.vendors);
+}
+
+/** 读取上次成功加载的数据副本，供网络失败时兜底 */
+function readCachedDataset(): PricingDataset | null {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.dataset);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    return isValidDataset(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedDataset(dataset: PricingDataset): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.dataset, JSON.stringify(dataset));
+  } catch {
+    /* 配额不足或隐私模式下静默跳过，不影响主流程 */
+  }
+}
+
+async function fetchDataset(signal: AbortSignal): Promise<PricingDataset> {
+  const response = await fetch(DATA_URL, { signal, cache: 'no-cache' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const payload: unknown = await response.json();
+  if (!isValidDataset(payload)) throw new Error('数据格式异常');
+  return payload;
+}
+
+function describeError(error: unknown): string {
+  if (error instanceof TypeError) return '网络连接失败，无法读取价格数据';
+  if (error instanceof Error) return error.message;
+  return '未知错误';
+}
+
 /**
  * 公测静态版的状态层。
  * 价格与排行榜数据随构建产物一起发布（由 GitHub Actions 定时抓取），
- * 运行时只读内置 JSON，不发起任何网络请求，也不需要任何密钥。
+ * 运行时只读站点内置 JSON，不发起第三方请求，也不需要任何密钥。
  * 首屏只拉精简后的 pricing-core.json，完整画像在打开详情时按平台懒加载。
  */
 export function useAppState() {
@@ -24,6 +67,10 @@ export function useAppState() {
   const [dataset, setDataset] = useState<PricingDataset | null>(null);
   const [aa] = useState<AADataset>(AA_SNAPSHOT);
   const [now, setNow] = useState(() => new Date());
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [fromCache, setFromCache] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     saveSettings(settings);
@@ -35,19 +82,42 @@ export function useAppState() {
     return () => window.clearInterval(timer);
   }, []);
 
-  /* 价格数据体积较大，异步加载让首屏先出骨架，避免主线程解析阻塞首帧 */
   useEffect(() => {
+    const controller = new AbortController();
     let alive = true;
-    import('../data/pricing-core.json')
-      .then((module) => {
-        if (alive) setDataset(module.default as unknown as PricingDataset);
+    setLoading(true);
+    setLoadError(null);
+
+    fetchDataset(controller.signal)
+      .then((payload) => {
+        if (!alive) return;
+        setDataset(payload);
+        setFromCache(false);
+        writeCachedDataset(payload);
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
+        if (!alive || controller.signal.aborted) return;
+        const fallback = readCachedDataset();
+        if (fallback) {
+          setDataset(fallback);
+          setFromCache(true);
+          return;
+        }
+        setLoadError(describeError(error));
         console.error('[data] 价格数据加载失败', error);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
       });
+
     return () => {
       alive = false;
+      controller.abort();
     };
+  }, [attempt]);
+
+  const reload = useCallback(() => {
+    setAttempt((prev) => prev + 1);
   }, []);
 
   const patchSettings = useMemo(
@@ -74,6 +144,10 @@ export function useAppState() {
 
   return {
     ready,
+    loading,
+    loadError,
+    fromCache,
+    reload,
     settings,
     patchSettings,
     dataset: current,

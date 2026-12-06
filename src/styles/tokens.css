@@ -1,7 +1,5 @@
 /* ============================================================
    Material Design 3 主题 token
-   直接覆盖 @material/web 的 --md-sys-* 变量，
-   官方组件会自动继承配色、字体与圆角。
    种子色：靛紫 #4A50B8
    ============================================================ */
 
@@ -179,28 +177,23 @@
 }
 
 /* 组件级微调 */
-md-outlined-text-field.search-field {
+.field.search-field {
   width: 100%;
-  border-radius: 28px;
+}
+
+.field.search-field .field__box {
+  min-height: 52px;
+  padding: 0 8px 0 16px;
+  border-color: transparent;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container-high);
-  --md-outlined-text-field-container-shape: 28px;
-  --md-outlined-text-field-outline-color: transparent;
-  --md-outlined-text-field-outline-width: 0px;
-  --md-outlined-text-field-hover-outline-color: transparent;
-  --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
-  --md-outlined-text-field-focus-outline-width: 2px;
-  --md-outlined-text-field-input-text-size: 15px;
-  --md-outlined-text-field-label-text-size: 13px;
 }
 
-md-dialog.detail-dialog {
-  --md-dialog-container-shape: 28px;
-  --md-dialog-container-color: var(--md-sys-color-surface-container-low);
-  max-width: min(640px, calc(100vw - 32px));
-  width: 640px;
+.field.search-field .field__box:focus-within {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
 }
 
-md-navigation-bar.mnav {
-  --md-navigation-bar-container-color: var(--md-sys-color-surface-container);
-  --md-navigation-bar-active-indicator-color: var(--md-sys-color-secondary-container);
+.field.search-field .field__input {
+  height: 50px;
 }

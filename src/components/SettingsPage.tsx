@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Icon } from './Icons';
-import { FilledButton, FilterChip, OutlinedTextField } from '../ui/md';
-import { formatDateTime, THEME_LABEL } from '../lib/pricing';
+import { FilledButton, FilterChip, OutlinedTextField } from '../ui/controls';
+import { formatDateTime, holidayRuleRange, hasHolidayRule, THEME_LABEL } from '../lib/pricing';
 import type { AppSettings } from '../lib/storage';
 import type { DisplayUnit, ThemeMode } from '../types';
 
@@ -30,6 +30,9 @@ export function SettingsPage({
   onToast,
 }: SettingsPageProps) {
   const [confirmClear, setConfirmClear] = useState(false);
+  const holidayRange = holidayRuleRange();
+  const holidayCovered = hasHolidayRule();
+  const currentYear = new Date().getFullYear();
 
   return (
     <div>
@@ -148,6 +151,15 @@ export function SettingsPage({
             <code> npm run data:siliconflow</code> / <code>npm run data:aa</code> 后提交 JSON 变更。
           </div>
         </div>
+        <div className="setting-block">
+          <div className="setting-block__label">时段价节假日规则</div>
+          <div className="setting-block__hint" style={{ marginTop: 0 }}>
+            已收录 {holidayRange.years.join(' / ')} 年（截至 {holidayRange.updatedAt}）。
+            {holidayCovered
+              ? '当前年份的法定节假日与调休安排已覆盖，峰谷价判定按官方安排执行。'
+              : `当前年份（${currentYear}）的安排尚未收录，峰谷价只按周末判定，节假日档可能偏差。`}
+          </div>
+        </div>
       </section>
 
       {/* 排行榜口径 */}
@@ -190,7 +202,7 @@ export function SettingsPage({
         <div className="setting-row">
           <div className="setting-row__text">
             <strong>版本</strong>
-            <span>LLM Price Radar v0.4.0 · 公测静态版 · Material Design 3（@material/web）</span>
+            <span>LLM Price Radar v0.4.0 · 公测静态版 · Material Design 3</span>
           </div>
         </div>
         <div className="setting-row">
@@ -205,10 +217,7 @@ export function SettingsPage({
             <span>删除本地缓存的价格数据与显示偏好，下次打开会重新读取站点内置数据。</span>
           </div>
           <FilledButton
-            style={{
-              ['--md-filled-button-container-color' as string]: 'var(--md-sys-color-error-container)',
-              ['--md-filled-button-label-text-color' as string]: 'var(--md-sys-color-on-error-container)',
-            }}
+            className="btn--danger"
             onClick={() => {
               if (!confirmClear) {
                 setConfirmClear(true);

@@ -211,6 +211,15 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: npm run data:meta
 
+      - name: 刷新节假日安排（影响峰谷价判定）
+        continue-on-error: true
+        run: npm run data:holidays
+
+      # 与仓库里已提交的上一版逐条比对，把涨跌抽进 changes.json 一起提交
+      - name: 记录价格变动
+        continue-on-error: true
+        run: npm run data:diff
+
       - name: 校验数据（不通过则不提交）
         run: npm run validate:data
 

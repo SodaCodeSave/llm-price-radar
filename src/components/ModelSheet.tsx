@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
+import { CostEstimator } from './CostEstimator';
 import { Icon } from './Icons';
-import { FilledButton, IconButton, TonalButton } from '../ui/md';
+import { FilledButton, IconButton, TonalButton } from '../ui/controls';
 import { useModelDetail } from '../lib/details';
 import {
   formatContext,
@@ -116,7 +117,7 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
     const focusables = () =>
       Array.from(
         panelRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), md-filled-button, md-tonal-button, md-icon-button, md-text-button',
+          'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
         ) ?? [],
       ).filter((element) => element.offsetParent !== null);
     const onKey = (event: KeyboardEvent) => {
@@ -182,6 +183,8 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
   const multi = shown.perVendor.length > 1;
   const comparable = compareEntries.length > 1;
   const price = (value: number | null) => (value === null ? '—' : formatPrice(fromPerMillion(value, unit)));
+  /* 免费条目在比价表里直接标「免费」，避免价格列出现 0 */
+  const entryPrice = (entry: { free?: boolean }, value: number | null) => (entry.free ? '免费' : price(value));
   const saveRatio =
     comparable && model.blendedPerM && shown.maxBlended
       ? Math.round((1 - model.blendedPerM / shown.maxBlended) * 100)
@@ -342,6 +345,7 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
                               {isOfficialSupplier(entry) ? (
                                 <span className="compare-tag compare-tag--official">官方</span>
                               ) : null}
+                              {entry.free ? <span className="compare-tag compare-tag--free">免费</span> : null}
                               {entry.variants.map((variant) => (
                                 <span key={variant} className="compare-tag compare-tag--variant">
                                   {variant}
@@ -358,9 +362,9 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
                               ) : null}
                             </span>
                           </td>
-                          <td>{price(entry.inputPerM)}</td>
-                          <td>{price(entry.outputPerM)}</td>
-                          <td>{price(entry.blendedPerM)}</td>
+                          <td>{entryPrice(entry, entry.inputPerM)}</td>
+                          <td>{entryPrice(entry, entry.outputPerM)}</td>
+                          <td>{entryPrice(entry, entry.blendedPerM)}</td>
                         </tr>
                         {expanded ? (
                           <tr className="period-row">
@@ -451,6 +455,12 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
             </>
           ) : null}
 
+          <div className="section-label">
+            <Icon name="pricing" size={16} className="ic--sm" />
+            成本估算
+          </div>
+          <CostEstimator group={shown} />
+
           {meta ? (
             <>
               <div className="section-label">
@@ -530,7 +540,7 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
               </>
             ) : null}
             <dt>上下文</dt>
-            <dd>{formatContext(model.contextLength)} tokens</dd>
+            <dd>{model.contextLength ? `${formatContext(model.contextLength)} tokens` : '未收录'}</dd>
             {model.maxOutput ? (
               <>
                 <dt>最大输出</dt>

@@ -206,3 +206,34 @@ export interface PlanDataset {
   note?: string;
   plans: PlanEntry[];
 }
+
+/** 单条调价记录：同一模型的某个价格字段在一期内的变化 */
+export interface PriceChange {
+  modelId: string;
+  name: string;
+  vendorId: string;
+  vendorName: string;
+  /** 价格字段的中文名：输入 / 输出 / 缓存命中 */
+  field: string;
+  from: number;
+  to: number;
+  /** 涨跌百分比，正数为涨价 */
+  pct: number;
+  unit: string;
+}
+
+/** 一期调价快照 */
+export interface ChangePeriod {
+  date: string;
+  /** 对比的上一期日期 */
+  from?: string;
+  total: number;
+  items: PriceChange[];
+}
+
+/** 调价历史数据集，滚动保留最近若干期 */
+export interface ChangesDataset {
+  schemaVersion: number;
+  updatedAt: string;
+  periods: ChangePeriod[];
+}

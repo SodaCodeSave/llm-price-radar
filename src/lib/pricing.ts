@@ -9,6 +9,7 @@ import type {
   ThemeMode,
   Vendor,
 } from '../types';
+import holidayData from '../data/holidays.json';
 
 /** 单位换算系数（换算到 每百万 tokens） */
 const UNIT_TO_PER_M: Record<PriceUnit, number> = {
@@ -85,31 +86,30 @@ interface TimeRule {
   holidayAllDay: boolean;
 }
 
-/** 中国法定节假日（2026–2027，依据国务院办公厅节假日安排通知） */
-const CN_HOLIDAYS = new Set([
-  '2026-01-01', '2026-01-02', '2026-01-03',
-  '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19',
-  '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
-  '2026-04-04', '2026-04-05', '2026-04-06',
-  '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',
-  '2026-06-19', '2026-06-20', '2026-06-21',
-  '2026-09-25', '2026-09-26', '2026-09-27',
-  '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05', '2026-10-06', '2026-10-07',
-  '2027-01-01', '2027-01-02', '2027-01-03',
-  '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
-  '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
-  '2027-04-03', '2027-04-04', '2027-04-05',
-  '2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05',
-  '2027-06-09',
-  '2027-09-15',
-  '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05', '2027-10-06', '2027-10-07',
-]);
+/** 中国法定节假日与调休安排，按年份维护，未覆盖的年份退化为只判断周末 */
+interface HolidayYear {
+  holidays: string[];
+  makeupWorkdays: string[];
+}
 
-/** 调休上班的周末，按工作日计算 */
-const CN_MAKEUP_WORKDAYS = new Set([
-  '2026-01-04', '2026-02-14', '2026-02-28', '2026-05-09', '2026-09-20', '2026-10-10',
-  '2027-01-31', '2027-02-14', '2027-05-08', '2027-09-26', '2027-10-09',
-]);
+const HOLIDAY_TABLE = new Map<string, HolidayYear>(
+  Object.entries((holidayData as { years: Record<string, HolidayYear> }).years ?? {}).map(
+    ([year, value]) => [year, value],
+  ),
+);
+
+/** 当前年份的节假日规则是否已收录 */
+export function hasHolidayRule(date: Date = new Date()): boolean {
+  return HOLIDAY_TABLE.has(String(date.getFullYear()));
+}
+
+/** 已收录的年份区间，用于界面说明 */
+export function holidayRuleRange(): { years: string[]; updatedAt: string } {
+  return {
+    years: [...HOLIDAY_TABLE.keys()].sort(),
+    updatedAt: (holidayData as { updatedAt?: string }).updatedAt ?? '',
+  };
+}
 
 function localDateKey(date: Date): string {
   const pad = (value: number) => String(value).padStart(2, '0');
@@ -154,8 +154,9 @@ function inWindow(minutes: number, window: TimeWindow): boolean {
 
 function timeRuleMatches(rule: TimeRule, now: Date): boolean {
   const key = localDateKey(now);
-  const holiday = CN_HOLIDAYS.has(key);
-  const makeupWorkday = CN_MAKEUP_WORKDAYS.has(key);
+  const table = HOLIDAY_TABLE.get(String(now.getFullYear()));
+  const holiday = table?.holidays.includes(key) ?? false;
+  const makeupWorkday = table?.makeupWorkdays.includes(key) ?? false;
   if (rule.holidayAllDay && holiday) return true;
   const weekend = now.getDay() === 0 || now.getDay() === 6;
   if (rule.weekendAllDay && weekend && !makeupWorkday) return true;
@@ -477,11 +478,14 @@ function buildCompareEntries(entries: ModelView[]): ModelView[] {
   return rows.sort(priceAsc);
 }
 
-/** 把同款模型合并成一组，组内最低价条目作为主展示 */
+/**
+ * 把同款模型合并成一组，组内最低价条目作为主展示
+ * 免费条目与付费条目同样按同款归一化合并，免费价 0 天然成为组内最低
+ */
 export function groupViews(views: ModelView[]): ModelGroup[] {
   const buckets = new Map<string, ModelView[]>();
   for (const view of views) {
-    const key = view.free ? `free:${view.id}` : canonicalKey(view);
+    const key = canonicalKey(view);
     const bucket = buckets.get(key);
     if (bucket) bucket.push(view);
     else buckets.set(key, [view]);

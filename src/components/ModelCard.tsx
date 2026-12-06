@@ -1,5 +1,6 @@
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
+import { LATEST_CHANGES } from '../lib/changes';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
 import type { AAMetric, DisplayUnit, ModelGroup } from '../types';
 
@@ -62,6 +63,12 @@ export function ModelCard({
   const outputPct = barWidth(model.outputPerM, minOutput, maxOutput);
   const params = model.aiMeta?.params;
   const sizeLabel = params?.totalB ? `${params.totalB}B` : null;
+  /* 最近一期调价：同款合并后逐条查，取幅度最大的一条做角标 */
+  let change = LATEST_CHANGES.get(model.id) ?? null;
+  for (const entry of group.entries) {
+    const item = LATEST_CHANGES.get(entry.id);
+    if (item && (!change || Math.abs(item.pct) > Math.abs(change.pct))) change = item;
+  }
   /* 卡片标题已展示模型名，model id 与标题一致时不再重复占一行 */
   const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const modelId = model.modelId?.trim() ?? '';
@@ -93,6 +100,15 @@ export function ModelCard({
             <div className="card__name">
               <span>{group.label}</span>
               {model.free ? <span className="tag tag--free">免费</span> : null}
+              {change ? (
+                <span
+                  className={`tag tag--delta tag--delta-${change.pct > 0 ? 'up' : 'down'}`}
+                  title={`最近一期${change.field}价 ${change.pct > 0 ? '上涨' : '下降'} ${Math.abs(change.pct)}%`}
+                >
+                  {change.pct > 0 ? '↑' : '↓'}
+                  {Math.abs(change.pct) >= 10 ? Math.round(Math.abs(change.pct)) : Math.abs(change.pct).toFixed(1)}%
+                </span>
+              ) : null}
             </div>
             <div className="card__meta">
               <span className="card__vendor">{multi ? `${model.vendor.name} 最低` : model.originVendor ?? model.vendor.name}</span>

@@ -8,7 +8,7 @@
     "predev": "node scripts/split-data.mjs",
     "dev": "vite",
     "prebuild": "node scripts/split-data.mjs",
-    "build": "tsc -b && vite build && node scripts/gen-model-pages.mjs",
+    "build": "tsc -b && vite build && node scripts/gen-model-pages.mjs && node scripts/gen-rss.mjs && node scripts/gen-sw.mjs",
     "preview": "vite preview",
     "tauri": "npx --yes @tauri-apps/cli@2.13.0",
     "desktop:dev": "npx --yes @tauri-apps/cli@2.13.0 dev",
@@ -39,14 +39,14 @@
     "data:scnet": "node scripts/scrapers/scrape-scnet.mjs && node scripts/builders/build-scnet.mjs",
     "data:aa": "node scripts/scrapers/fetch-aa.mjs",
     "data:meta": "node scripts/enrich-meta.mjs",
+    "data:holidays": "node scripts/fetch-holidays.mjs",
+    "data:diff": "node scripts/diff-history.mjs",
     "data:page": "node scripts/scrapers/grab.mjs",
     "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:baichuan && npm run data:lingyiwanwu && npm run data:deepseek && npm run data:zhipu && npm run data:stepfun && npm run data:minimax && npm run data:baidu && npm run data:aliyun && npm run data:doubao && npm run data:xfyun && npm run data:sensenova && npm run data:ppio && npm run data:mimo && npm run data:qiniu && npm run data:ucloud && npm run data:scnet && npm run data:aa && npm run data:meta",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
-    "@lit/react": "^1.0.8",
     "@lobehub/icons": "^6.21.0",
-    "@material/web": "^2.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

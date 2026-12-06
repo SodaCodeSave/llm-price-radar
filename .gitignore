@@ -14,6 +14,7 @@ scripts/.cache/
 # 由 scripts/split-data.mjs 在 dev/build 前生成
 src/data/pricing-core.json
 src/data/details/
+public/data/pricing-core.json
 # WorkBuddy 环境自动生成的 pnpm 桩文件，与 npm 工作流无关
 pnpm-lock.yaml
 pnpm-workspace.yaml

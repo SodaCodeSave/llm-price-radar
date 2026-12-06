@@ -1,8 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
-import type { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
-import { FilterChip, IconButton, OutlinedTextField, TextButton } from '../ui/md';
+import { FilterChip, IconButton, OutlinedTextField, TextButton } from '../ui/controls';
 import { createWheelWirer } from '../lib/scroll';
 import { formatDateTime } from '../lib/pricing';
 import type { PlanDataset, PlanEntry } from '../types';
@@ -162,7 +161,7 @@ export function PlansPage({ usdCnyRate, showCny, onToggleShowCny }: PlansPagePro
   const [filterOpen, setFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>('price');
   const [selected, setSelected] = useState<string[]>([]);
-  const searchRef = useRef<MdOutlinedTextField | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
   const wirer = useRef(createWheelWirer());
   const wireWheel = wirer.current;
 
