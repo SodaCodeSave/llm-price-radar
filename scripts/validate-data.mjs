@@ -12,6 +12,19 @@ const MIN_AA_MODELS = 100;
 const MIN_ARENA_MODELS = 50;
 const MIN_AGENT_ROWS = 20;
 const MIN_PLANS = 10;
+const PRIMARY_VENDORS = [
+  'deepseek',
+  'siliconflow',
+  'aliyun',
+  'zhipu',
+  'kimi',
+  'minimax',
+  'hunyuan',
+  'doubao',
+  'baidu',
+  'stepfun',
+];
+const COMPAT_VALUES = new Set(['openai', 'anthropic', 'gemini', 'native']);
 
 const errors = [];
 const check = (ok, message) => {
@@ -56,8 +69,61 @@ if (pricing) {
   const vendorIds = checkUniqueIds(vendors, 'vendors');
   checkUniqueIds(models, 'models');
 
+  const isHttps = (value) => typeof value === 'string' && value.startsWith('https://') && value === value.trim();
+  const byId = new Map(vendors.map((vendor) => [vendor.id, vendor]));
+  for (const vendor of vendors) {
+    for (const field of ['apiBase', 'anthropicBase', 'docsUrl']) {
+      if (vendor[field] !== undefined && !isHttps(vendor[field])) {
+        errors.push(`厂商 ${vendor.id} 的 ${field} 不是合法的 https 地址：${vendor[field]}`);
+      }
+    }
+    for (const field of ['chatPath', 'messagesPath']) {
+      if (vendor[field] !== undefined && (typeof vendor[field] !== 'string' || !vendor[field].startsWith('/'))) {
+        errors.push(`厂商 ${vendor.id} 的 ${field} 必须以 / 开头：${vendor[field]}`);
+      }
+    }
+    if (vendor.compat !== undefined) {
+      if (!Array.isArray(vendor.compat) || !vendor.compat.length || vendor.compat.some((item) => !COMPAT_VALUES.has(item))) {
+        errors.push(`厂商 ${vendor.id} 的 compat 非法：${JSON.stringify(vendor.compat)}`);
+      }
+    }
+    if (vendor.authScheme !== undefined && (typeof vendor.authScheme !== 'string' || !vendor.authScheme.trim())) {
+      errors.push(`厂商 ${vendor.id} 的 authScheme 不能为空字符串`);
+    }
+    if (vendor.sdk !== undefined && (!Array.isArray(vendor.sdk) || vendor.sdk.some((item) => typeof item !== 'string' || !item))) {
+      errors.push(`厂商 ${vendor.id} 的 sdk 必须是非空字符串数组`);
+    }
+    if (vendor.apiBaseNote !== undefined && (typeof vendor.apiBaseNote !== 'string' || !vendor.apiBaseNote.trim())) {
+      errors.push(`厂商 ${vendor.id} 的 apiBaseNote 不能为空字符串`);
+    }
+    if (vendor.apiBase !== undefined) {
+      for (const field of ['apiBaseNote', 'authScheme', 'docsUrl', 'apiVerifiedAt']) {
+        if (!vendor[field]) errors.push(`厂商 ${vendor.id} 有 apiBase 但缺少 ${field}`);
+      }
+      if (!vendor.compat?.length) errors.push(`厂商 ${vendor.id} 有 apiBase 但缺少 compat`);
+    }
+    if (
+      vendor.apiVerifiedAt !== undefined &&
+      (!/^\d{4}-\d{2}-\d{2}$/.test(vendor.apiVerifiedAt) || !isDate(vendor.apiVerifiedAt))
+    ) {
+      errors.push(`厂商 ${vendor.id} 的 apiVerifiedAt 不是合法日期：${vendor.apiVerifiedAt}`);
+    }
+  }
+  const covered = vendors.filter((vendor) => isHttps(vendor.apiBase));
+  const coverage = vendors.length ? covered.length / vendors.length : 0;
+  for (const id of PRIMARY_VENDORS) {
+    if (!isHttps(byId.get(id)?.apiBase)) errors.push(`头部厂商 ${id} 缺少合法 apiBase`);
+  }
+  check(coverage >= 0.6, `厂商 apiBase 覆盖率 ${(coverage * 100).toFixed(0)}%，低于 60%`);
+  console.log(
+    `[validate] 接入覆盖：${covered.length}/${vendors.length} 家有 apiBase（${(coverage * 100).toFixed(0)}%）· 头部 ${PRIMARY_VENDORS.length} 家 ${PRIMARY_VENDORS.filter((id) => isHttps(byId.get(id)?.apiBase)).length} 家`,
+  );
+
   for (const model of models) {
     if (!vendorIds.has(model.vendorId)) errors.push(`模型 ${model.id} 的 vendorId 不存在：${model.vendorId}`);
+    if (model.apiBase !== undefined && !isHttps(model.apiBase)) {
+      errors.push(`模型 ${model.id} 的 apiBase 不是合法的 https 地址：${model.apiBase}`);
+    }
     if (typeof model.name !== 'string' || !model.name) errors.push(`模型 ${model.id} 缺少 name`);
     if (typeof model.modelId !== 'string' || !model.modelId) errors.push(`模型 ${model.id} 缺少 modelId`);
     if (!isDate(model.updatedAt)) errors.push(`模型 ${model.id} 的 updatedAt 不合法：${model.updatedAt}`);

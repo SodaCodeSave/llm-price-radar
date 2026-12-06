@@ -19,9 +19,12 @@ import {
 } from '../lib/pricing';
 import type { AiMeta, DisplayUnit, MetaConfidence, ModelGroup } from '../types';
 
-/** 走势图与历史数据按需加载，首屏不背这部分体积 */
+/** 走势图与接入片段按需加载，首屏不背这部分体积 */
 const PriceHistory = lazy(() =>
   import('./PriceHistory').then((module) => ({ default: module.PriceHistory })),
+);
+const IntegrationCard = lazy(() =>
+  import('./IntegrationCard').then((module) => ({ default: module.IntegrationCard })),
 );
 
 interface ModelSheetProps {
@@ -243,351 +246,362 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onT
         </div>
 
         <div className="sheet__body">
-          <div className="card__prices">
-            <div className="price-cell price-cell--in" style={{ ['--vendor' as string]: model.vendor.color }}>
-              <div className="price-cell__label">输入 / Input</div>
-              <div className="price-cell__value">
-                {model.free ? (
-                  '免费'
-                ) : (
-                  <>
-                    {formatPrice(fromPerMillion(model.inputPerM, unit))}
-                    <small>{unitShort}</small>
-                  </>
-                )}
-              </div>
-            </div>
-            <div className="price-cell">
-              <div className="price-cell__label">输出 / Output</div>
-              <div className="price-cell__value">
-                {model.free ? (
-                  '免费'
-                ) : (
-                  <>
-                    {formatPrice(fromPerMillion(model.outputPerM, unit))}
-                    <small>{unitShort}</small>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="sheet__unit">
-            <Icon name="info" size={13} className="ic--sm" />
-            计量单位：{unitLabel(unit)}
-            {model.cachedPerM ? (
-              <>
-                <i className="card__dot" />
-                缓存命中 {formatPrice(fromPerMillion(model.cachedPerM, unit))} {unitShort}
-              </>
-            ) : null}
-          </div>
-
-          {model.activeTier ? (
-            <div className="sheet__unit sheet__unit--period">
-              <Icon name="info" size={13} className="ic--sm" />
-              当前处于{model.activeTier.condition}，以上价格按该时段单价显示
-            </div>
-          ) : null}
-
-          {comparable ? (
-            <>
-              <div className="section-label">
-                <Icon name="cloud" size={16} className="ic--sm" />
-                跨平台比价
-                {saveRatio > 0 ? <span className="section-note">这里最低，比最贵平台省 {saveRatio}%</span> : null}
-              </div>
-              <table className="detail-table compare-table">
-                <thead>
-                  <tr>
-                    <th>平台</th>
-                    <th>输入</th>
-                    <th>输出</th>
-                    <th>综合价</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareEntries.map((entry) => {
-                    const lowest = isLowestBlended(entry, compareEntries);
-                    const expandable = hasTimeTier(entry);
-                    const expanded = expandable && expandedEntryId === entry.id;
-                    return (
-                      <Fragment key={entry.id}>
-                        <tr
-                          className={[
-                            lowest ? 'is-lowest' : '',
-                            expandable ? 'is-clickable' : '',
-                            expanded ? 'is-expanded' : '',
-                          ]
-                            .filter(Boolean)
-                            .join(' ') || undefined}
-                          tabIndex={expandable ? 0 : undefined}
-                          aria-expanded={expandable ? expanded : undefined}
-                          title={expandable ? '点击查看峰谷时段与单价' : undefined}
-                          onClick={expandable ? () => setExpandedEntryId(expanded ? null : entry.id) : undefined}
-                          onKeyDown={
-                            expandable
-                              ? (event) => {
-                                  if (event.target !== event.currentTarget) return;
-                                  if (event.key !== 'Enter' && event.key !== ' ') return;
-                                  event.preventDefault();
-                                  setExpandedEntryId(expanded ? null : entry.id);
-                                }
-                              : undefined
-                          }
-                        >
-                          <td>
-                            <span className="compare-platform">
-                              <a
-                                className="compare-vendor-link"
-                                href={entry.vendor.homepage}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                title={`打开 ${entry.vendor.name} 官网`}
-                                onClick={(event) => event.stopPropagation()}
-                              >
-                                <BrandIcon
-                                  name={entry.vendor.name}
-                                  icon={entry.vendor.icon}
-                                  size={16}
-                                  fallbackColor={entry.vendor.color}
-                                  fallbackLabel={entry.vendor.shortName}
-                                />
-                                {entry.vendor.name}
-                                <Icon name="external" size={11} className="ic--sm compare-vendor-link__icon" />
-                              </a>
-                              {isOfficialSupplier(entry) ? (
-                                <span className="compare-tag compare-tag--official">官方</span>
-                              ) : null}
-                              {entry.free ? <span className="compare-tag compare-tag--free">免费</span> : null}
-                              {entry.variants.map((variant) => (
-                                <span key={variant} className="compare-tag compare-tag--variant">
-                                  {variant}
-                                </span>
-                              ))}
-                              {expandable ? <span className="compare-tag compare-tag--period">峰谷计价</span> : null}
-                              {lowest ? <span className="compare-tag">最低</span> : null}
-                              {expandable ? (
-                                <Icon
-                                  name="chevron-down"
-                                  size={12}
-                                  className={`ic--sm compare-caret ${expanded ? 'compare-caret--open' : ''}`}
-                                />
-                              ) : null}
-                            </span>
-                          </td>
-                          <td>{entryPrice(entry, entry.inputPerM)}</td>
-                          <td>{entryPrice(entry, entry.outputPerM)}</td>
-                          <td>{entryPrice(entry, entry.blendedPerM)}</td>
-                        </tr>
-                        {expanded ? (
-                          <tr className="period-row">
-                            <td colSpan={4}>
-                              <div className="period-detail">
-                                <div className="period-detail__head">
-                                  <span>{entry.vendor.name} · 峰谷计价</span>
-                                  <span className="period-detail__note">按请求完成时间所在时段计费</span>
-                                </div>
-                                <table className="detail-table">
-                                  <thead>
-                                    <tr>
-                                      <th>时段</th>
-                                      <th>输入</th>
-                                      <th>输出</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    <tr className={entry.activeTier ? undefined : 'is-current'}>
-                                      <td>
-                                        标准价
-                                        {entry.activeTier ? null : (
-                                          <span className="compare-tag compare-tag--current">当前</span>
-                                        )}
-                                      </td>
-                                      <td>{price(toPerMillion(entry.input, entry.unit))}</td>
-                                      <td>{price(toPerMillion(entry.output, entry.unit))}</td>
-                                    </tr>
-                                    {(entry.tiers ?? []).filter(isTimeTier).map((tier) => (
-                                      <tr
-                                        key={tier.condition}
-                                        className={tier === entry.activeTier ? 'is-current' : undefined}
-                                      >
-                                        <td>
-                                          {tier.condition}
-                                          {tier === entry.activeTier ? (
-                                            <span className="compare-tag compare-tag--current">当前</span>
-                                          ) : null}
-                                        </td>
-                                        <td>{price(tierPerM(tier, 'input'))}</td>
-                                        <td>{price(tierPerM(tier, 'output'))}</td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                            </td>
-                          </tr>
-                        ) : null}
-                      </Fragment>
-                    );
-                  })}
-                </tbody>
-              </table>
-              <div className="sheet__unit">
-                综合价按输入:输出 = 3:1 加权；同一平台有多个规格时只列最便宜的一条，明细见下表。
-              </div>
-            </>
-          ) : null}
-
-          {rows.length > 1 ? (
-            <>
-              <div className="section-label">
-                <Icon name="sort" size={16} className="ic--sm" />
-                分档价格
-              </div>
-              <table className="detail-table">
-                <thead>
-                  <tr>
-                    <th>条件</th>
-                    <th>输入</th>
-                    <th>输出</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={row.condition} className={row.active ? 'is-current' : undefined}>
-                      <td>
-                        {row.condition}
-                        {row.active ? <span className="compare-tag compare-tag--current">当前</span> : null}
-                      </td>
-                      <td>{price(row.input)}</td>
-                      <td>{price(row.output)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          ) : null}
-
-          <div className="section-label">
-            <Icon name="pricing" size={16} className="ic--sm" />
-            成本估算
-          </div>
-          <CostEstimator group={shown} />
-
-          <Suspense fallback={<div className="history__loading">加载价格走势…</div>}>
-            <PriceHistory group={shown} unit={unit} />
-          </Suspense>
-
-          {meta ? (
-            <>
-              <div className="section-label">
-                <Icon name="sparkle" size={16} className="ic--sm" />
-                模型画像
-              </div>
-              <div className="ai-meta">
-                {meta.summary ? <p className="ai-meta__summary">{meta.summary}</p> : null}
-                <dl className="kv">
-                  {meta.params ? (
-                    <>
-                      <dt>参数规模</dt>
-                      <dd>
-                        {meta.params.totalB ? `${meta.params.totalB}B` : '未公开'}
-                        {meta.params.activeB ? ` · 激活 ${meta.params.activeB}B` : ''}
-                        <span className={`confidence confidence--${meta.params.confidence}`}>
-                          {CONFIDENCE_LABEL[meta.params.confidence]}
-                        </span>
-                      </dd>
-                    </>
-                  ) : null}
-                  {meta.reasoning ? (
-                    <>
-                      <dt>深度思考</dt>
-                      <dd>
-                        {meta.reasoning.supported ? '支持' : '不支持'}
-                        <span className={`confidence confidence--${meta.reasoning.confidence}`}>
-                          {CONFIDENCE_LABEL[meta.reasoning.confidence]}
-                        </span>
-                      </dd>
-                    </>
-                  ) : null}
-                  {meta.tier?.value ? (
-                    <>
-                      <dt>定位</dt>
-                      <dd>{META_LABEL[meta.tier.value] ?? meta.tier.value}</dd>
-                    </>
-                  ) : null}
-                  {meta.strengths?.values.length ? (
-                    <>
-                      <dt>擅长</dt>
-                      <dd>{meta.strengths.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
-                    </>
-                  ) : null}
-                  {meta.capabilities?.values.length ? (
-                    <>
-                      <dt>能力</dt>
-                      <dd>{meta.capabilities.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
-                    </>
-                  ) : null}
-                </dl>
-                {collectSources(meta).length ? (
-                  <div className="ai-meta__sources">
-                    <span>信息来源</span>
-                    {collectSources(meta).map((url) => (
-                      <a key={url} href={url} target="_blank" rel="noreferrer noopener">
-                        {hostOf(url)}
-                      </a>
-                    ))}
+          <div className="sheet__flow">
+            <div className="sheet__col sheet__col--price">
+              <div className="card__prices">
+                <div className="price-cell price-cell--in" style={{ ['--vendor' as string]: model.vendor.color }}>
+                  <div className="price-cell__label">输入 / Input</div>
+                  <div className="price-cell__value">
+                    {model.free ? (
+                      '免费'
+                    ) : (
+                      <>
+                        {formatPrice(fromPerMillion(model.inputPerM, unit))}
+                        <small>{unitShort}</small>
+                      </>
+                    )}
                   </div>
+                </div>
+                <div className="price-cell">
+                  <div className="price-cell__label">输出 / Output</div>
+                  <div className="price-cell__value">
+                    {model.free ? (
+                      '免费'
+                    ) : (
+                      <>
+                        {formatPrice(fromPerMillion(model.outputPerM, unit))}
+                        <small>{unitShort}</small>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="sheet__unit">
+                <Icon name="info" size={13} className="ic--sm" />
+                <span>计量单位：{unitLabel(unit)}</span>
+                {model.cachedPerM ? (
+                  <>
+                    <i className="card__dot" />
+                    <span>
+                      缓存命中 {formatPrice(fromPerMillion(model.cachedPerM, unit))} {unitShort}
+                    </span>
+                  </>
                 ) : null}
               </div>
-            </>
-          ) : null}
 
-          <div className="section-label">
-            <Icon name="tag" size={16} className="ic--sm" />
-            模型信息
-          </div>
-          <dl className="kv">
-            <dt>模型 ID</dt>
-            <dd className="mono">{model.modelId}</dd>
-            {model.aliases?.length ? (
-              <>
-                <dt>别名</dt>
-                <dd className="mono">{model.aliases.join(' / ')}</dd>
-              </>
-            ) : null}
-            <dt>上下文</dt>
-            <dd>{model.contextLength ? `${formatContext(model.contextLength)} tokens` : '未收录'}</dd>
-            {model.maxOutput ? (
-              <>
-                <dt>最大输出</dt>
-                <dd>{formatContext(model.maxOutput)} tokens</dd>
-              </>
-            ) : null}
-            <dt>分类</dt>
-            <dd>{model.category ? CATEGORY_LABEL[model.category] ?? model.category : '未标注'}</dd>
-            <dt>计价币种</dt>
-            <dd>人民币 CNY</dd>
-            <dt>当前价格来源</dt>
-            <dd>
-              <a href={model.sourceUrl} target="_blank" rel="noreferrer noopener">
-                {model.sourceLabel}
-              </a>
-            </dd>
-            <dt>价格更新</dt>
-            <dd>{formatDateTime(model.updatedAt)}</dd>
-          </dl>
+              {model.activeTier ? (
+                <div className="sheet__unit sheet__unit--period">
+                  <Icon name="info" size={13} className="ic--sm" />
+                  <span>当前处于{model.activeTier.condition}，以上价格按该时段单价显示</span>
+                </div>
+              ) : null}
 
-          {note ? (
-            <>
+              {comparable ? (
+                <>
+                  <div className="section-label">
+                    <Icon name="cloud" size={16} className="ic--sm" />
+                    跨平台比价
+                    {saveRatio > 0 ? <span className="section-note">这里最低，比最贵平台省 {saveRatio}%</span> : null}
+                  </div>
+                  <table className="detail-table compare-table">
+                    <thead>
+                      <tr>
+                        <th>平台</th>
+                        <th>输入</th>
+                        <th>输出</th>
+                        <th>综合价</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {compareEntries.map((entry) => {
+                        const lowest = isLowestBlended(entry, compareEntries);
+                        const expandable = hasTimeTier(entry);
+                        const expanded = expandable && expandedEntryId === entry.id;
+                        return (
+                          <Fragment key={entry.id}>
+                            <tr
+                              className={[
+                                lowest ? 'is-lowest' : '',
+                                expandable ? 'is-clickable' : '',
+                                expanded ? 'is-expanded' : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' ') || undefined}
+                              tabIndex={expandable ? 0 : undefined}
+                              aria-expanded={expandable ? expanded : undefined}
+                              title={expandable ? '点击查看峰谷时段与单价' : undefined}
+                              onClick={expandable ? () => setExpandedEntryId(expanded ? null : entry.id) : undefined}
+                              onKeyDown={
+                                expandable
+                                  ? (event) => {
+                                      if (event.target !== event.currentTarget) return;
+                                      if (event.key !== 'Enter' && event.key !== ' ') return;
+                                      event.preventDefault();
+                                      setExpandedEntryId(expanded ? null : entry.id);
+                                    }
+                                  : undefined
+                              }
+                            >
+                              <td>
+                                <span className="compare-platform">
+                                  <a
+                                    className="compare-vendor-link"
+                                    href={entry.vendor.homepage}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    title={`打开 ${entry.vendor.name} 官网`}
+                                    onClick={(event) => event.stopPropagation()}
+                                  >
+                                    <BrandIcon
+                                      name={entry.vendor.name}
+                                      icon={entry.vendor.icon}
+                                      size={16}
+                                      fallbackColor={entry.vendor.color}
+                                      fallbackLabel={entry.vendor.shortName}
+                                    />
+                                    {entry.vendor.name}
+                                    <Icon name="external" size={11} className="ic--sm compare-vendor-link__icon" />
+                                  </a>
+                                  {isOfficialSupplier(entry) ? (
+                                    <span className="compare-tag compare-tag--official">官方</span>
+                                  ) : null}
+                                  {entry.free ? <span className="compare-tag compare-tag--free">免费</span> : null}
+                                  {entry.variants.map((variant) => (
+                                    <span key={variant} className="compare-tag compare-tag--variant">
+                                      {variant}
+                                    </span>
+                                  ))}
+                                  {expandable ? <span className="compare-tag compare-tag--period">峰谷计价</span> : null}
+                                  {lowest ? <span className="compare-tag">最低</span> : null}
+                                  {expandable ? (
+                                    <Icon
+                                      name="chevron-down"
+                                      size={12}
+                                      className={`ic--sm compare-caret ${expanded ? 'compare-caret--open' : ''}`}
+                                    />
+                                  ) : null}
+                                </span>
+                              </td>
+                              <td>{entryPrice(entry, entry.inputPerM)}</td>
+                              <td>{entryPrice(entry, entry.outputPerM)}</td>
+                              <td>{entryPrice(entry, entry.blendedPerM)}</td>
+                            </tr>
+                            {expanded ? (
+                              <tr className="period-row">
+                                <td colSpan={4}>
+                                  <div className="period-detail">
+                                    <div className="period-detail__head">
+                                      <span>{entry.vendor.name} · 峰谷计价</span>
+                                      <span className="period-detail__note">按请求完成时间所在时段计费</span>
+                                    </div>
+                                    <table className="detail-table">
+                                      <thead>
+                                        <tr>
+                                          <th>时段</th>
+                                          <th>输入</th>
+                                          <th>输出</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr className={entry.activeTier ? undefined : 'is-current'}>
+                                          <td>
+                                            标准价
+                                            {entry.activeTier ? null : (
+                                              <span className="compare-tag compare-tag--current">当前</span>
+                                            )}
+                                          </td>
+                                          <td>{price(toPerMillion(entry.input, entry.unit))}</td>
+                                          <td>{price(toPerMillion(entry.output, entry.unit))}</td>
+                                        </tr>
+                                        {(entry.tiers ?? []).filter(isTimeTier).map((tier) => (
+                                          <tr
+                                            key={tier.condition}
+                                            className={tier === entry.activeTier ? 'is-current' : undefined}
+                                          >
+                                            <td>
+                                              {tier.condition}
+                                              {tier === entry.activeTier ? (
+                                                <span className="compare-tag compare-tag--current">当前</span>
+                                              ) : null}
+                                            </td>
+                                            <td>{price(tierPerM(tier, 'input'))}</td>
+                                            <td>{price(tierPerM(tier, 'output'))}</td>
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </td>
+                              </tr>
+                            ) : null}
+                          </Fragment>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                  <div className="sheet__unit">
+                    综合价按输入:输出 = 3:1 加权；同一平台有多个规格时只列最便宜的一条，明细见下表。
+                  </div>
+                </>
+              ) : null}
+
+              {rows.length > 1 ? (
+                <>
+                  <div className="section-label">
+                    <Icon name="sort" size={16} className="ic--sm" />
+                    分档价格
+                  </div>
+                  <table className="detail-table">
+                    <thead>
+                      <tr>
+                        <th>条件</th>
+                        <th>输入</th>
+                        <th>输出</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row) => (
+                        <tr key={row.condition} className={row.active ? 'is-current' : undefined}>
+                          <td>
+                            {row.condition}
+                            {row.active ? <span className="compare-tag compare-tag--current">当前</span> : null}
+                          </td>
+                          <td>{price(row.input)}</td>
+                          <td>{price(row.output)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              ) : null}
+
+              <Suspense fallback={<div className="history__loading">加载价格走势…</div>}>
+                <PriceHistory group={shown} unit={unit} />
+              </Suspense>
+
               <div className="section-label">
-                <Icon name="info" size={16} className="ic--sm" />
-                备注
+                <Icon name="pricing" size={16} className="ic--sm" />
+                成本估算
               </div>
-              <div className="detail-note">{note}</div>
-            </>
-          ) : null}
+              <CostEstimator group={shown} />
+            </div>
+            <div className="sheet__col sheet__col--insight">
+              <Suspense fallback={<div className="history__loading">加载接入信息…</div>}>
+                <IntegrationCard model={model} onCopy={onCopy} />
+              </Suspense>
+
+              {meta ? (
+                <>
+                  <div className="section-label">
+                    <Icon name="sparkle" size={16} className="ic--sm" />
+                    模型画像
+                  </div>
+                  <div className="ai-meta">
+                    {meta.summary ? <p className="ai-meta__summary">{meta.summary}</p> : null}
+                    <dl className="kv">
+                      {meta.params ? (
+                        <>
+                          <dt>参数规模</dt>
+                          <dd>
+                            {meta.params.totalB ? `${meta.params.totalB}B` : '未公开'}
+                            {meta.params.activeB ? ` · 激活 ${meta.params.activeB}B` : ''}
+                            <span className={`confidence confidence--${meta.params.confidence}`}>
+                              {CONFIDENCE_LABEL[meta.params.confidence]}
+                            </span>
+                          </dd>
+                        </>
+                      ) : null}
+                      {meta.reasoning ? (
+                        <>
+                          <dt>深度思考</dt>
+                          <dd>
+                            {meta.reasoning.supported ? '支持' : '不支持'}
+                            <span className={`confidence confidence--${meta.reasoning.confidence}`}>
+                              {CONFIDENCE_LABEL[meta.reasoning.confidence]}
+                            </span>
+                          </dd>
+                        </>
+                      ) : null}
+                      {meta.tier?.value ? (
+                        <>
+                          <dt>定位</dt>
+                          <dd>{META_LABEL[meta.tier.value] ?? meta.tier.value}</dd>
+                        </>
+                      ) : null}
+                      {meta.strengths?.values.length ? (
+                        <>
+                          <dt>擅长</dt>
+                          <dd>{meta.strengths.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                        </>
+                      ) : null}
+                      {meta.capabilities?.values.length ? (
+                        <>
+                          <dt>能力</dt>
+                          <dd>{meta.capabilities.values.map((value) => META_LABEL[value] ?? value).join(' · ')}</dd>
+                        </>
+                      ) : null}
+                    </dl>
+                    {collectSources(meta).length ? (
+                      <div className="ai-meta__sources">
+                        <span>信息来源</span>
+                        {collectSources(meta).map((url) => (
+                          <a key={url} href={url} target="_blank" rel="noreferrer noopener">
+                            {hostOf(url)}
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </>
+              ) : null}
+
+              <div className="section-label">
+                <Icon name="tag" size={16} className="ic--sm" />
+                模型信息
+              </div>
+              <dl className="kv">
+                <dt>模型 ID</dt>
+                <dd className="mono">{model.modelId}</dd>
+                {model.aliases?.length ? (
+                  <>
+                    <dt>别名</dt>
+                    <dd className="mono">{model.aliases.join(' / ')}</dd>
+                  </>
+                ) : null}
+                <dt>上下文</dt>
+                <dd>{model.contextLength ? `${formatContext(model.contextLength)} tokens` : '未收录'}</dd>
+                {model.maxOutput ? (
+                  <>
+                    <dt>最大输出</dt>
+                    <dd>{formatContext(model.maxOutput)} tokens</dd>
+                  </>
+                ) : null}
+                <dt>分类</dt>
+                <dd>{model.category ? CATEGORY_LABEL[model.category] ?? model.category : '未标注'}</dd>
+                <dt>计价币种</dt>
+                <dd>人民币 CNY</dd>
+                <dt>当前价格来源</dt>
+                <dd>
+                  <a href={model.sourceUrl} target="_blank" rel="noreferrer noopener">
+                    {model.sourceLabel}
+                  </a>
+                </dd>
+                <dt>价格更新</dt>
+                <dd>{formatDateTime(model.updatedAt)}</dd>
+              </dl>
+
+              {note ? (
+                <>
+                  <div className="section-label">
+                    <Icon name="info" size={16} className="ic--sm" />
+                    备注
+                  </div>
+                  <div className="detail-note">{note}</div>
+                </>
+              ) : null}
+            </div>
+          </div>
         </div>
 
         <div className="sheet__foot">

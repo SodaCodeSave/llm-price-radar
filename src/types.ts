@@ -29,6 +29,9 @@ export interface AiMeta {
   summary: string;
 }
 
+/** 平台支持的请求协议，只代表请求结构兼容，不代表工具调用/JSON/流式等能力一致 */
+export type ApiCompat = 'openai' | 'anthropic' | 'gemini' | 'native';
+
 /** 厂商元信息 */
 export interface Vendor {
   id: string;
@@ -46,6 +49,22 @@ export interface Vendor {
   badge?: string;
   /** 平台地区，overseas 可被设置页统一隐藏 */
   region?: 'domestic' | 'overseas';
+  /** SDK 使用的 API 基址，含或不含 /v1 按官方文档原样记录 */
+  apiBase?: string;
+  /** 基址差异、地域限制与能力边界说明 */
+  apiBaseNote?: string;
+  /** Anthropic 协议的独立基址 */
+  anthropicBase?: string;
+  /** Chat Completions 路径，缺省时由基址推导 */
+  chatPath?: string;
+  /** Anthropic Messages 路径，缺省时由基址推导 */
+  messagesPath?: string;
+  compat?: ApiCompat[];
+  authScheme?: string;
+  docsUrl?: string;
+  sdk?: string[];
+  /** 最近一次人工核对官方接入文档的日期 */
+  apiVerifiedAt?: string;
 }
 
 /** 单个模型的价格条目 */
@@ -71,6 +90,8 @@ export interface ModelEntry {
   aiMeta?: AiMeta | null;
   note?: string;
   sourceUrl?: string;
+  /** 仅用于同厂商多端点的聚合平台，覆盖厂商默认基址 */
+  apiBase?: string;
   updatedAt: string;
 }
 

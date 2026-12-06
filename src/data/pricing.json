@@ -14,7 +14,22 @@
       "keyHint": "sk-...",
       "note": "官方直营 API，区分高峰 / 空闲时段单价：工作日 9:00–12:00、14:00–18:00 为高峰，其余时段（含周末及法定节假日全天）为空闲，空闲价格为高峰的一半。",
       "icon": "DeepSeek",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.deepseek.com",
+      "anthropicBase": "https://api.deepseek.com/anthropic",
+      "chatPath": "/chat/completions",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://api-docs.deepseek.com/zh-cn",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI 基址不含 /v1，Anthropic 基址为 /anthropic；高峰与空闲时段按请求时间计费。"
     },
     {
       "id": "siliconflow",
@@ -27,7 +42,18 @@
       "keyHint": "sk-...",
       "note": "聚合平台，一个 Key 可调用多家原厂模型；部分模型存在 2:00–8:00 错峰价。",
       "icon": "SiliconCloud",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.siliconflow.cn/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://docs.siliconflow.cn/cn/userguide/capabilities/text-generation",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "基址必须包含 /v1；模型 ID 通常带发布方前缀，如 deepseek-ai/DeepSeek-V4。"
     },
     {
       "id": "aliyun",
@@ -40,7 +66,19 @@
       "keyHint": "sk-...",
       "note": "通义千问官方平台，价格按单次请求输入 Token 数分档，超过档位阈值整单按更高档计费。",
       "icon": "Alibaba",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope",
+      "sdk": [
+        "openai",
+        "langchain_openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "北京地域通用基址；官方推荐改用业务空间专属域名，API Key 与地域绑定。tools 与 stream 不支持同时使用。"
     },
     {
       "id": "zhipu",
@@ -53,7 +91,19 @@
       "keyHint": "xxx.xxx",
       "note": "GLM 系列官方平台，部分模型按输入长度（32K）分档，上下文缓存命中价格显著低于输入价。",
       "icon": "Zhipu",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://open.bigmodel.cn/api/paas/v4",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://docs.bigmodel.cn/cn/guide/start/quick-start",
+      "sdk": [
+        "zai-sdk",
+        "zhipuai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "基址已含 /v4；Coding Plan 套餐需使用控制台给出的专属端点。"
     },
     {
       "id": "kimi",
@@ -66,7 +116,18 @@
       "keyHint": "sk-...",
       "note": "Kimi 官方开放平台，重复请求前缀自动启用上下文缓存，缓存命中价约为输入价的 1/10；Batch API 为标准价的 60%。",
       "icon": "Kimi",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.moonshot.cn/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://platform.moonshot.cn/docs/api/chat",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI SDK 可直接复用；重复请求前缀会自动启用上下文缓存。"
     },
     {
       "id": "minimax",
@@ -79,7 +140,21 @@
       "keyHint": "eyJ...",
       "note": "按输入长度分档计费，M3 系列当前为永久五折价；优先服务（service_tier=priority）按标准价 1.5 倍计费。",
       "icon": "MiniMax",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.minimax.cn/v1",
+      "anthropicBase": "https://api.minimax.cn/anthropic",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://platform.minimax.cn/docs/guides/text-generation",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI 与 Anthropic 双协议；思考深度参数名不同，Anthropic 为 output_config.effort。"
     },
     {
       "id": "hunyuan",
@@ -92,7 +167,18 @@
       "keyHint": "SecretId:SecretKey",
       "note": "按刊例价（每百万 tokens）后付费日结，首次开通赠送 100 万 tokens 免费额度；新模型能力已逐步迁移至 TokenHub。",
       "icon": "Hunyuan",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.hunyuan.cloud.tencent.com/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（TokenHub API Key，非 CAM 密钥）",
+      "docsUrl": "https://cloud.tencent.com/document/buy-guide/267/111007",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "兼容接口使用 TokenHub 的 sk- 密钥，不是腾讯云 CAM SecretId/SecretKey；原平台能力正逐步迁移至 TokenHub。"
     },
     {
       "id": "doubao",
@@ -105,7 +191,19 @@
       "keyHint": "...",
       "note": "按在线推理（常规）价计费；低延迟 / 低优推理单价约为常规的 50%，缓存存储另计 0.017 元/M token/小时。",
       "icon": "ByteDance",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://ark.cn-beijing.volces.com/api/v3",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://www.volcengine.com/docs/82379/1330626",
+      "sdk": [
+        "openai",
+        "volcengine"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "北京地域基址，其他地域域名不同；调用前需在方舟控制台开通对应模型。"
     },
     {
       "id": "baidu",
@@ -118,7 +216,18 @@
       "keyHint": "bce-v3/...",
       "note": "官方按元/千 tokens 公示，此处统一折算为元/百万 tokens；高峰时段 8:00–22:00，空闲时段 22:00–次日 8:00。",
       "icon": "Baidu",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://qianfan.baidubce.com/v2",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（bce-v3 Token）",
+      "docsUrl": "https://cloud.baidu.com/doc/qianfan/s/Hmh4suq26",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI 兼容 V2 基址；鉴权使用 bce-v3 Bearer Token，Token Plan 套餐另有独立基址。"
     },
     {
       "id": "stepfun",
@@ -131,7 +240,18 @@
       "keyHint": "...",
       "note": "定价单位为元/百万 tokens，缓存命中价约为输入价的 1/10。",
       "icon": "Stepfun",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.stepfun.com/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://platform.stepfun.com/docs/zh/quickstart/overview",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "国内站基址；海外站为 https://api.stepfun.ai/v1，两个站点 Key 不通用。"
     },
     {
       "id": "xfyun",
@@ -144,7 +264,18 @@
       "keyHint": "APIKey:APISecret",
       "note": "页面价格含限时折扣，以官网实时公示为准；4B 与 1.7B 端侧模型限时免费。",
       "icon": "Spark",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://tokens.xf-yun.com/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（APIPassword / AI Key）",
+      "docsUrl": "https://www.xfyun.cn/doc/spark/MaaS-Chat.html",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "星辰 MaaS 新基址；旧版 Spark 模型仍用 https://spark-api-open.xf-yun.com/v1，model 大小写敏感。"
     },
     {
       "id": "tokenhub",
@@ -157,7 +288,21 @@
       "keyHint": "Bearer Token",
       "note": "腾讯云大模型服务平台，一个 OpenAI 兼容端点调用多家模型；广州地域按量后付费，DeepSeek 分峰谷时段。",
       "icon": "TencentCloud",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://tokenhub.tencentmaas.com/v1",
+      "anthropicBase": "https://tokenhub.tencentmaas.com/v1",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "OpenAI 用 Bearer；Anthropic 用 x-api-key",
+      "docsUrl": "https://cloud.tencent.com/document/product/1823/130079",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "广州站点基址，新加坡站点为 https://tokenhub-intl.tencentmaas.com/v1；两站 Key 不互通。"
     },
     {
       "id": "jdcloud",
@@ -169,7 +314,22 @@
       "apiKeysUrl": "https://console.jdcloud.com/",
       "keyHint": "AccessKey",
       "note": "京东云 JoyBuilder 模型开发平台 2.0，一个 Key 调用原厂与自研模型；官方价按元/千 token 公示，此处统一折算。",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://modelservice.jdcloud.com/v1",
+      "anthropicBase": "https://modelservice.jdcloud.com/anthropic/v1",
+      "messagesPath": "/messages",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://docs.jdcloud.com/cn/joymaas/guide",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "按量 Key 与 Token Plan Key 不通用；模型需在控制台开通后才可调用。"
     },
     {
       "id": "huaweicloud",
@@ -182,7 +342,18 @@
       "keyHint": "API Key",
       "note": "华为云 ModelArts Studio 模型即服务平台，预置模型按 token 后付费，部分模型支持前缀缓存。",
       "icon": "HuaweiCloud",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.modelarts-maas.com/openai/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://support.huaweicloud.com/model-call-maas/model-call-021.html",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "兼容接口当前仅支持西南-贵阳一区域；标准协议基址为 https://api.modelarts-maas.com/v2。"
     },
     {
       "id": "baichuan",
@@ -195,7 +366,18 @@
       "keyHint": "sk-...",
       "note": "百川智能官方开放平台，医疗增强模型会自动触发医疗搜索并按次单独计费（未并入 token 价格）。",
       "icon": "Baichuan",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.baichuan-ai.com/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://platform.baichuan-ai.com/docs",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "兼容 OpenAI 的 /v1/chat/completions；排查调用失败时请附带响应头 X-BC-Request-Id。"
     },
     {
       "id": "lingyiwanwu",
@@ -208,7 +390,18 @@
       "keyHint": "sk-...",
       "note": "零一万物官方 API，价格页按「元/百万 tokens」统一单价公示，输入输出合并计费。",
       "icon": "Yi",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.lingyiwanwu.com/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://platform.lingyiwanwu.com/docs/api-reference",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "兼容 OpenAI Python SDK；模型 ID 以控制台模型列表为准。"
     },
     {
       "id": "sensenova",
@@ -221,7 +414,19 @@
       "keyHint": "sk-...",
       "note": "商汤大装置 SenseNova 官方计费，按元/千 tokens 公示并折算为元/百万 tokens。",
       "icon": "SenseNova",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://token.sensenova.cn/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Bearer（sk- Key）；官方 SDK 用 AK/SK",
+      "docsUrl": "https://platform.sensenova.cn/en/docs",
+      "sdk": [
+        "openai",
+        "sensenova"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "Token Plan 基址；旧兼容模式基址为 https://api.sensenova.cn/compatible-mode/v2。"
     },
     {
       "id": "ppio",
@@ -234,7 +439,19 @@
       "keyHint": "sk-...",
       "note": "PPIO 派欧云模型 API，聚合开源模型按 ￥/百万 tokens 计费，缓存写入单独计价。",
       "icon": "PPIO",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.ppio.com/openai",
+      "chatPath": "/v1/chat/completions",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://ppio.com/docs/model/llm",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "基址不含 /v1，完整请求为基址加 /v1/chat/completions。"
     },
     {
       "id": "mimo",
@@ -247,7 +464,21 @@
       "keyHint": "sk-...",
       "note": "小米 MiMo 开放平台按量计费，实时推理与批量推理（五折）分档，联网搜索按次另计。",
       "icon": "XiaomiMiMo",
-      "badge": "官方直营"
+      "badge": "官方直营",
+      "apiBase": "https://api.xiaomimimo.com/v1",
+      "anthropicBase": "https://api.xiaomimimo.com/anthropic",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "api-key 或 Authorization: Bearer",
+      "docsUrl": "https://platform.xiaomimimo.com/docs/quick-start/first-api-call",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "按量 Key 以 sk- 开头；Token Plan 需改用 token-plan-cn 专属基址。"
     },
     {
       "id": "qiniu",
@@ -260,7 +491,21 @@
       "keyHint": "sk-...",
       "note": "聚合平台，一个 Key 调用多家原厂模型；价格按元/千 tokens 公示，此处统一折算为元/百万 tokens；每日 18:00–次日 08:00 为闲时时段，缓存输入单独计价。",
       "icon": "Qiniu",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.qnaigc.com/v1",
+      "anthropicBase": "https://api.qnaigc.com",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://developer.qiniu.com/aitokenapi/api/13379/real-time-ai-interface-api",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI 基址已含 /v1；Anthropic Messages 基址为 https://api.qnaigc.com。"
     },
     {
       "id": "ucloud",
@@ -273,7 +518,18 @@
       "keyHint": "sk-...",
       "note": "优刻得旗下优云智算 ModelVerse 模型服务平台，按量后付费；价格按元/百万 tokens 公示，生图 / 视频 / 语音模型按次或按时长计费，未并入。",
       "icon": "UCloud",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.modelverse.cn/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://astraflow.ucloud.cn/docs/modelverse/quick-start",
+      "sdk": [
+        "openai"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "国内站基址；海外节点的接入域名见控制台说明。"
     },
     {
       "id": "scnet",
@@ -286,7 +542,21 @@
       "keyHint": "API Key",
       "note": "国家级算力平台，模型调用按量计费，价格按元/百万 tokens 公示；页面标注为原价，部分模型限时优惠，以平台公告为准。",
       "icon": "SCNet",
-      "badge": "聚合平台"
+      "badge": "聚合平台",
+      "apiBase": "https://api.scnet.cn/api/llm/v1",
+      "anthropicBase": "https://api.scnet.cn/api/llm/anthropic",
+      "compat": [
+        "openai",
+        "anthropic"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://scnet.cn/ac/openapi/doc/2.0/moduleapi/tutorial/quickstart.html",
+      "sdk": [
+        "openai",
+        "anthropic"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "OpenAI 基址中的 /v1 表示接口版本，不代表模型版本。"
     },
     {
       "id": "openrouter",
@@ -298,9 +568,21 @@
       "apiKeysUrl": "https://openrouter.ai/keys",
       "keyHint": "sk-or-...",
       "note": "海外模型聚合平台，一个 Key 可调用多家原厂模型；官方按美元/token 刊例计价，此处按固定汇率 1 USD = 7.2 CNY 折算。",
-    "icon": "OpenRouter",
-    "badge": "聚合平台",
-    "region": "overseas"
+      "icon": "OpenRouter",
+      "badge": "聚合平台",
+      "region": "overseas",
+      "apiBase": "https://openrouter.ai/api/v1",
+      "compat": [
+        "openai"
+      ],
+      "authScheme": "Authorization: Bearer（API Key）",
+      "docsUrl": "https://openrouter.ai/docs/quickstart",
+      "sdk": [
+        "openai",
+        "openrouter"
+      ],
+      "apiVerifiedAt": "2026-12-06",
+      "apiBaseNote": "模型 ID 需带发布方前缀，如 openai/gpt-4o；可选 HTTP-Referer 头用于榜单归属。"
     }
   ],
   "models": [
