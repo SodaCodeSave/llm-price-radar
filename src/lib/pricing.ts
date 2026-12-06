@@ -355,13 +355,13 @@ const KEY_NOISE = [
 export function canonicalKey(view: ModelView): string {
   const candidates = [view.name, view.modelId.split('/').pop() ?? ''];
   for (const candidate of candidates) {
-    const key = normalizeKey(candidate);
+    const key = normalizeModelKey(candidate);
     if (key) return key;
   }
   return `id:${view.id}`;
 }
 
-function normalizeKey(raw: string): string {
+export function normalizeModelKey(raw: string): string {
   let key = raw.toLowerCase();
   if (!key.trim()) return '';
   key = key.split('/').pop() ?? key;

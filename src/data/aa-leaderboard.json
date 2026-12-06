@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "source": "Artificial Analysis 排行榜（页面快照）",
   "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
-  "fetchedAt": "2026-12-05T05:58:35.481Z",
+  "fetchedAt": "2026-12-06T09:19:32.334Z",
+  "scoresUpdatedAt": "2026-12-06T09:19:32.334Z",
   "models": [
     {
       "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
@@ -17,11 +18,21 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.7,
+      "latencyFirstToken": 218.89,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 66.7667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.7428,
+        "critpt": 0.3543,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
@@ -36,11 +47,13 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.4,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 38.4,
+      "latencyFirstToken": 205.74,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 50,
+      "benchmarks": null
     },
     {
       "id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -55,11 +68,21 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.8,
+      "latencyFirstToken": 61.19,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 64.7667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.6886,
+        "critpt": 0.3571,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
@@ -74,11 +97,21 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.4,
+      "latencyFirstToken": 27.39,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 64.0333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.6617,
+        "critpt": 0.3286,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "592572d5-f789-4106-abbc-fadf2206d10b",
@@ -93,11 +126,13 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.4,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 37.4,
+      "latencyFirstToken": 60.88,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 48.2667,
+      "benchmarks": null
     },
     {
       "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -112,11 +147,13 @@
       "price1mInput": 3,
       "price1mOutput": 15,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 88.9,
+      "latencyFirstToken": 64.28,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 54.7667,
+      "benchmarks": null
     },
     {
       "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -131,11 +168,13 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.4,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 36.5,
+      "latencyFirstToken": 23.88,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 46.7667,
+      "benchmarks": null
     },
     {
       "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
@@ -150,11 +189,13 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 55.5,
+      "latencyFirstToken": 84.21,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 53.5,
+      "benchmarks": null
     },
     {
       "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -169,11 +210,13 @@
       "price1mInput": 3,
       "price1mOutput": 15,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 99.8,
+      "latencyFirstToken": 32.75,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 53.7667,
+      "benchmarks": null
     },
     {
       "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
@@ -188,11 +231,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 116.2,
+      "latencyFirstToken": 337.27,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 48.1333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.6135,
+        "critpt": 0.3171,
+        "artificial-analysis-long-context-reasoning": 0.8467
+      }
     },
     {
       "id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -207,11 +260,13 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 58.5,
+      "latencyFirstToken": 32.38,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 46.7667,
+      "benchmarks": null
     },
     {
       "id": "df5bf99d-d228-4715-b41b-19ca86118777",
@@ -226,11 +281,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 111.8,
+      "latencyFirstToken": 73.78,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 43.1333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5751,
+        "critpt": 0.3171,
+        "artificial-analysis-long-context-reasoning": 0.8467
+      }
     },
     {
       "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -245,11 +310,13 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 57.8,
+      "latencyFirstToken": 120.9,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 40.3667,
+      "benchmarks": null
     },
     {
       "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
@@ -264,11 +331,13 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.4,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 38.9,
+      "latencyFirstToken": 4.59,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 44.7667,
+      "benchmarks": null
     },
     {
       "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
@@ -283,11 +352,21 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 108.4,
+      "latencyFirstToken": 10.22,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 63.5,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.6191,
+        "critpt": 0.3086,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
@@ -302,11 +381,13 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 56.8,
+      "latencyFirstToken": 54.38,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 38.6,
+      "benchmarks": null
     },
     {
       "id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
@@ -321,11 +402,13 @@
       "price1mInput": 3,
       "price1mOutput": 15,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 101.3,
+      "latencyFirstToken": 24.18,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 51.1,
+      "benchmarks": null
     },
     {
       "id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
@@ -340,11 +423,13 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 56,
+      "latencyFirstToken": 15.17,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 38.3,
+      "benchmarks": null
     },
     {
       "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
@@ -359,11 +444,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 142.4,
+      "latencyFirstToken": 242.96,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 30.4667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5496,
+        "critpt": 0.3143,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
@@ -378,11 +473,13 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 53.7,
+      "latencyFirstToken": 10.31,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 39.2,
+      "benchmarks": null
     },
     {
       "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
@@ -397,11 +494,13 @@
       "price1mInput": 1.5,
       "price1mOutput": 7.5,
       "cacheHitPrice": 0.075,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 164.5,
+      "latencyFirstToken": 43.29,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 46.2667,
+      "benchmarks": null
     },
     {
       "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
@@ -416,11 +515,21 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.7,
+      "latencyFirstToken": 7.73,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 62.9333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5973,
+        "critpt": 0.2943,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
@@ -435,11 +544,13 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 56.7,
+      "latencyFirstToken": 4.16,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 34.2,
+      "benchmarks": null
     },
     {
       "id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
@@ -454,11 +565,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.6,
+      "latencyFirstToken": 23.77,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 42.3667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5556,
+        "critpt": 0.3086,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
@@ -473,11 +594,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 54.5,
+      "latencyFirstToken": 232.26,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 29.5667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4625,
+        "critpt": 0.28,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
@@ -492,11 +623,13 @@
       "price1mInput": 1.5,
       "price1mOutput": 7.5,
       "cacheHitPrice": 0.075,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 160.3,
+      "latencyFirstToken": 16.84,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 43.6667,
+      "benchmarks": null
     },
     {
       "id": "d366dfa1-d940-4788-aa73-d298c45699b3",
@@ -511,11 +644,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 75.3,
+      "latencyFirstToken": 42.88,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 46.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5709,
+        "critpt": 0.2714,
+        "artificial-analysis-long-context-reasoning": 0.7967
+      }
     },
     {
       "id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
@@ -530,11 +673,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 138.9,
+      "latencyFirstToken": 28.39,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 20.6,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5,
+        "critpt": 0.3114,
+        "artificial-analysis-long-context-reasoning": 0.7967
+      }
     },
     {
       "id": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
@@ -553,7 +706,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 30.6,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5361,
+        "critpt": 0.3286,
+        "artificial-analysis-long-context-reasoning": 0.8367
+      }
     },
     {
       "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -568,11 +731,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 111.3,
+      "latencyFirstToken": 16.04,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 39.7667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5473,
+        "critpt": 0.2771,
+        "artificial-analysis-long-context-reasoning": 0.8433
+      }
     },
     {
       "id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
@@ -587,11 +760,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 68,
+      "latencyFirstToken": 10.45,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 41.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4991,
+        "critpt": 0.2314,
+        "artificial-analysis-long-context-reasoning": 0.7833
+      }
     },
     {
       "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
@@ -606,11 +789,13 @@
       "price1mInput": 0.8,
       "price1mOutput": 3.1,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 149.7,
+      "latencyFirstToken": 1.11,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 2740
+      "parameters": 2740,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
@@ -625,11 +810,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 31.2,
+      "latencyFirstToken": 4.47,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 2800
+      "parameters": 2800,
+      "omniscience": 29.8667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5246,
+        "critpt": 0.2457,
+        "artificial-analysis-long-context-reasoning": 0.8633
+      }
     },
     {
       "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
@@ -644,11 +839,13 @@
       "price1mInput": 8,
       "price1mOutput": 40,
       "cacheHitPrice": 0.4,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 35.9,
+      "latencyFirstToken": 3.2,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 38.6667,
+      "benchmarks": null
     },
     {
       "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
@@ -663,11 +860,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 54.7,
+      "latencyFirstToken": 43.12,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 28.9333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4374,
+        "critpt": 0.2657,
+        "artificial-analysis-long-context-reasoning": 0.8167
+      }
     },
     {
       "id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
@@ -682,11 +889,13 @@
       "price1mInput": 3,
       "price1mOutput": 15,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 95.7,
+      "latencyFirstToken": 17.52,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 48.5,
+      "benchmarks": null
     },
     {
       "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
@@ -701,11 +910,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 83.8,
+      "latencyFirstToken": 28.06,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 25.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.5009,
+        "critpt": 0.2829,
+        "artificial-analysis-long-context-reasoning": 0.8067
+      }
     },
     {
       "id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
@@ -720,11 +939,13 @@
       "price1mInput": 1.5,
       "price1mOutput": 4.5,
       "cacheHitPrice": 0.075,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 93,
+      "latencyFirstToken": 3.46,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 27.7,
+      "benchmarks": null
     },
     {
       "id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -739,11 +960,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 52.3,
+      "latencyFirstToken": 14.83,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 27.7667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4328,
+        "critpt": 0.2571,
+        "artificial-analysis-long-context-reasoning": 0.8233
+      }
     },
     {
       "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
@@ -758,11 +989,13 @@
       "price1mInput": 1.4,
       "price1mOutput": 4.4,
       "cacheHitPrice": 0.26,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 100.9,
+      "latencyFirstToken": 2.34,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 17.2,
+      "benchmarks": null
     },
     {
       "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -777,11 +1010,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 138.2,
+      "latencyFirstToken": 9.04,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 18.7333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4583,
+        "critpt": 0.2457,
+        "artificial-analysis-long-context-reasoning": 0.78
+      }
     },
     {
       "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
@@ -796,11 +1039,13 @@
       "price1mInput": 1.5,
       "price1mOutput": 7.5,
       "cacheHitPrice": 0.075,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 167.8,
+      "latencyFirstToken": 11.89,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 41.9,
+      "benchmarks": null
     },
     {
       "id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -815,11 +1060,13 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 55.2,
+      "latencyFirstToken": 2.1,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 24.7667,
+      "benchmarks": null
     },
     {
       "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
@@ -834,11 +1081,13 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 81.9,
+      "latencyFirstToken": 14.24,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 24.5,
+      "benchmarks": null
     },
     {
       "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
@@ -853,11 +1102,13 @@
       "price1mInput": 1,
       "price1mOutput": 2.7,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 117.4,
+      "latencyFirstToken": 1.98,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 600
+      "parameters": 600,
+      "omniscience": 32.1333,
+      "benchmarks": null
     },
     {
       "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -872,11 +1123,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 56.9,
+      "latencyFirstToken": 5.9,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 26.6,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4022,
+        "critpt": 0.2143,
+        "artificial-analysis-long-context-reasoning": 0.8067
+      }
     },
     {
       "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
@@ -891,11 +1152,13 @@
       "price1mInput": 1,
       "price1mOutput": 3,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 325.8,
+      "latencyFirstToken": 16.45,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1100
+      "parameters": 1100,
+      "omniscience": 19.0667,
+      "benchmarks": null
     },
     {
       "id": "7d064a11-6e78-4030-b535-cdf940615041",
@@ -910,11 +1173,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 254.3,
+      "latencyFirstToken": 182.01,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 12.3,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4439,
+        "critpt": 0.1886,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "dbf63365-127f-41ee-9e51-81173adb3502",
@@ -929,11 +1202,13 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.004,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 333.6,
+      "latencyFirstToken": 7.35,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 7.3667,
+      "benchmarks": null
     },
     {
       "id": "59627802-1546-422c-9a65-65b61c022d36",
@@ -948,11 +1223,21 @@
       "price1mInput": 2,
       "price1mOutput": 6,
       "cacheHitPrice": 0.5,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 82.7,
+      "latencyFirstToken": 52.94,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 31.2333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4314,
+        "critpt": 0.1771,
+        "artificial-analysis-long-context-reasoning": 0.7667
+      }
     },
     {
       "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -967,11 +1252,21 @@
       "price1mInput": 2,
       "price1mOutput": 6,
       "cacheHitPrice": 0.5,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 84.3,
+      "latencyFirstToken": 36.44,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 30,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4231,
+        "critpt": 0.18,
+        "artificial-analysis-long-context-reasoning": 0.77
+      }
     },
     {
       "id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
@@ -986,11 +1281,21 @@
       "price1mInput": 4,
       "price1mOutput": 20,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 109.6,
+      "latencyFirstToken": 5.18,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 39.0333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4833,
+        "critpt": 0.1771,
+        "artificial-analysis-long-context-reasoning": 0.8067
+      }
     },
     {
       "id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
@@ -1005,11 +1310,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 235.6,
+      "latencyFirstToken": 46.77,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 7.8333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4268,
+        "critpt": 0.2257,
+        "artificial-analysis-long-context-reasoning": 0.7833
+      }
     },
     {
       "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -1024,11 +1339,13 @@
       "price1mInput": 0.83,
       "price1mOutput": 2.5,
       "cacheHitPrice": 0.042,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 95.9,
+      "latencyFirstToken": 2.67,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 774
+      "parameters": 774,
+      "omniscience": 5.4,
+      "benchmarks": null
     },
     {
       "id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
@@ -1043,11 +1360,34 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.004,
+      "outputSpeed": 332,
+      "latencyFirstToken": 5.12,
+      "isReasoning": true,
+      "openWeights": false,
+      "parameters": null,
+      "omniscience": 7.7333,
+      "benchmarks": null
+    },
+    {
+      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+      "name": "Ling 3.2 Flash",
+      "shortName": "Ling 3.2 Flash",
+      "creator": "InclusionAI",
+      "slug": "ling-3-2-flash",
+      "intelligenceIndex": 32.7,
+      "codingIndex": null,
+      "mathIndex": null,
+      "contextWindow": 1048576,
+      "price1mInput": null,
+      "price1mOutput": null,
+      "cacheHitPrice": null,
       "outputSpeed": null,
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": 560,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
@@ -1062,11 +1402,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.006,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 184.2,
+      "latencyFirstToken": 0.86,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 552
+      "parameters": 552,
+      "omniscience": 0.9,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4333,
+        "critpt": 0.24,
+        "artificial-analysis-long-context-reasoning": 0.8267
+      }
     },
     {
       "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -1081,11 +1431,13 @@
       "price1mInput": 0.28,
       "price1mOutput": 1.13,
       "cacheHitPrice": 0.028,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 162.9,
+      "latencyFirstToken": 7.1,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 280
+      "parameters": 280,
+      "omniscience": 5.8,
+      "benchmarks": null
     },
     {
       "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
@@ -1100,11 +1452,21 @@
       "price1mInput": 2,
       "price1mOutput": 6,
       "cacheHitPrice": 0.5,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 84.3,
+      "latencyFirstToken": 9.24,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 27.4,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3916,
+        "critpt": 0.1343,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
@@ -1119,11 +1481,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 135.6,
+      "latencyFirstToken": 4.06,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 18.6333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3981,
+        "critpt": 0.1686,
+        "artificial-analysis-long-context-reasoning": 0.7633
+      }
     },
     {
       "id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
@@ -1138,11 +1510,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 1,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 114.1,
+      "latencyFirstToken": 1.02,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 594
+      "parameters": 594,
+      "omniscience": 16.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4411,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
@@ -1157,11 +1539,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 57,
+      "latencyFirstToken": 2.55,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -4.9667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2113,
+        "critpt": 0.0486,
+        "artificial-analysis-long-context-reasoning": 0.6767
+      }
     },
     {
       "id": "20829974-af06-497e-9f42-77fb958d43b9",
@@ -1176,11 +1568,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 224.8,
+      "latencyFirstToken": 18.79,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 5.3,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3726,
+        "critpt": 0.1857,
+        "artificial-analysis-long-context-reasoning": 0.7733
+      }
     },
     {
       "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -1195,11 +1597,21 @@
       "price1mInput": 0.43,
       "price1mOutput": 0.87,
       "cacheHitPrice": 0.004,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 55.9,
+      "latencyFirstToken": 3.61,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1020
+      "parameters": 1020,
+      "omniscience": -4.4667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4935,
+        "critpt": 0.2657,
+        "artificial-analysis-long-context-reasoning": 0.8633
+      }
     },
     {
       "id": "539ed227-38f4-4bea-a015-117057c14b18",
@@ -1218,7 +1630,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 560
+      "parameters": 560,
+      "omniscience": -0.1333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4347,
+        "critpt": 0.26,
+        "artificial-analysis-long-context-reasoning": 0.8233
+      }
     },
     {
       "id": "c955b262-a17f-4f1a-b097-6860b866295b",
@@ -1233,11 +1655,21 @@
       "price1mInput": 1,
       "price1mOutput": 5,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 54.8,
+      "latencyFirstToken": 3.41,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 22.9333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3582,
+        "critpt": 0.1514,
+        "artificial-analysis-long-context-reasoning": 0.81
+      }
     },
     {
       "id": "d49c8680-e29b-400e-9511-824f7ddebe07",
@@ -1252,11 +1684,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.6,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 132.1,
+      "latencyFirstToken": 1.49,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 428
+      "parameters": 428,
+      "omniscience": -6.4,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4796,
+        "critpt": 0.2229,
+        "artificial-analysis-long-context-reasoning": 0.7967
+      }
     },
     {
       "id": "c3b66080-fdcb-48e4-8ade-6baf77921c7c",
@@ -1271,11 +1713,13 @@
       "price1mInput": 0.3,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.006,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 188.9,
+      "latencyFirstToken": 1,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 552
+      "parameters": 552,
+      "omniscience": 1.5333,
+      "benchmarks": null
     },
     {
       "id": "9ac3908c-9eb2-44db-8c01-3ec7da6fc2ae",
@@ -1290,11 +1734,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.47,
       "cacheHitPrice": 0.016,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 92.1,
+      "latencyFirstToken": 2.84,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 176
+      "parameters": 176,
+      "omniscience": -12.2333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9232,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3804,
+        "critpt": 0.1114,
+        "artificial-analysis-long-context-reasoning": 0.7967
+      }
     },
     {
       "id": "5ca91b0e-0e47-4793-ace9-2ca763106e62",
@@ -1313,7 +1767,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 284
+      "parameters": 284,
+      "omniscience": -9.9333,
+      "benchmarks": null
     },
     {
       "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
@@ -1328,11 +1784,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 148.8,
+      "latencyFirstToken": 50.64,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -8.2667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3851,
+        "critpt": 0.1943,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
@@ -1347,11 +1813,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 55.9,
+      "latencyFirstToken": 2.01,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 320
+      "parameters": 320,
+      "omniscience": 0.6667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9121,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3985,
+        "critpt": 0.1543,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -1366,11 +1842,13 @@
       "price1mInput": 1.5,
       "price1mOutput": 7.5,
       "cacheHitPrice": 0.075,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 151.2,
+      "latencyFirstToken": 5.99,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 36.1,
+      "benchmarks": null
     },
     {
       "id": "127de816-57d3-4037-8484-480a613cd413",
@@ -1385,11 +1863,21 @@
       "price1mInput": 0.14,
       "price1mOutput": 0.28,
       "cacheHitPrice": 0.003,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 35.6,
+      "latencyFirstToken": 4.1,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 309
+      "parameters": 309,
+      "omniscience": -10.8333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3508,
+        "critpt": 0.12,
+        "artificial-analysis-long-context-reasoning": 0.7433
+      }
     },
     {
       "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
@@ -1404,11 +1892,21 @@
       "price1mInput": 0.7,
       "price1mOutput": 2.1,
       "cacheHitPrice": 0.07,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 102.9,
+      "latencyFirstToken": 3.82,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1050
+      "parameters": 1050,
+      "omniscience": 5.1333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": null,
+        "critpt": 0.1,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
@@ -1423,11 +1921,21 @@
       "price1mInput": 2,
       "price1mOutput": 10,
       "cacheHitPrice": 0.1,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 139,
+      "latencyFirstToken": 2.07,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 20.2667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3624,
+        "critpt": 0.1143,
+        "artificial-analysis-long-context-reasoning": 0.76
+      }
     },
     {
       "id": "3661c8fb-caf7-4118-aa18-65b84fea8e44",
@@ -1442,11 +1950,21 @@
       "price1mInput": 1.25,
       "price1mOutput": 4.25,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 208.5,
+      "latencyFirstToken": 1.19,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 816
+      "parameters": 816,
+      "omniscience": 25.8,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8899,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4388,
+        "critpt": 0.1486,
+        "artificial-analysis-long-context-reasoning": 0.7833
+      }
     },
     {
       "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
@@ -1461,11 +1979,13 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.36,
       "cacheHitPrice": 0.003,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 230.1,
+      "latencyFirstToken": 2.69,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 35
+      "parameters": 35,
+      "omniscience": 2.3667,
+      "benchmarks": null
     },
     {
       "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
@@ -1480,11 +2000,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 216.9,
+      "latencyFirstToken": 8.98,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 4.1667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3378,
+        "critpt": 0.1286,
+        "artificial-analysis-long-context-reasoning": 0.7733
+      }
     },
     {
       "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -1499,11 +2029,13 @@
       "price1mInput": 0.07,
       "price1mOutput": 0.28,
       "cacheHitPrice": 0.003,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 154.3,
+      "latencyFirstToken": 4.09,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 220
+      "parameters": 220,
+      "omniscience": -24.6667,
+      "benchmarks": null
     },
     {
       "id": "d4dd600d-0d8e-4d6e-ad18-0cb8f7d6c4d0",
@@ -1518,11 +2050,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.3,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 159.3,
+      "latencyFirstToken": 3.3,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -11.2333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3716,
+        "critpt": 0.1514,
+        "artificial-analysis-long-context-reasoning": 0.8467
+      }
     },
     {
       "id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -1537,11 +2079,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 141.9,
+      "latencyFirstToken": 12.45,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -12.9667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3434,
+        "critpt": 0.1743,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "f232d373-e666-488c-b0f2-39ef90321f64",
@@ -1560,7 +2112,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 124
+      "parameters": 124,
+      "omniscience": -13.4,
+      "benchmarks": null
     },
     {
       "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
@@ -1575,11 +2129,13 @@
       "price1mInput": 0.11,
       "price1mOutput": 0.33,
       "cacheHitPrice": 0.006,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 127,
+      "latencyFirstToken": 4.05,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 358
+      "parameters": 358,
+      "omniscience": -28.9667,
+      "benchmarks": null
     },
     {
       "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -1594,11 +2150,21 @@
       "price1mInput": 0.7,
       "price1mOutput": 2.1,
       "cacheHitPrice": 0.07,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 100.4,
+      "latencyFirstToken": 4.91,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1050
+      "parameters": 1050,
+      "omniscience": 3.2667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": null,
+        "critpt": 0.1114,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "83173329-c09a-41f1-a028-a282a5f908d7",
@@ -1613,11 +2179,21 @@
       "price1mInput": 1.32,
       "price1mOutput": 3.96,
       "cacheHitPrice": 0.044,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 85.4,
+      "latencyFirstToken": 2.1,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1600
+      "parameters": 1600,
+      "omniscience": -6.3667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9283,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4101,
+        "critpt": 0.18,
+        "artificial-analysis-long-context-reasoning": 0.8033
+      }
     },
     {
       "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
@@ -1632,11 +2208,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 137.9,
+      "latencyFirstToken": 7.76,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -12.8,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3295,
+        "critpt": 0.1543,
+        "artificial-analysis-long-context-reasoning": 0.7933
+      }
     },
     {
       "id": "e94c7595-a320-4c88-8f07-d9fd50fc4595",
@@ -1651,11 +2237,21 @@
       "price1mInput": 1.32,
       "price1mOutput": 3.96,
       "cacheHitPrice": 0.044,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 84.7,
+      "latencyFirstToken": 1.8,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1600
+      "parameters": 1600,
+      "omniscience": -6.5,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4147,
+        "critpt": 0.1857,
+        "artificial-analysis-long-context-reasoning": 0.7933
+      }
     },
     {
       "id": "4cef9716-27a3-4ac3-9620-cd75135d7bbf",
@@ -1674,7 +2270,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 33
+      "parameters": 33,
+      "omniscience": -4.4,
+      "benchmarks": null
     },
     {
       "id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -1689,11 +2287,13 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 171.5,
+      "latencyFirstToken": 1.98,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 26
+      "parameters": 26,
+      "omniscience": -8.5667,
+      "benchmarks": null
     },
     {
       "id": "b268d7c1-5a0b-41c1-9590-1d89e66cf156",
@@ -1712,7 +2312,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 236
+      "parameters": 236,
+      "omniscience": 1.9667,
+      "benchmarks": null
     },
     {
       "id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
@@ -1727,11 +2329,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 216.4,
+      "latencyFirstToken": 7.07,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 2.1667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2702,
+        "critpt": 0.0914,
+        "artificial-analysis-long-context-reasoning": 0.72
+      }
     },
     {
       "id": "36667da0-9222-4967-adbb-f7efa15ad213",
@@ -1746,11 +2358,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 132.7,
+      "latencyFirstToken": 4.33,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -13.5667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2827,
+        "critpt": 0.1057,
+        "artificial-analysis-long-context-reasoning": 0.7833
+      }
     },
     {
       "id": "5720fd2f-873a-4765-8640-a153b38bd64d",
@@ -1765,11 +2387,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.006,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 184.4,
+      "latencyFirstToken": 0.85,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 552
+      "parameters": 552,
+      "omniscience": 2.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1154,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.5733
+      }
     },
     {
       "id": "bb3d7e75-8e22-4082-b9d6-1db0803e042f",
@@ -1784,11 +2416,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 304.4,
+      "latencyFirstToken": 3.6,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 375
+      "parameters": 375,
+      "omniscience": -5,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8727,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3197,
+        "critpt": 0.0457,
+        "artificial-analysis-long-context-reasoning": 0.8
+      }
     },
     {
       "id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -1803,11 +2445,21 @@
       "price1mInput": 0.4,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.04,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 343.9,
+      "latencyFirstToken": 0.69,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 501
+      "parameters": 501,
+      "omniscience": 2.3333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3466,
+        "critpt": 0.1314,
+        "artificial-analysis-long-context-reasoning": 0.78
+      }
     },
     {
       "id": "15c4cbd7-b9aa-42c8-9ce5-5abbde0e6963",
@@ -1822,11 +2474,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.06,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 108.5,
+      "latencyFirstToken": 2.52,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 1.3667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8909,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2984,
+        "critpt": 0.0629,
+        "artificial-analysis-long-context-reasoning": 0.7067
+      }
     },
     {
       "id": "9034b7fc-11d6-433e-9b71-ec8520c487dd",
@@ -1845,7 +2507,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 32
+      "parameters": 32,
+      "omniscience": -11.5333,
+      "benchmarks": null
     },
     {
       "id": "53b9e276-e360-4a39-9076-1a19d72c25fe",
@@ -1864,7 +2528,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 36
+      "parameters": 36,
+      "omniscience": -11.2,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8222,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2345,
+        "critpt": 0.0229,
+        "artificial-analysis-long-context-reasoning": 0.7167
+      }
     },
     {
       "id": "08242385-ee91-4de6-be7f-271a6d9780ce",
@@ -1879,11 +2553,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 3,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 137.6,
+      "latencyFirstToken": 1.97,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -27.8667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8636,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3406,
+        "critpt": 0.0457,
+        "artificial-analysis-long-context-reasoning": 0.7933
+      }
     },
     {
       "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -1898,11 +2582,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.04,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 316.2,
+      "latencyFirstToken": 0.9,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 120
+      "parameters": 120,
+      "omniscience": -2.8667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3072,
+        "critpt": 0.1057,
+        "artificial-analysis-long-context-reasoning": 0.69
+      }
     },
     {
       "id": "d4f5b250-be37-4801-85e6-32fda4179337",
@@ -1917,11 +2611,21 @@
       "price1mInput": 1.32,
       "price1mOutput": 3.96,
       "cacheHitPrice": 0.044,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 84.5,
+      "latencyFirstToken": 1.79,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1600
+      "parameters": 1600,
+      "omniscience": -19.0667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1057,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5067
+      }
     },
     {
       "id": "0de09623-2b1a-4c8d-86ef-7f5245d4e24b",
@@ -1936,11 +2640,21 @@
       "price1mInput": 1,
       "price1mOutput": 4.05,
       "cacheHitPrice": 0.17,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 93.1,
+      "latencyFirstToken": 1.63,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 975
+      "parameters": 975,
+      "omniscience": -1.5,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8717,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3188,
+        "critpt": 0.0543,
+        "artificial-analysis-long-context-reasoning": 0.7733
+      }
     },
     {
       "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
@@ -1955,11 +2669,21 @@
       "price1mInput": 0.55,
       "price1mOutput": 2.3,
       "cacheHitPrice": 0.11,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 183.5,
+      "latencyFirstToken": 1.09,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 550
+      "parameters": 550,
+      "omniscience": 3.4333,
+      "benchmarks": {
+        "terminalbench-hard": 0.3636,
+        "gpqa-diamond": 0.8667,
+        "tau2-bench": 0.8333,
+        "ifbench": 0.8136,
+        "humanitys-last-exam": 0.2841,
+        "critpt": 0.0314,
+        "artificial-analysis-long-context-reasoning": 0.7933
+      }
     },
     {
       "id": "093b9df2-ebee-4309-943f-5a7e88360adf",
@@ -1974,11 +2698,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 2.5,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 333.3,
+      "latencyFirstToken": 4.43,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": 6.8667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8384,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1881,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.76
+      }
     },
     {
       "id": "ba83cb41-370c-4331-9e7e-3074d6cc66c4",
@@ -1993,11 +2727,13 @@
       "price1mInput": 1,
       "price1mOutput": 4.05,
       "cacheHitPrice": 0.17,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 98.5,
+      "latencyFirstToken": 1.75,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 975
+      "parameters": 975,
+      "omniscience": -5.2,
+      "benchmarks": null
     },
     {
       "id": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
@@ -2012,11 +2748,13 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 122.8,
+      "latencyFirstToken": 7.09,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 15
+      "parameters": 15,
+      "omniscience": -2.2667,
+      "benchmarks": null
     },
     {
       "id": "122a1fa1-976a-4089-87a2-5a0a13e2a52c",
@@ -2035,7 +2773,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 7
+      "parameters": 7,
+      "omniscience": -18.4667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.7525,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1821,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.6967
+      }
     },
     {
       "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
@@ -2054,7 +2802,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 120
+      "parameters": 120,
+      "omniscience": -6.8,
+      "benchmarks": null
     },
     {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -2069,11 +2819,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 124.1,
+      "latencyFirstToken": 1.86,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -18.1,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2025,
+        "critpt": 0.0257,
+        "artificial-analysis-long-context-reasoning": 0.74
+      }
     },
     {
       "id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
@@ -2088,11 +2848,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 112.3,
+      "latencyFirstToken": 1.1,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": -25.8,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0857,
+        "critpt": 0.0114,
+        "artificial-analysis-long-context-reasoning": 0.3967
+      }
     },
     {
       "id": "8215372b-66ff-457b-855e-e8abeafc9571",
@@ -2111,7 +2881,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 692
+      "parameters": 692,
+      "omniscience": -8.0333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8566,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2956,
+        "critpt": 0.0886,
+        "artificial-analysis-long-context-reasoning": 0.7
+      }
     },
     {
       "id": "31da3a71-0773-47d9-8560-9f19f069926b",
@@ -2130,7 +2910,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3.7
+      "parameters": 3.7,
+      "omniscience": -22.8333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.6919,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1386,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6233
+      }
     },
     {
       "id": "18721247-4e56-4cf7-9a9d-c71cc60c0961",
@@ -2149,7 +2939,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 750
+      "parameters": 750,
+      "omniscience": -11.4667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8293,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1858,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.6
+      }
     },
     {
       "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
@@ -2164,11 +2964,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 1.2,
       "cacheHitPrice": 0.04,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 96.4,
+      "latencyFirstToken": 1.28,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 30
+      "parameters": 30,
+      "omniscience": -32.2333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8354,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2196,
+        "critpt": 0.0257,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -2183,11 +2993,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 185.4,
+      "latencyFirstToken": 0.88,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 218
+      "parameters": 218,
+      "omniscience": -2.6667,
+      "benchmarks": {
+        "terminalbench-hard": 0.25,
+        "gpqa-diamond": 0.7606,
+        "tau2-bench": 0.807,
+        "ifbench": 0.7395,
+        "humanitys-last-exam": 0.1196,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.5267
+      }
     },
     {
       "id": "c76e1f60-9766-4ac5-8717-2837a05924af",
@@ -2202,11 +3022,13 @@
       "price1mInput": 0.08,
       "price1mOutput": 0.2,
       "cacheHitPrice": 0.02,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 310.8,
+      "latencyFirstToken": 0.54,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1.73
+      "parameters": 1.73,
+      "omniscience": -1.2333,
+      "benchmarks": null
     },
     {
       "id": "29976311-665a-4b2f-ac72-557c33e0758e",
@@ -2221,11 +3043,21 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.2,
       "cacheHitPrice": 0.035,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 273.7,
+      "latencyFirstToken": 0.82,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 31.6
+      "parameters": 31.6,
+      "omniscience": -15.7,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.7434,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1057,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6033
+      }
     },
     {
       "id": "d80eb0f1-f62e-4d31-99d2-7a925eb126b0",
@@ -2244,7 +3076,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": -20.6667,
+      "benchmarks": {
+        "terminalbench-hard": 0.0833,
+        "gpqa-diamond": 0.5758,
+        "tau2-bench": 0.2076,
+        "ifbench": 0.4422,
+        "humanitys-last-exam": 0.0375,
+        "critpt": 0.0057,
+        "artificial-analysis-long-context-reasoning": 0.32
+      }
     },
     {
       "id": "dd059b25-d82a-4ead-82a4-4adceaaec48b",
@@ -2259,11 +3101,21 @@
       "price1mInput": 1.5,
       "price1mOutput": 7.5,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 129.6,
+      "latencyFirstToken": 10.12,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 128
+      "parameters": 128,
+      "omniscience": -38.7,
+      "benchmarks": {
+        "terminalbench-hard": 0.3333,
+        "gpqa-diamond": 0.7485,
+        "tau2-bench": 0.9415,
+        "ifbench": 0.6878,
+        "humanitys-last-exam": 0.1376,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6933
+      }
     },
     {
       "id": "cd26a386-4873-46ff-b853-d239050025a2",
@@ -2278,11 +3130,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 35.6,
+      "latencyFirstToken": 0.95,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 30.7
+      "parameters": 30.7,
+      "omniscience": -48.5333,
+      "benchmarks": {
+        "terminalbench-hard": 0.3636,
+        "gpqa-diamond": 0.8566,
+        "tau2-bench": 0.5994,
+        "ifbench": 0.7558,
+        "humanitys-last-exam": 0.2363,
+        "critpt": 0.0143,
+        "artificial-analysis-long-context-reasoning": 0.6967
+      }
     },
     {
       "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",
@@ -2297,11 +3159,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.6,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 134.9,
+      "latencyFirstToken": 2.04,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 119
+      "parameters": 119,
+      "omniscience": -30.9667,
+      "benchmarks": {
+        "terminalbench-hard": 0.1742,
+        "gpqa-diamond": 0.7687,
+        "tau2-bench": 0.4123,
+        "ifbench": 0.4816,
+        "humanitys-last-exam": 0.0987,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.4967
+      }
     },
     {
       "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
@@ -2316,11 +3188,21 @@
       "price1mInput": 0.09,
       "price1mOutput": 0.3,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 124.8,
+      "latencyFirstToken": 1.16,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 25.2
+      "parameters": 25.2,
+      "omniscience": -52.0333,
+      "benchmarks": {
+        "terminalbench-hard": 0.1364,
+        "gpqa-diamond": 0.7919,
+        "tau2-bench": 0.4357,
+        "ifbench": 0.7245,
+        "humanitys-last-exam": 0.1932,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6567
+      }
     },
     {
       "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
@@ -2335,11 +3217,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.6,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 195.9,
+      "latencyFirstToken": 1.18,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 117
+      "parameters": 117,
+      "omniscience": -46.4333,
+      "benchmarks": {
+        "terminalbench-hard": 0.2348,
+        "gpqa-diamond": 0.7818,
+        "tau2-bench": 0.6579,
+        "ifbench": 0.6898,
+        "humanitys-last-exam": 0.196,
+        "critpt": 0.0114,
+        "artificial-analysis-long-context-reasoning": 0.52
+      }
     },
     {
       "id": "1e9907e0-ffac-4595-b006-962e4f1da7cf",
@@ -2354,11 +3246,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 259.4,
+      "latencyFirstToken": 0.62,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 30
+      "parameters": 30,
+      "omniscience": -49.8,
+      "benchmarks": {
+        "terminalbench-hard": 0.3106,
+        "gpqa-diamond": 0.7566,
+        "tau2-bench": 0.3743,
+        "ifbench": 0.5755,
+        "humanitys-last-exam": 0.1108,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.3733
+      }
     },
     {
       "id": "9e9fb958-87f5-4835-a761-26102ef25898",
@@ -2377,7 +3279,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 0.9
+      "parameters": 0.9,
+      "omniscience": -60.5667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.2929,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0538,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.0633
+      }
     },
     {
       "id": "9ee13921-62a4-425a-a22b-df3302198d93",
@@ -2396,7 +3308,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3.97
+      "parameters": 3.97,
+      "omniscience": -71.1667,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.5131,
+        "tau2-bench": 0.2807,
+        "ifbench": 0.5823,
+        "humanitys-last-exam": 0.0487,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2167
+      }
     },
     {
       "id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -2411,11 +3333,13 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.5,
       "cacheHitPrice": 0.02,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 316.8,
+      "latencyFirstToken": 0.81,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1.92
+      "parameters": 1.92,
+      "omniscience": -75.9,
+      "benchmarks": null
     },
     {
       "id": "0121d27b-5b8a-4901-8684-80589cc6d40d",
@@ -2434,7 +3358,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": 35
+      "parameters": 35,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2879,
+        "gpqa-diamond": 0.8293,
+        "tau2-bench": 0.9912,
+        "ifbench": 0.4204,
+        "humanitys-last-exam": 0.0644,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6567
+      }
     },
     {
       "id": "0179b427-93dc-415c-bb4c-f980ddf8d088",
@@ -2449,11 +3383,21 @@
       "price1mInput": 0.4,
       "price1mOutput": 4.8,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 61.9,
+      "latencyFirstToken": 3.35,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2121,
+        "gpqa-diamond": 0.8263,
+        "tau2-bench": 0.883,
+        "ifbench": 0.5116,
+        "humanitys-last-exam": 0.1487,
+        "critpt": 0.0056,
+        "artificial-analysis-long-context-reasoning": 0.6367
+      }
     },
     {
       "id": "018c60e8-e908-431a-ba57-c840b1df3987",
@@ -2472,7 +3416,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.7596,
+        "tau2-bench": 0.8041,
+        "ifbench": 0.6619,
+        "humanitys-last-exam": 0.0695,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5967
+      }
     },
     {
       "id": "021b1b31-d2fc-4653-ab74-c10bd2f41c8e",
@@ -2487,11 +3441,21 @@
       "price1mInput": 0.4,
       "price1mOutput": 3.2,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 113.2,
+      "latencyFirstToken": 4.45,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 125
+      "parameters": 125,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2955,
+        "gpqa-diamond": 0.8273,
+        "tau2-bench": 0.845,
+        "ifbench": 0.5082,
+        "humanitys-last-exam": 0.1594,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.6133
+      }
     },
     {
       "id": "025ec6b6-df4a-449f-9a03-24e4388d6863",
@@ -2510,7 +3474,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 12
+      "parameters": 12,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1136,
+        "gpqa-diamond": 0.6606,
+        "tau2-bench": 0.3187,
+        "ifbench": 0.4517,
+        "humanitys-last-exam": 0.0635,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.35
+      }
     },
     {
       "id": "04781a0e-40f0-4e2a-a4e5-18e389364a79",
@@ -2529,7 +3503,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 0.268
+      "parameters": 0.268,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2242,
+        "tau2-bench": 0.0906,
+        "ifbench": 0.1211,
+        "humanitys-last-exam": 0.0361,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "095aab44-21a6-4757-8250-124c540bfbd1",
@@ -2548,7 +3532,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.5576,
+        "tau2-bench": null,
+        "ifbench": 0.5782,
+        "humanitys-last-exam": null,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "0985ada8-2ed8-404d-bd8b-7357666ce40f",
@@ -2567,7 +3561,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 2.27
+      "parameters": 2.27,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.4384,
+        "tau2-bench": 0.8158,
+        "ifbench": 0.2912,
+        "humanitys-last-exam": 0.0496,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.14
+      }
     },
     {
       "id": "0b226b82-1462-4860-bf1a-f8aed7024791",
@@ -2582,11 +3586,21 @@
       "price1mInput": 0.25,
       "price1mOutput": 0.97,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 74.7,
+      "latencyFirstToken": 1.26,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 35.3
+      "parameters": 35.3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.6202,
+        "tau2-bench": 0.1637,
+        "ifbench": 0.3116,
+        "humanitys-last-exam": 0.0463,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "0c64b008-20c3-408d-bd68-15136df8cd2c",
@@ -2605,7 +3619,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3
+      "parameters": 3,
+      "omniscience": -18.3333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.5586,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0663,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2433
+      }
     },
     {
       "id": "0d94dc87-12c8-4d4a-8d99-804ce3f17bc2",
@@ -2620,11 +3644,21 @@
       "price1mInput": 1.25,
       "price1mOutput": 10,
       "cacheHitPrice": 0.312,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 98.8,
+      "latencyFirstToken": 13.13,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2424,
+        "gpqa-diamond": 0.7848,
+        "tau2-bench": 0.9269,
+        "ifbench": 0.7905,
+        "humanitys-last-exam": 0.0941,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.64
+      }
     },
     {
       "id": "0e66bae9-41f1-42fc-9276-ce8cb6f72919",
@@ -2639,11 +3673,21 @@
       "price1mInput": 0.6,
       "price1mOutput": 3.6,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 55.8,
+      "latencyFirstToken": 2.58,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 397
+      "parameters": 397,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.4091,
+        "gpqa-diamond": 0.8929,
+        "tau2-bench": 0.9561,
+        "ifbench": 0.7878,
+        "humanitys-last-exam": 0.2896,
+        "critpt": 0.0171,
+        "artificial-analysis-long-context-reasoning": 0.7733
+      }
     },
     {
       "id": "1071dea1-43e7-4fe9-b936-3034bb622b2e",
@@ -2662,7 +3706,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 30
+      "parameters": 30,
+      "omniscience": -12.4333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.6444,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1117,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.49
+      }
     },
     {
       "id": "12f6a061-0ab3-4c76-b225-49abee253651",
@@ -2677,11 +3731,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.6,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 127.6,
+      "latencyFirstToken": 3.17,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 119
+      "parameters": 119,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1061,
+        "gpqa-diamond": 0.5707,
+        "tau2-bench": 0.1842,
+        "ifbench": 0.3279,
+        "humanitys-last-exam": 0.038,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.2833
+      }
     },
     {
       "id": "16149b9c-a1e9-4669-a5cb-ff3c00d78f89",
@@ -2696,11 +3760,21 @@
       "price1mInput": 0.07,
       "price1mOutput": 0.3,
       "cacheHitPrice": 0.07,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 164.3,
+      "latencyFirstToken": 1.2,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 21
+      "parameters": 21,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.6111,
+        "tau2-bench": 0.5029,
+        "ifbench": 0.5782,
+        "humanitys-last-exam": 0.0528,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.31
+      }
     },
     {
       "id": "16c5b637-8bce-4252-81f2-1b87a36a4e4c",
@@ -2715,11 +3789,21 @@
       "price1mInput": 2,
       "price1mOutput": 8,
       "cacheHitPrice": 0.5,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 117.3,
+      "latencyFirstToken": 4.73,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.3712,
+        "gpqa-diamond": 0.8273,
+        "tau2-bench": 0.807,
+        "ifbench": 0.7143,
+        "humanitys-last-exam": 0.2005,
+        "critpt": 0.0114,
+        "artificial-analysis-long-context-reasoning": 0.7467
+      }
     },
     {
       "id": "1f6478c9-3e22-4586-adbe-841782859677",
@@ -2738,7 +3822,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.5545,
+        "tau2-bench": 0.4474,
+        "ifbench": 0.4109,
+        "humanitys-last-exam": 0.0385,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2467
+      }
     },
     {
       "id": "1fc32894-1060-493b-af94-62bb1068555e",
@@ -2757,7 +3851,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 3
+      "parameters": 3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.3364,
+        "tau2-bench": 0.1257,
+        "ifbench": 0.2476,
+        "humanitys-last-exam": 0.05,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.07
+      }
     },
     {
       "id": "20da3b31-fc0a-4359-abec-d59367bf1d9f",
@@ -2772,11 +3876,21 @@
       "price1mInput": 0.17,
       "price1mOutput": 0.25,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 140.5,
+      "latencyFirstToken": 1.05,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 9.65
+      "parameters": 9.65,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1818,
+        "gpqa-diamond": 0.7859,
+        "tau2-bench": 0.8509,
+        "ifbench": 0.3782,
+        "humanitys-last-exam": 0.0936,
+        "critpt": 0.0057,
+        "artificial-analysis-long-context-reasoning": 0.46
+      }
     },
     {
       "id": "2236df45-0699-40d1-b5cc-69ee345d2257",
@@ -2791,11 +3905,21 @@
       "price1mInput": 0.4,
       "price1mOutput": 3.2,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 115.6,
+      "latencyFirstToken": 4.42,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 125
+      "parameters": 125,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.3106,
+        "gpqa-diamond": 0.8566,
+        "tau2-bench": 0.9357,
+        "ifbench": 0.7571,
+        "humanitys-last-exam": 0.2521,
+        "critpt": 0.0057,
+        "artificial-analysis-long-context-reasoning": 0.7633
+      }
     },
     {
       "id": "235060f4-057d-4bd1-8b8e-4a92908c770e",
@@ -2814,7 +3938,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 70.6
+      "parameters": 70.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4909,
+        "tau2-bench": 0.2164,
+        "ifbench": 0.2898,
+        "humanitys-last-exam": 0.0357,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.0467
+      }
     },
     {
       "id": "23b379f7-18df-492a-9fc1-a56c5a5b9cfc",
@@ -2829,11 +3963,21 @@
       "price1mInput": 0.05,
       "price1mOutput": 0.2,
       "cacheHitPrice": 0.03,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 170.7,
+      "latencyFirstToken": 0.86,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 31.6
+      "parameters": 31.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1212,
+        "gpqa-diamond": 0.399,
+        "tau2-bench": 0.2544,
+        "ifbench": 0.3748,
+        "humanitys-last-exam": 0.0459,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1067
+      }
     },
     {
       "id": "2698f6c6-e436-47ce-a583-dbc25596c571",
@@ -2848,11 +3992,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 1.1,
       "cacheHitPrice": 0.09,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 107.7,
+      "latencyFirstToken": 1.2,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 80
+      "parameters": 80,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0758,
+        "gpqa-diamond": 0.7384,
+        "tau2-bench": 0.2164,
+        "ifbench": 0.3966,
+        "humanitys-last-exam": 0.0765,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5267
+      }
     },
     {
       "id": "2cd04201-2b6e-47ef-853e-7601f705f2a8",
@@ -2867,11 +4021,21 @@
       "price1mInput": 0.08,
       "price1mOutput": 0.32,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 22.2,
+      "latencyFirstToken": 0.38,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 5.6
+      "parameters": 5.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.3152,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.05,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "2d28a13a-096e-475a-beb8-26bbd1c7d51c",
@@ -2886,11 +4050,21 @@
       "price1mInput": 0.14,
       "price1mOutput": 0.2,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 88.4,
+      "latencyFirstToken": 2.05,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 9.65
+      "parameters": 9.65,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2424,
+        "gpqa-diamond": 0.8061,
+        "tau2-bench": 0.8684,
+        "ifbench": 0.6673,
+        "humanitys-last-exam": 0.1492,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.7
+      }
     },
     {
       "id": "2e8694f9-7782-47a6-a6ba-fdce89d939c8",
@@ -2905,11 +4079,21 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.23,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 156.4,
+      "latencyFirstToken": 1.44,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 9
+      "parameters": 9,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0076,
+        "gpqa-diamond": 0.5566,
+        "tau2-bench": 0.2339,
+        "ifbench": 0.2714,
+        "humanitys-last-exam": 0.0459,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.24
+      }
     },
     {
       "id": "2ffa7571-fa78-453a-b589-9aa3fac702d2",
@@ -2928,7 +4112,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3
+      "parameters": 3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.4384,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0449,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.4133
+      }
     },
     {
       "id": "30c9ba61-d0a1-4794-938e-35865f379d15",
@@ -2947,7 +4141,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 4.66
+      "parameters": 4.66,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1136,
+        "gpqa-diamond": 0.7121,
+        "tau2-bench": 0.8772,
+        "ifbench": 0.3327,
+        "humanitys-last-exam": 0.0797,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.3467
+      }
     },
     {
       "id": "30ef2a79-e800-4165-9f13-2a338f120db7",
@@ -2962,11 +4166,21 @@
       "price1mInput": 0.6,
       "price1mOutput": 3.6,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 51.5,
+      "latencyFirstToken": 2.56,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 397
+      "parameters": 397,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.3561,
+        "gpqa-diamond": 0.8606,
+        "tau2-bench": 0.8392,
+        "ifbench": 0.5163,
+        "humanitys-last-exam": 0.1983,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.6433
+      }
     },
     {
       "id": "313e14b6-909f-43d2-b795-49c825dc1e21",
@@ -2985,7 +4199,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 560
+      "parameters": 560,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "338216fb-62c2-48f1-898a-9166d12fb35e",
@@ -3004,7 +4220,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 7
+      "parameters": 7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0076,
+        "gpqa-diamond": 0.5162,
+        "tau2-bench": 0,
+        "ifbench": 0.415,
+        "humanitys-last-exam": 0.0598,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "339a92c1-8a42-417f-8d1f-cdbc605acd9e",
@@ -3023,7 +4249,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 32
+      "parameters": 32,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1212,
+        "gpqa-diamond": 0.6152,
+        "tau2-bench": 0.8743,
+        "ifbench": 0.3789,
+        "humanitys-last-exam": 0.0547,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1367
+      }
     },
     {
       "id": "340fb211-4fad-41d3-87d5-ed0d0cd34088",
@@ -3042,7 +4278,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 58.7
+      "parameters": 58.7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2348,
+        "gpqa-diamond": 0.7333,
+        "tau2-bench": 0.6316,
+        "ifbench": 0.6646,
+        "humanitys-last-exam": 0.1664,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.3633
+      }
     },
     {
       "id": "344c6718-c573-41d4-9556-10287a3fa1fc",
@@ -3057,11 +4303,21 @@
       "price1mInput": 0.04,
       "price1mOutput": 0.14,
       "cacheHitPrice": 0.009,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 223.2,
+      "latencyFirstToken": 1.33,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.3576,
+        "tau2-bench": 0.1404,
+        "ifbench": 0.2939,
+        "humanitys-last-exam": 0.0463,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.13
+      }
     },
     {
       "id": "3538d399-1b3f-455d-9b13-1d8f9fee26c8",
@@ -3080,7 +4336,9 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 34.4
+      "parameters": 34.4,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "369329e4-629f-425d-975a-e8980aec2965",
@@ -3099,7 +4357,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 107
+      "parameters": 107,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0909,
+        "gpqa-diamond": 0.7606,
+        "tau2-bench": 0.2661,
+        "ifbench": 0.3401,
+        "humanitys-last-exam": 0.1307,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.3967
+      }
     },
     {
       "id": "36f73aaf-d38a-4b56-a2b3-d04d17186910",
@@ -3114,11 +4382,21 @@
       "price1mInput": 0.05,
       "price1mOutput": 0.22,
       "cacheHitPrice": 0.05,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 153,
+      "latencyFirstToken": 1.33,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 21
+      "parameters": 21,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1061,
+        "gpqa-diamond": 0.6879,
+        "tau2-bench": 0.6023,
+        "ifbench": 0.651,
+        "humanitys-last-exam": 0.1098,
+        "critpt": 0.0143,
+        "artificial-analysis-long-context-reasoning": 0.3467
+      }
     },
     {
       "id": "39b64e04-7a69-4aa2-9e2e-fe38c24681ec",
@@ -3137,7 +4415,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 32.2
+      "parameters": 32.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.5909,
+        "tau2-bench": 0,
+        "ifbench": 0.6599,
+        "humanitys-last-exam": 0.0626,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "3b5ba264-ad25-429b-a460-4d8698205f0d",
@@ -3156,7 +4444,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 397
+      "parameters": 397,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8919,
+        "tau2-bench": 0.8158,
+        "ifbench": 0.6619,
+        "humanitys-last-exam": 0.3373,
+        "critpt": 0.0857,
+        "artificial-analysis-long-context-reasoning": 0.8167
+      }
     },
     {
       "id": "3c5289e5-1c62-434c-bc44-c51c39f640a1",
@@ -3175,7 +4473,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1.6
+      "parameters": 1.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2889,
+        "tau2-bench": 0.0848,
+        "ifbench": 0.3313,
+        "humanitys-last-exam": 0.051,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "3d4e7366-928c-4eff-a8b0-2919c7d334c9",
@@ -3194,7 +4502,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1818,
+        "gpqa-diamond": 0.6758,
+        "tau2-bench": 0.9298,
+        "ifbench": 0.3667,
+        "humanitys-last-exam": 0.0644,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.13
+      }
     },
     {
       "id": "3ef6db79-1dfa-4780-8c4b-affe2740d9ac",
@@ -3213,7 +4531,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8.66
+      "parameters": 8.66,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4253,
+        "tau2-bench": 0,
+        "ifbench": 0.2694,
+        "humanitys-last-exam": 0.0426,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "405e2235-0925-4634-a3c7-fbd5f6394bc0",
@@ -3232,7 +4560,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 0.873
+      "parameters": 0.873,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2364,
+        "tau2-bench": 0.652,
+        "ifbench": 0.2156,
+        "humanitys-last-exam": 0.051,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.08
+      }
     },
     {
       "id": "433d5c5d-3092-4026-9727-1587ca07915d",
@@ -3251,7 +4589,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 124
+      "parameters": 124,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8616,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2196,
+        "critpt": 0.02,
+        "artificial-analysis-long-context-reasoning": 0.7833
+      }
     },
     {
       "id": "433e410e-5170-4f03-b92f-7927c220b2fe",
@@ -3270,7 +4618,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1.3
+      "parameters": 1.3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3051,
+        "tau2-bench": 0.8772,
+        "ifbench": 0.2673,
+        "humanitys-last-exam": 0.0505,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.07
+      }
     },
     {
       "id": "45790612-02e3-4c42-b5bd-cd7ed2ea1f2f",
@@ -3285,11 +4643,21 @@
       "price1mInput": 0.04,
       "price1mOutput": 0.17,
       "cacheHitPrice": 0.026,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 202.5,
+      "latencyFirstToken": 2.27,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 106
+      "parameters": 106,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.7384,
+        "tau2-bench": 0.4678,
+        "ifbench": 0.3435,
+        "humanitys-last-exam": 0.1103,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "45c87531-2d57-48e0-8012-202cd636189e",
@@ -3308,7 +4676,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 405
+      "parameters": 405,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.5152,
+        "tau2-bench": 0.1901,
+        "ifbench": 0.3905,
+        "humanitys-last-exam": 0.0398,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2533
+      }
     },
     {
       "id": "47b7df55-5804-40de-ba11-317de786710a",
@@ -3327,7 +4705,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 103
+      "parameters": 103,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0758,
+        "gpqa-diamond": 0.7253,
+        "tau2-bench": 0,
+        "ifbench": 0.4327,
+        "humanitys-last-exam": 0.0964,
+        "critpt": 0.0028,
+        "artificial-analysis-long-context-reasoning": 0.21
+      }
     },
     {
       "id": "48194e0f-8226-4c57-8cb2-2a0fb68a84c9",
@@ -3346,7 +4734,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1.17
+      "parameters": 1.17,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3263,
+        "tau2-bench": 0.1082,
+        "ifbench": 0.4381,
+        "humanitys-last-exam": 0.0672,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "49e70a38-4ac1-4659-b490-09b2c7ff21d6",
@@ -3365,7 +4763,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 70
+      "parameters": 70,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2717,
+        "tau2-bench": 0.1287,
+        "ifbench": 0.2585,
+        "humanitys-last-exam": 0.0547,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "4d6dd5ce-08cb-4e87-9288-1dd2f022aa35",
@@ -3384,7 +4792,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2652,
+        "gpqa-diamond": 0.7636,
+        "tau2-bench": 0.5819,
+        "ifbench": 0.5143,
+        "humanitys-last-exam": 0.1409,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.7167
+      }
     },
     {
       "id": "508943e4-e9e1-4d10-9c0e-a7650e9d7315",
@@ -3403,7 +4821,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 34.4
+      "parameters": 34.4,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2045,
+        "gpqa-diamond": 0.7939,
+        "tau2-bench": 0.7807,
+        "ifbench": 0.5796,
+        "humanitys-last-exam": 0.1288,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.5467
+      }
     },
     {
       "id": "5303601c-8133-4f52-bc4e-5241ee6b3c10",
@@ -3422,7 +4850,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0758,
+        "gpqa-diamond": 0.5495,
+        "tau2-bench": 0.2602,
+        "ifbench": 0.4054,
+        "humanitys-last-exam": 0.0482,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.24
+      }
     },
     {
       "id": "54c7f3fc-7078-442a-b472-e8691257a88c",
@@ -3441,7 +4879,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 0.35
+      "parameters": 0.35,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2606,
+        "tau2-bench": 0.1316,
+        "ifbench": 0.1592,
+        "humanitys-last-exam": 0.0551,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "583498f2-dcb7-42ff-b705-40ce8ef87a88",
@@ -3460,7 +4908,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "598de97d-029e-47b6-96ec-dbc1e0f9045a",
@@ -3479,7 +4929,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 49.1
+      "parameters": 49.1,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1136,
+        "gpqa-diamond": 0.4121,
+        "tau2-bench": 0,
+        "ifbench": 0.281,
+        "humanitys-last-exam": 0.0246,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": 0.28
+      }
     },
     {
       "id": "59a1bb20-9170-4dc2-ba9c-12d326cf068e",
@@ -3498,7 +4958,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 102
+      "parameters": 102,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.6566,
+        "tau2-bench": 0.4825,
+        "ifbench": 0.5769,
+        "humanitys-last-exam": 0.1043,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.41
+      }
     },
     {
       "id": "59b5b14b-5365-4ee7-824a-18a8e6309644",
@@ -3513,11 +4983,21 @@
       "price1mInput": 1.75,
       "price1mOutput": 14,
       "cacheHitPrice": 0.175,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 80.6,
+      "latencyFirstToken": 48.4,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.5303,
+        "gpqa-diamond": 0.9152,
+        "tau2-bench": 0.8596,
+        "ifbench": 0.7537,
+        "humanitys-last-exam": 0.4249,
+        "critpt": 0.1686,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "5a088cde-18e2-4dfa-98dd-d283e1c19654",
@@ -3536,7 +5016,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1.17
+      "parameters": 1.17,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3394,
+        "tau2-bench": 0.1959,
+        "ifbench": 0.4184,
+        "humanitys-last-exam": 0.0621,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "5c3bdc0d-abab-4526-8079-34de4089bb4a",
@@ -3551,11 +5041,21 @@
       "price1mInput": 0.75,
       "price1mOutput": 2.95,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 56.2,
+      "latencyFirstToken": 3.39,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1600
+      "parameters": 1600,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.7798,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3369,
+        "critpt": 0.0257,
+        "artificial-analysis-long-context-reasoning": 0.65
+      }
     },
     {
       "id": "5d4acc80-7a88-4e84-bfe7-99071b84e6a4",
@@ -3574,7 +5074,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 2.27
+      "parameters": 2.27,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.4556,
+        "tau2-bench": 0.6901,
+        "ifbench": 0.315,
+        "humanitys-last-exam": 0.0259,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.21
+      }
     },
     {
       "id": "5d891609-fe1c-4e8d-b9f0-5b0ff6d9f439",
@@ -3593,7 +5103,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 21
+      "parameters": 21,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0076,
+        "gpqa-diamond": 0.601,
+        "tau2-bench": 0.8099,
+        "ifbench": 0.5463,
+        "humanitys-last-exam": 0.0593,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.1567
+      }
     },
     {
       "id": "5dba8d07-9992-483c-81db-dac97cb15ba8",
@@ -3612,7 +5132,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 32
+      "parameters": 32,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.4162,
+        "tau2-bench": 0.1725,
+        "ifbench": 0.315,
+        "humanitys-last-exam": 0.038,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1133
+      }
     },
     {
       "id": "5fb47ff6-a30e-4c2c-96f2-55e95a13390f",
@@ -3631,7 +5161,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 11
+      "parameters": 11,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0076,
+        "gpqa-diamond": 0.2212,
+        "tau2-bench": 0.1462,
+        "ifbench": 0.3041,
+        "humanitys-last-exam": 0.0553,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1267
+      }
     },
     {
       "id": "6056731b-c705-455b-aa0d-43cbf29b1054",
@@ -3650,7 +5190,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 68.5
+      "parameters": 68.5,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1061,
+        "gpqa-diamond": 0.6364,
+        "tau2-bench": 0.7953,
+        "ifbench": 0.4306,
+        "humanitys-last-exam": 0.0584,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2833
+      }
     },
     {
       "id": "610595ba-a40d-46c4-acfd-44fa239a6351",
@@ -3669,7 +5219,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": 0.6109,
+        "humanitys-last-exam": null,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "61bd9367-e520-4ec8-989e-5fbf50e61610",
@@ -3684,11 +5244,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 2.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 138.6,
+      "latencyFirstToken": 18.51,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1667,
+        "gpqa-diamond": 0.8111,
+        "tau2-bench": 0.7281,
+        "ifbench": 0.7075,
+        "humanitys-last-exam": 0.1163,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.6033
+      }
     },
     {
       "id": "62ea3198-9866-4d9f-8406-a79ee78c7164",
@@ -3703,11 +5273,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.4,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 197.9,
+      "latencyFirstToken": 2.15,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 35
+      "parameters": 35,
+      "omniscience": -11.6333,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2576,
+        "critpt": 0.0143,
+        "artificial-analysis-long-context-reasoning": 0.8333
+      }
     },
     {
       "id": "641a073a-41c9-4773-9b02-d965c16607c5",
@@ -3726,7 +5306,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 2.6
+      "parameters": 2.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.702,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0894,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.5933
+      }
     },
     {
       "id": "651ef7ae-9a8f-477e-9c8e-460aa156ba02",
@@ -3745,7 +5335,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 4.66
+      "parameters": 4.66,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1818,
+        "gpqa-diamond": 0.7707,
+        "tau2-bench": 0.9211,
+        "ifbench": 0.5197,
+        "humanitys-last-exam": 0.0992,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.63
+      }
     },
     {
       "id": "666eb13f-0d22-4438-8eb0-01876e1a8604",
@@ -3764,7 +5364,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 12.7
+      "parameters": 12.7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.6949,
+        "tau2-bench": 0.4649,
+        "ifbench": 0.5701,
+        "humanitys-last-exam": 0.0876,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1467
+      }
     },
     {
       "id": "66938aab-78fa-49d7-8461-b48b6833e837",
@@ -3779,11 +5389,21 @@
       "price1mInput": 0.38,
       "price1mOutput": 2.25,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 88.7,
+      "latencyFirstToken": 3.21,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 36
+      "parameters": 36,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2576,
+        "gpqa-diamond": 0.8172,
+        "tau2-bench": 0.8509,
+        "ifbench": 0.3619,
+        "humanitys-last-exam": 0.139,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6433
+      }
     },
     {
       "id": "66f4ce73-9a9b-4b49-9c6e-bedb9bfdc720",
@@ -3798,11 +5418,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.1,
       "cacheHitPrice": 0.01,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 143.1,
+      "latencyFirstToken": 2.51,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 3
+      "parameters": 3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3576,
+        "tau2-bench": 0.2485,
+        "ifbench": 0.268,
+        "humanitys-last-exam": 0.0538,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.17
+      }
     },
     {
       "id": "6ba9e8eb-8124-436d-842f-dbe36df80c27",
@@ -3821,7 +5451,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 70.6
+      "parameters": 70.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.699,
+        "tau2-bench": 0.2251,
+        "ifbench": 0.3129,
+        "humanitys-last-exam": 0.0876,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.0967
+      }
     },
     {
       "id": "6d6fa1c9-b833-40b2-8a58-fa810e24a84e",
@@ -3840,7 +5480,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 124
+      "parameters": 124,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2261,
+        "critpt": 0.0257,
+        "artificial-analysis-long-context-reasoning": 0.7367
+      }
     },
     {
       "id": "6e6e02fd-9cbd-417f-9bfc-673df89c313d",
@@ -3859,7 +5509,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 13.2
+      "parameters": 13.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.5717,
+        "tau2-bench": 0.2135,
+        "ifbench": 0.319,
+        "humanitys-last-exam": 0.0551,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.41
+      }
     },
     {
       "id": "6f3534b1-1168-472e-b3e3-23ab521504f5",
@@ -3874,11 +5534,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.8,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 25.6,
+      "latencyFirstToken": 2.99,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0833,
+        "gpqa-diamond": 0.7424,
+        "tau2-bench": 0.845,
+        "ifbench": 0.3796,
+        "humanitys-last-exam": 0.076,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.52
+      }
     },
     {
       "id": "6fd796d3-f346-4f66-97df-5da81714fc73",
@@ -3893,11 +5563,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 2.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 133.2,
+      "latencyFirstToken": 11.32,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.698,
+        "tau2-bench": 0.7193,
+        "ifbench": 0.6122,
+        "humanitys-last-exam": 0.0403,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5433
+      }
     },
     {
       "id": "70152cb0-fb36-4732-a925-89ef40994be1",
@@ -3912,11 +5592,21 @@
       "price1mInput": 0.5,
       "price1mOutput": 1.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 81.2,
+      "latencyFirstToken": 2.34,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 24
+      "parameters": 24,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.6626,
+        "tau2-bench": 0.2778,
+        "ifbench": 0.4435,
+        "humanitys-last-exam": 0.0644,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.1933
+      }
     },
     {
       "id": "70882ec6-914c-41f0-9754-5e8f75005f77",
@@ -3931,11 +5621,21 @@
       "price1mInput": 0.12,
       "price1mOutput": 0.37,
       "cacheHitPrice": 0.06,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 102.1,
+      "latencyFirstToken": 1.46,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 25.2
+      "parameters": 25.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.25,
+        "gpqa-diamond": 0.7141,
+        "tau2-bench": 0.4035,
+        "ifbench": 0.4544,
+        "humanitys-last-exam": 0.1149,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.4233
+      }
     },
     {
       "id": "713fae11-c75c-4f10-ae2c-8e4074cd58af",
@@ -3950,11 +5650,21 @@
       "price1mInput": 0.2,
       "price1mOutput": 0.2,
       "cacheHitPrice": 0.02,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 72.1,
+      "latencyFirstToken": 3.78,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 14
+      "parameters": 14,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.5717,
+        "tau2-bench": 0.2719,
+        "ifbench": 0.3204,
+        "humanitys-last-exam": 0.0463,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2633
+      }
     },
     {
       "id": "755d7281-2ed8-48c7-808f-709ec4cbfb71",
@@ -3973,7 +5683,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 5.1
+      "parameters": 5.1,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.4051,
+        "tau2-bench": 0.2222,
+        "ifbench": 0.3361,
+        "humanitys-last-exam": 0.0473,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1633
+      }
     },
     {
       "id": "764dd095-6ebd-4760-8eb3-cbc40964db2e",
@@ -3992,7 +5712,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 32.2
+      "parameters": 32.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.6333,
+        "tau2-bench": 0.345,
+        "ifbench": 0.2646,
+        "humanitys-last-exam": 0.0751,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "765c9f31-95ec-4f14-900a-80614c3b0777",
@@ -4007,11 +5737,21 @@
       "price1mInput": 0.2,
       "price1mOutput": 0.75,
       "cacheHitPrice": 0.02,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 564,
+      "latencyFirstToken": 2.09,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1177,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.7167
+      }
     },
     {
       "id": "76bce7fb-3a3f-4b66-a78d-35ccf3edf5d2",
@@ -4026,11 +5766,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 2.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 108.5,
+      "latencyFirstToken": 1.69,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.603,
+        "tau2-bench": 0.6199,
+        "ifbench": 0.4054,
+        "humanitys-last-exam": 0.0287,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1867
+      }
     },
     {
       "id": "76dcf6ef-39ea-4be0-b693-b88da25b4caf",
@@ -4045,11 +5795,21 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.22,
       "cacheHitPrice": 0.045,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 186.4,
+      "latencyFirstToken": 1.04,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 31.6
+      "parameters": 31.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1364,
+        "gpqa-diamond": 0.7566,
+        "tau2-bench": 0.4094,
+        "ifbench": 0.7109,
+        "humanitys-last-exam": 0.114,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.38
+      }
     },
     {
       "id": "7707a46f-895f-4247-b7a8-ddab87c9a11d",
@@ -4064,11 +5824,21 @@
       "price1mInput": 0.44,
       "price1mOutput": 1.32,
       "cacheHitPrice": 0.014,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 172.5,
+      "latencyFirstToken": 1.73,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 284
+      "parameters": 284,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9131,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3448,
+        "critpt": 0.1086,
+        "artificial-analysis-long-context-reasoning": 0.8133
+      }
     },
     {
       "id": "77f5ff8b-1536-474a-a337-e1bfd138d343",
@@ -4087,7 +5857,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1
+      "parameters": 1,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2778,
+        "tau2-bench": 0.8099,
+        "ifbench": 0.4932,
+        "humanitys-last-exam": 0.0649,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.06
+      }
     },
     {
       "id": "78452c64-7303-4192-bca5-2d9ec5c623d4",
@@ -4106,7 +5886,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 398
+      "parameters": 398,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.3899,
+        "tau2-bench": 0.1345,
+        "ifbench": 0.3517,
+        "humanitys-last-exam": 0.0366,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1933
+      }
     },
     {
       "id": "7d2aa050-888e-4c27-a92d-10337a4dfb3a",
@@ -4125,7 +5915,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 74
+      "parameters": 74,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2465,
+        "critpt": 0.0429,
+        "artificial-analysis-long-context-reasoning": 0.6967
+      }
     },
     {
       "id": "7d73161f-002f-4c9c-b4f8-6c4d91f2ba8e",
@@ -4144,7 +5944,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3.93
+      "parameters": 3.93,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.8495,
+        "tau2-bench": 0.2164,
+        "ifbench": 0.3544,
+        "humanitys-last-exam": 0.1089,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "7eabd8ca-bf43-4d56-b3df-efd1c4eebfb0",
@@ -4163,7 +5973,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 250
+      "parameters": 250,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8566,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.2854,
+        "critpt": 0.0571,
+        "artificial-analysis-long-context-reasoning": 0.7167
+      }
     },
     {
       "id": "7eaf926c-5f39-4e58-ae50-c38b5fc630fc",
@@ -4178,11 +5998,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 171.7,
+      "latencyFirstToken": 3.74,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 7.9
+      "parameters": 7.9,
+      "omniscience": -15.8667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.7343,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0931,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6033
+      }
     },
     {
       "id": "8014c311-fa23-4a4b-8485-8a864db8a113",
@@ -4197,11 +6027,21 @@
       "price1mInput": 0.2,
       "price1mOutput": 0.7,
       "cacheHitPrice": 0.02,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 738.5,
+      "latencyFirstToken": 0.65,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.6313,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0681,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.38
+      }
     },
     {
       "id": "81444bc8-72f9-4a2d-ad43-27e3f0d2f461",
@@ -4216,11 +6056,21 @@
       "price1mInput": 0,
       "price1mOutput": 0,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 129,
+      "latencyFirstToken": 0.21,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 3.35
+      "parameters": 3.35,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3051,
+        "tau2-bench": 0,
+        "ifbench": 0.2014,
+        "humanitys-last-exam": 0.0524,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "8273650d-40e5-45ee-aeda-df71de784164",
@@ -4239,7 +6089,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1.28
+      "parameters": 1.28,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4242,
+        "tau2-bench": 0.2047,
+        "ifbench": 0.2531,
+        "humanitys-last-exam": 0.057,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "82b207dd-d285-4a52-b2fc-2cbd27543899",
@@ -4254,11 +6114,21 @@
       "price1mInput": 1,
       "price1mOutput": 3,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 34.4,
+      "latencyFirstToken": 5.29,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 406
+      "parameters": 406,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1136,
+        "gpqa-diamond": 0.7273,
+        "tau2-bench": 0.2222,
+        "ifbench": 0.3272,
+        "humanitys-last-exam": 0.1089,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.2233
+      }
     },
     {
       "id": "864da2a5-156c-45fd-873c-8923be91914f",
@@ -4277,7 +6147,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1288,
+        "gpqa-diamond": 0.7394,
+        "tau2-bench": 0.5205,
+        "ifbench": 0.4299,
+        "humanitys-last-exam": 0.1029,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.53
+      }
     },
     {
       "id": "8665ca00-c687-44c7-875c-22618cb31c4f",
@@ -4292,11 +6172,21 @@
       "price1mInput": 0.38,
       "price1mOutput": 2.25,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 100.3,
+      "latencyFirstToken": 3.17,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 36
+      "parameters": 36,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.3485,
+        "gpqa-diamond": 0.8414,
+        "tau2-bench": 0.9532,
+        "ifbench": 0.6435,
+        "humanitys-last-exam": 0.2224,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.7167
+      }
     },
     {
       "id": "891bcdf2-8dd2-4dc3-829b-d963fde25876",
@@ -4315,7 +6205,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2556,
+        "tau2-bench": 0.114,
+        "ifbench": 0.2238,
+        "humanitys-last-exam": 0.0496,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "8c748e53-61ae-48b8-af8d-eb8298b1e9db",
@@ -4334,7 +6234,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 30
+      "parameters": 30,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0833,
+        "gpqa-diamond": 0.4687,
+        "tau2-bench": 0.4532,
+        "ifbench": 0.632,
+        "humanitys-last-exam": 0.0482,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.3967
+      }
     },
     {
       "id": "8d0cb231-7303-452c-9923-a9620b948475",
@@ -4349,11 +6259,21 @@
       "price1mInput": 0.95,
       "price1mOutput": 4,
       "cacheHitPrice": 0.19,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 78.4,
+      "latencyFirstToken": 6.38,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1000
+      "parameters": 1000,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.447,
+        "gpqa-diamond": 0.896,
+        "tau2-bench": 0.9006,
+        "ifbench": 0.6313,
+        "humanitys-last-exam": 0.3503,
+        "critpt": 0.1,
+        "artificial-analysis-long-context-reasoning": 0.7933
+      }
     },
     {
       "id": "8df710d3-9dae-4498-9b4e-9818238e6f31",
@@ -4368,11 +6288,21 @@
       "price1mInput": 2,
       "price1mOutput": 6,
       "cacheHitPrice": 0.25,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 42.6,
+      "latencyFirstToken": 5.6,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 2400
+      "parameters": 2400,
+      "omniscience": 7.7667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9354,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.4245,
+        "critpt": 0.2,
+        "artificial-analysis-long-context-reasoning": 0.8033
+      }
     },
     {
       "id": "8f74a6ed-f82f-4a2f-a96b-4914993e47da",
@@ -4391,7 +6321,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 7
+      "parameters": 7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4,
+        "tau2-bench": 0.1257,
+        "ifbench": 0.3279,
+        "humanitys-last-exam": 0.0579,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "922c69c7-9037-43c6-8bcf-a1c555e7f3eb",
@@ -4406,11 +6346,21 @@
       "price1mInput": 0.25,
       "price1mOutput": 1,
       "cacheHitPrice": 0.24,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 67.4,
+      "latencyFirstToken": 1.13,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 402
+      "parameters": 402,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.6707,
+        "tau2-bench": 0.1784,
+        "ifbench": 0.4299,
+        "humanitys-last-exam": 0.0491,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5
+      }
     },
     {
       "id": "93e12518-6e04-4713-b52d-2c56dac49c63",
@@ -4429,7 +6379,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "94a6d26e-a903-47f3-8323-ae422d237bb9",
@@ -4448,7 +6400,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 32.2
+      "parameters": 32.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.5394,
+        "tau2-bench": 0.2135,
+        "ifbench": 0.3918,
+        "humanitys-last-exam": 0.05,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "9741f3c2-cbb1-4a3f-99ee-7bd7384d9038",
@@ -4463,11 +6425,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.15,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 85.3,
+      "latencyFirstToken": 2.33,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.4707,
+        "tau2-bench": 0.2661,
+        "ifbench": 0.2912,
+        "humanitys-last-exam": 0.0426,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2567
+      }
     },
     {
       "id": "976cc8ad-7904-4056-83c5-960181f47d5f",
@@ -4482,11 +6454,21 @@
       "price1mInput": 0.71,
       "price1mOutput": 0.71,
       "cacheHitPrice": 0.71,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 74.8,
+      "latencyFirstToken": 1.66,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 70
+      "parameters": 70,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0303,
+        "gpqa-diamond": 0.498,
+        "tau2-bench": 0.2661,
+        "ifbench": 0.4707,
+        "humanitys-last-exam": 0.0356,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1567
+      }
     },
     {
       "id": "9815da7d-70f4-44d6-b539-9ffef0faa152",
@@ -4505,7 +6487,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 31.6
+      "parameters": 31.6,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2121,
+        "gpqa-diamond": 0.7576,
+        "tau2-bench": 0.5322,
+        "ifbench": 0.8041,
+        "humanitys-last-exam": 0.12,
+        "critpt": 0.0057,
+        "artificial-analysis-long-context-reasoning": 0.3933
+      }
     },
     {
       "id": "98e3230e-cee1-4c19-b9f8-b6b6a826ca93",
@@ -4524,7 +6516,9 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 671
+      "parameters": 671,
+      "omniscience": null,
+      "benchmarks": null
     },
     {
       "id": "9ca71ac4-41c8-42c0-87dd-5704a9e5b94d",
@@ -4543,7 +6537,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 90
+      "parameters": 90,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.4323,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0449,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "9f873c2f-2c2d-4ccb-9e1b-71bf61b052be",
@@ -4558,11 +6562,21 @@
       "price1mInput": 0.07,
       "price1mOutput": 0.3,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 21.3,
+      "latencyFirstToken": 4.86,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 3.84
+      "parameters": 3.84,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3313,
+        "tau2-bench": 0.0819,
+        "ifbench": 0.2109,
+        "humanitys-last-exam": 0.0445,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1533
+      }
     },
     {
       "id": "a20ae33a-46e1-41e6-81a0-fe8b00d2e538",
@@ -4577,11 +6591,21 @@
       "price1mInput": 1.25,
       "price1mOutput": 10,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 106.7,
+      "latencyFirstToken": 1.36,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1667,
+        "gpqa-diamond": 0.6364,
+        "tau2-bench": 0.7164,
+        "ifbench": 0.5204,
+        "humanitys-last-exam": 0.0394,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.3
+      }
     },
     {
       "id": "a5092ece-d5a7-461f-b036-3faef262423f",
@@ -4600,7 +6624,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": null,
+        "critpt": 0.2571,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "a518a64b-e337-48f3-85a1-ba7dc0e8f961",
@@ -4619,7 +6653,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.25,
+        "gpqa-diamond": 0.7768,
+        "tau2-bench": 0.8392,
+        "ifbench": 0.4136,
+        "humanitys-last-exam": 0.1325,
+        "critpt": 0.0143,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "a68afa0b-7fe2-4e9d-bf3e-741cce3c6aeb",
@@ -4638,7 +6682,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 0.34
+      "parameters": 0.34,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2566,
+        "tau2-bench": 0.1462,
+        "ifbench": 0.1755,
+        "humanitys-last-exam": 0.0644,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "a6ea7ec0-0aca-4442-98fb-4296c6d18b31",
@@ -4657,7 +6711,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 0.873
+      "parameters": 0.873,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.1111,
+        "tau2-bench": 0.4766,
+        "ifbench": 0.215,
+        "humanitys-last-exam": 0.0107,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.09
+      }
     },
     {
       "id": "a71c1a35-ccc8-43f0-a5a2-070a690b9a00",
@@ -4676,7 +6740,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 15
+      "parameters": 15,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1439,
+        "gpqa-diamond": 0.7333,
+        "tau2-bench": 0.693,
+        "ifbench": 0.6912,
+        "humanitys-last-exam": 0.108,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "a87fce42-eea3-4e45-a96d-fe057814f371",
@@ -4691,11 +6765,21 @@
       "price1mInput": 0.4,
       "price1mOutput": 1.6,
       "cacheHitPrice": 0.08,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 57.1,
+      "latencyFirstToken": 2.62,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.4697,
+        "gpqa-diamond": 0.9,
+        "tau2-bench": 0.9298,
+        "ifbench": 0.7796,
+        "humanitys-last-exam": 0.3563,
+        "critpt": 0.0914,
+        "artificial-analysis-long-context-reasoning": 0.73
+      }
     },
     {
       "id": "a8efb564-9d17-4d7f-8f43-e9110657ce21",
@@ -4714,7 +6798,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 24
+      "parameters": 24,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.3818,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0376,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "ab7f016c-a29b-4710-bdf6-6a5cd96aacca",
@@ -4729,11 +6823,21 @@
       "price1mInput": 0.2,
       "price1mOutput": 0.6,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 122.6,
+      "latencyFirstToken": 1.48,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 13.2
+      "parameters": 13.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4394,
+        "tau2-bench": 0.193,
+        "ifbench": 0.2585,
+        "humanitys-last-exam": 0.0426,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2067
+      }
     },
     {
       "id": "acad0665-9457-4531-abd5-b59efd7a89ea",
@@ -4752,7 +6856,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 10.2
+      "parameters": 10.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.053,
+        "gpqa-diamond": 0.6899,
+        "tau2-bench": 0.1608,
+        "ifbench": 0.502,
+        "humanitys-last-exam": 0.1084,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "adf9a85e-abc3-4f28-937b-db6655cc5238",
@@ -4767,11 +6881,21 @@
       "price1mInput": 0.18,
       "price1mOutput": 0.68,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 90.8,
+      "latencyFirstToken": 1.04,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 109
+      "parameters": 109,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.5869,
+        "tau2-bench": 0.155,
+        "ifbench": 0.3952,
+        "humanitys-last-exam": 0.0378,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.277
+      }
     },
     {
       "id": "adfae555-f489-4f3e-9064-c6b7fcdd0783",
@@ -4786,11 +6910,21 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.25,
       "cacheHitPrice": 0.015,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 49.7,
+      "latencyFirstToken": 1.53,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": -16.6667,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.6313,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0968,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.45
+      }
     },
     {
       "id": "ae4fe623-80ab-4ea3-8921-70a18ea0fc7e",
@@ -4809,7 +6943,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 300
+      "parameters": 300,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0606,
+        "gpqa-diamond": 0.8111,
+        "tau2-bench": 0,
+        "ifbench": 0.3912,
+        "humanitys-last-exam": 0.0334,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "af74f222-05c7-422d-a653-b9c0707c9c72",
@@ -4828,7 +6972,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8.02
+      "parameters": 8.02,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2404,
+        "tau2-bench": 0,
+        "ifbench": 0.1966,
+        "humanitys-last-exam": 0.0514,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "b01eefb1-c9f8-412d-8353-571031a52f23",
@@ -4847,7 +7001,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 314
+      "parameters": 314,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8343,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3698,
+        "critpt": 0.0657,
+        "artificial-analysis-long-context-reasoning": 0.76
+      }
     },
     {
       "id": "b07aef0a-b192-46a1-b1c9-40b06d1b9061",
@@ -4866,7 +7030,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 5.1
+      "parameters": 5.1,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0303,
+        "gpqa-diamond": 0.4333,
+        "tau2-bench": 0.2076,
+        "ifbench": 0.3803,
+        "humanitys-last-exam": 0.0477,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.1633
+      }
     },
     {
       "id": "b36ff8f3-0323-49d1-a063-ab09704fdb0c",
@@ -4885,7 +7059,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.699,
+        "tau2-bench": 0.6784,
+        "ifbench": 0.6177,
+        "humanitys-last-exam": null,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.5767
+      }
     },
     {
       "id": "b4f14013-37dd-4c75-bd8a-378365d9ed77",
@@ -4904,7 +7088,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 52
+      "parameters": 52,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.3222,
+        "tau2-bench": 0.1257,
+        "ifbench": 0.3136,
+        "humanitys-last-exam": 0.0445,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.16
+      }
     },
     {
       "id": "b6d2e43d-3082-43f5-9318-0f4dbcb54163",
@@ -4923,7 +7117,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 399
+      "parameters": 399,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.2273,
+        "gpqa-diamond": 0.7515,
+        "tau2-bench": 0.9006,
+        "ifbench": 0.5626,
+        "humanitys-last-exam": 0.1585,
+        "critpt": 0.0086,
+        "artificial-analysis-long-context-reasoning": 0.38
+      }
     },
     {
       "id": "b7726745-9c77-40c3-8452-974cb53d6fbc",
@@ -4942,7 +7146,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 8
+      "parameters": 8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.2697,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0426,
+        "critpt": null,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "b97ef678-2d31-4375-9416-67ea97f87204",
@@ -4957,11 +7171,21 @@
       "price1mInput": 0.25,
       "price1mOutput": 0.97,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 82.8,
+      "latencyFirstToken": 1.19,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 35.3
+      "parameters": 35.3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.7263,
+        "tau2-bench": 0.2135,
+        "ifbench": 0.434,
+        "humanitys-last-exam": 0.0746,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "bbd93ebe-80da-4594-bb19-61e69d0331df",
@@ -4976,11 +7200,21 @@
       "price1mInput": 2,
       "price1mOutput": 12,
       "cacheHitPrice": 0.2,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 121.4,
+      "latencyFirstToken": 14.33,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.5379,
+        "gpqa-diamond": 0.9414,
+        "tau2-bench": 0.9561,
+        "ifbench": 0.7714,
+        "humanitys-last-exam": 0.4703,
+        "critpt": 0.1771,
+        "artificial-analysis-long-context-reasoning": 0.82
+      }
     },
     {
       "id": "c1c5db7c-968f-445a-a274-7b5689348bf8",
@@ -4999,7 +7233,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 39
+      "parameters": 39,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8051,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1747,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.6533
+      }
     },
     {
       "id": "c3f12f61-9d57-4e2c-9106-5a82bb1cfee2",
@@ -5018,7 +7262,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 25.2
+      "parameters": 25.2,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.6687,
+        "tau2-bench": null,
+        "ifbench": 0.5946,
+        "humanitys-last-exam": 0.1084,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.1967
+      }
     },
     {
       "id": "c4169d75-9d24-4794-a9c3-69e1fe364de5",
@@ -5033,11 +7287,21 @@
       "price1mInput": 5,
       "price1mOutput": 30,
       "cacheHitPrice": 0.5,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 151.4,
+      "latencyFirstToken": 1.43,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.8232,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1993,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.7
+      }
     },
     {
       "id": "c76e0ae8-0fd2-45c0-a39d-d398fce9b128",
@@ -5056,7 +7320,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 7
+      "parameters": 7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.6606,
+        "tau2-bench": 0.2778,
+        "ifbench": 0.5442,
+        "humanitys-last-exam": 0.1098,
+        "critpt": 0.0029,
+        "artificial-analysis-long-context-reasoning": 0.11
+      }
     },
     {
       "id": "c8a79180-7d16-4474-8701-9a77c0baa56a",
@@ -5075,7 +7349,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 80
+      "parameters": 80,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0985,
+        "gpqa-diamond": 0.7586,
+        "tau2-bench": 0.4152,
+        "ifbench": 0.6068,
+        "humanitys-last-exam": 0.1256,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6367
+      }
     },
     {
       "id": "c99f3bde-7c08-4de8-bd5c-8ee9123ebffa",
@@ -5090,11 +7374,21 @@
       "price1mInput": 0.15,
       "price1mOutput": 0.6,
       "cacheHitPrice": 0.15,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 193.1,
+      "latencyFirstToken": 1.03,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 117
+      "parameters": 117,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.053,
+        "gpqa-diamond": 0.6717,
+        "tau2-bench": 0.4503,
+        "ifbench": 0.583,
+        "humanitys-last-exam": 0.0589,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.46
+      }
     },
     {
       "id": "cf095603-72b6-47f8-8ee1-09a42890f92a",
@@ -5113,7 +7407,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 253
+      "parameters": 253,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.7283,
+        "tau2-bench": 0.114,
+        "ifbench": 0.3816,
+        "humanitys-last-exam": 0.0738,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "d0aa27aa-4705-4184-9a1d-483b78c9331c",
@@ -5128,11 +7432,21 @@
       "price1mInput": 0.17,
       "price1mOutput": 0.4,
       "cacheHitPrice": 0.14,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 68.7,
+      "latencyFirstToken": 3.58,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 30.7
+      "parameters": 30.7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.303,
+        "gpqa-diamond": 0.7626,
+        "tau2-bench": 0.655,
+        "ifbench": 0.5347,
+        "humanitys-last-exam": 0.1182,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.4667
+      }
     },
     {
       "id": "d306cccd-0085-4b2f-8aa0-ffcdbb434695",
@@ -5151,7 +7465,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1
+      "parameters": 1,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2687,
+        "tau2-bench": 0.8246,
+        "ifbench": 0.3517,
+        "humanitys-last-exam": 0.0454,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.05
+      }
     },
     {
       "id": "d3968fd3-97d8-4693-8d26-19cefc6f5d5f",
@@ -5166,11 +7490,21 @@
       "price1mInput": 1,
       "price1mOutput": 3,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 27.8,
+      "latencyFirstToken": 13.2,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 406
+      "parameters": 406,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0985,
+        "gpqa-diamond": 0.5364,
+        "tau2-bench": 0.2661,
+        "ifbench": 0.3476,
+        "humanitys-last-exam": 0.0422,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.22
+      }
     },
     {
       "id": "d734e2ce-5cf8-467f-8148-586d02671333",
@@ -5189,7 +7523,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1.28
+      "parameters": 1.28,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.5152,
+        "tau2-bench": 0.1637,
+        "ifbench": 0.2299,
+        "humanitys-last-exam": 0.0598,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "dafbb6d2-4825-43d1-a927-feedcfd2e998",
@@ -5208,7 +7552,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 1.5
+      "parameters": 1.5,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.2626,
+        "tau2-bench": 0.1959,
+        "ifbench": 0.2619,
+        "humanitys-last-exam": 0.05,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.07
+      }
     },
     {
       "id": "dbbcf240-a69e-4078-8f16-7c94c7a8c514",
@@ -5223,11 +7577,21 @@
       "price1mInput": 0.1,
       "price1mOutput": 0.2,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 80.8,
+      "latencyFirstToken": 0.69,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 21
+      "parameters": 21,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.5293,
+        "tau2-bench": 0,
+        "ifbench": 0.3041,
+        "humanitys-last-exam": 0.0444,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "df4c5a29-4b5c-4fef-9f7f-5e24e118ab65",
@@ -5246,7 +7610,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 32
+      "parameters": 32,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0227,
+        "gpqa-diamond": 0.701,
+        "tau2-bench": 0.8655,
+        "ifbench": 0.4932,
+        "humanitys-last-exam": 0.0806,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.09
+      }
     },
     {
       "id": "e1bfc488-5f48-4d42-abf6-7f3c53d79f9c",
@@ -5265,7 +7639,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 2.7
+      "parameters": 2.7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.5576,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.0621,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.0567
+      }
     },
     {
       "id": "e2b664ca-7992-4de6-8839-4867f035c892",
@@ -5284,7 +7668,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 8.3
+      "parameters": 8.3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0455,
+        "gpqa-diamond": 0.5131,
+        "tau2-bench": 0.1608,
+        "ifbench": 0.5565,
+        "humanitys-last-exam": 0.0686,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "e3396f8f-7994-4df5-bdab-43745681ef0a",
@@ -5303,7 +7697,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": null,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": null,
+        "critpt": 0.3057,
+        "artificial-analysis-long-context-reasoning": null
+      }
     },
     {
       "id": "e58bbffd-fdc2-412a-b6d7-ca0e3f5d611a",
@@ -5322,7 +7726,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0682,
+        "gpqa-diamond": 0.5687,
+        "tau2-bench": 0.383,
+        "ifbench": 0.3619,
+        "humanitys-last-exam": 0.0417,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.3433
+      }
     },
     {
       "id": "ea5d2c10-1051-437d-95c2-18d5e4d14ff3",
@@ -5341,7 +7755,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 671
+      "parameters": 671,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1667,
+        "gpqa-diamond": 0.7677,
+        "tau2-bench": null,
+        "ifbench": 0.4626,
+        "humanitys-last-exam": 0.12,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2267
+      }
     },
     {
       "id": "eb4ba465-3fcd-4065-9fe2-e8225e7b2c6c",
@@ -5360,7 +7784,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 1000
+      "parameters": 1000,
+      "omniscience": -36.0333,
+      "benchmarks": {
+        "terminalbench-hard": 0.2879,
+        "gpqa-diamond": 0.8566,
+        "tau2-bench": 0.924,
+        "ifbench": 0.4456,
+        "humanitys-last-exam": 0.2159,
+        "critpt": 0.0371,
+        "artificial-analysis-long-context-reasoning": 0.7
+      }
     },
     {
       "id": "ee708f92-374e-4123-b900-e22d7b2afc19",
@@ -5375,11 +7809,21 @@
       "price1mInput": 0.13,
       "price1mOutput": 0.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 39.2,
+      "latencyFirstToken": 2.16,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 14
+      "parameters": 14,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0379,
+        "gpqa-diamond": 0.5747,
+        "tau2-bench": 0,
+        "ifbench": 0.2354,
+        "humanitys-last-exam": 0.0376,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "f1d52583-9d20-4099-99ac-b5df9430c3b6",
@@ -5394,11 +7838,21 @@
       "price1mInput": 0.06,
       "price1mOutput": 0.23,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 153.7,
+      "latencyFirstToken": 1.43,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 9
+      "parameters": 9,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0152,
+        "gpqa-diamond": 0.5697,
+        "tau2-bench": 0.2193,
+        "ifbench": 0.2762,
+        "humanitys-last-exam": 0.0487,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.2267
+      }
     },
     {
       "id": "f3a0e101-086f-44b3-a1b2-d23498f9716b",
@@ -5417,7 +7871,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.9051,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.3753,
+        "critpt": 0.1571,
+        "artificial-analysis-long-context-reasoning": 0.83
+      }
     },
     {
       "id": "f4274721-ef28-4121-aa88-8e97267a5a82",
@@ -5432,11 +7896,21 @@
       "price1mInput": 1.25,
       "price1mOutput": 10,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 91.8,
+      "latencyFirstToken": 6.33,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1742,
+        "gpqa-diamond": 0.7505,
+        "tau2-bench": 0.9064,
+        "ifbench": 0.7959,
+        "humanitys-last-exam": 0.0519,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6467
+      }
     },
     {
       "id": "f78138d6-2e04-4a84-919a-20d177cb6ff1",
@@ -5455,7 +7929,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 3
+      "parameters": 3,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.0076,
+        "gpqa-diamond": 0.3333,
+        "tau2-bench": 0.1579,
+        "ifbench": 0.5245,
+        "humanitys-last-exam": 0.0375,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.0633
+      }
     },
     {
       "id": "f9739750-6d42-450f-ba1e-2f76c869b4fe",
@@ -5474,7 +7958,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": 438
+      "parameters": 438,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": null,
+        "gpqa-diamond": 0.7323,
+        "tau2-bench": null,
+        "ifbench": null,
+        "humanitys-last-exam": 0.1867,
+        "critpt": 0.0943,
+        "artificial-analysis-long-context-reasoning": 0.7633
+      }
     },
     {
       "id": "fbc58677-e324-4b45-a979-7fd8eec555cd",
@@ -5493,7 +7987,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 23.8
+      "parameters": 23.8,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0,
+        "gpqa-diamond": 0.4737,
+        "tau2-bench": 0.1111,
+        "ifbench": 0.4585,
+        "humanitys-last-exam": 0.0422,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0
+      }
     },
     {
       "id": "fbdf8da1-b341-448c-b3cb-8aff1d8f70b9",
@@ -5508,11 +8012,21 @@
       "price1mInput": 0.3,
       "price1mOutput": 2.5,
       "cacheHitPrice": null,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 143,
+      "latencyFirstToken": 17.89,
       "isReasoning": true,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1742,
+        "gpqa-diamond": 0.7677,
+        "tau2-bench": 0.7573,
+        "ifbench": 0.685,
+        "humanitys-last-exam": 0.0899,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6
+      }
     },
     {
       "id": "fc4223e8-4586-4ca1-97ca-bb55ff586947",
@@ -5531,7 +8045,17 @@
       "latencyFirstToken": null,
       "isReasoning": false,
       "openWeights": false,
-      "parameters": null
+      "parameters": null,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.4924,
+        "gpqa-diamond": 0.8545,
+        "tau2-bench": 0.8947,
+        "ifbench": 0.6667,
+        "humanitys-last-exam": 0.1613,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.73
+      }
     },
     {
       "id": "fc92f822-04b7-420d-9c07-a21af5e9aac7",
@@ -5546,11 +8070,21 @@
       "price1mInput": 0.31,
       "price1mOutput": 1,
       "cacheHitPrice": 0.285,
-      "outputSpeed": null,
-      "latencyFirstToken": null,
+      "outputSpeed": 64.8,
+      "latencyFirstToken": 1.47,
       "isReasoning": false,
       "openWeights": true,
-      "parameters": 79.7
+      "parameters": 79.7,
+      "omniscience": null,
+      "benchmarks": {
+        "terminalbench-hard": 0.1818,
+        "gpqa-diamond": 0.7374,
+        "tau2-bench": 0.7953,
+        "ifbench": 0.3524,
+        "humanitys-last-exam": 0.1015,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.47
+      }
     },
     {
       "id": "feb02d3b-ff8d-4ed4-b165-13f8d4a7192c",
@@ -5569,7 +8103,17 @@
       "latencyFirstToken": null,
       "isReasoning": true,
       "openWeights": true,
-      "parameters": 12
+      "parameters": 12,
+      "omniscience": -52.2667,
+      "benchmarks": {
+        "terminalbench-hard": 0.1818,
+        "gpqa-diamond": 0.7525,
+        "tau2-bench": 0.3626,
+        "ifbench": 0.7354,
+        "humanitys-last-exam": 0.1566,
+        "critpt": 0,
+        "artificial-analysis-long-context-reasoning": 0.6367
+      }
     }
   ]
 }

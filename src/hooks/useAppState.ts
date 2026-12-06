@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AA_SNAPSHOT, buildEntryMatches, buildMetrics } from '../lib/aa';
+import { buildLMArenaIndex, capabilityOf, LMARENA_SNAPSHOT } from '../lib/capabilities';
 import { buildViews } from '../lib/pricing';
 import { STORAGE_KEYS, loadSettings, saveSettings } from '../lib/storage';
 import type { AppSettings } from '../lib/storage';
-import type { AADataset, PricingDataset } from '../types';
+import type { AADataset, CapabilityScores, LMArenaDataset, PricingDataset } from '../types';
 
 const EMPTY_DATASET: PricingDataset = {
   schemaVersion: 0,
@@ -66,6 +67,7 @@ export function useAppState() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [dataset, setDataset] = useState<PricingDataset | null>(null);
   const [aa] = useState<AADataset>(AA_SNAPSHOT);
+  const [lmarena] = useState<LMArenaDataset>(LMARENA_SNAPSHOT);
   const [now, setNow] = useState(() => new Date());
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -155,6 +157,22 @@ export function useAppState() {
     [aa, views, settings.usdCnyRate],
   );
 
+  const lmarenaIndex = useMemo(() => buildLMArenaIndex(lmarena), [lmarena]);
+  const abilityDates = useMemo(
+    () => ({ aa: aa.scoresUpdatedAt ?? aa.fetchedAt, lmarena: lmarena.publishDate }),
+    [aa.scoresUpdatedAt, aa.fetchedAt, lmarena.publishDate],
+  );
+  const capabilities = useMemo(
+    () =>
+      new Map<string, CapabilityScores>(
+        views.map((view) => [
+          view.id,
+          capabilityOf(view, aaMetrics, lmarenaIndex, abilityDates),
+        ]),
+      ),
+    [views, aaMetrics, lmarenaIndex, abilityDates],
+  );
+
   const vendorStats = useMemo(() => {
     const stats = new Map<string, number>();
     for (const model of current.models) {
@@ -178,6 +196,10 @@ export function useAppState() {
     aa,
     aaMetrics,
     aaEntryMatches,
+    lmarena,
+    lmarenaIndex,
+    abilityDates,
+    capabilities,
   };
 }
 

@@ -11,6 +11,7 @@ import { useAppState } from './hooks/useAppState';
 import { clearLocalData } from './lib/storage';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, singleGroup } from './lib/pricing';
 import {
+  ABILITY_BANDS,
   PRICE_BANDS,
   SIZE_BANDS,
   TAG_GROUPS,
@@ -165,6 +166,7 @@ interface RouteState {
   priceBands: string[];
   sizeBands: string[];
   tagFilter: string[];
+  minAa: string | null;
   sort: SortKey;
   /** 隐藏低于最新两个版本的旧模型 */
   hideStale: boolean;
@@ -222,6 +224,7 @@ function readRoute(hash: string): RouteState {
     priceBands: list('price').filter((value) => PRICE_BANDS.some((band) => band.value === value)),
     sizeBands: list('size').filter((value) => SIZE_BANDS.some((band) => band.value === value)),
     tagFilter: list('tag').filter((value) => TAG_GROUPS.some((group) => group.value === value)),
+    minAa: ABILITY_BANDS.some((band) => band.value === params.get('minaa')) ? params.get('minaa') : null,
     sort: SORT_OPTIONS.some((option) => option.value === sort) ? (sort as SortKey) : 'value',
     hideStale: params.get('stale') === '1',
     mergeSame: params.get('merge') !== '0',
@@ -242,6 +245,7 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
   if (route.priceBands.length) params.set('price', route.priceBands.join(','));
   if (route.sizeBands.length) params.set('size', route.sizeBands.join(','));
   if (route.tagFilter.length) params.set('tag', route.tagFilter.join(','));
+  if (route.minAa) params.set('minaa', route.minAa);
   if (route.sort !== 'value') params.set('sort', route.sort);
   if (route.hideStale) params.set('stale', '1');
   if (!route.mergeSame) params.set('merge', '0');
@@ -285,7 +289,7 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
 
 export default function App() {
   const state = useAppState();
-  const { ready, loading, loadError, fromCache, reload, settings, patchSettings, dataset, overseasVendors, views, vendorStats, aa, aaMetrics, aaEntryMatches } = state;
+  const { ready, loading, loadError, fromCache, reload, settings, patchSettings, dataset, overseasVendors, views, vendorStats, aa, aaMetrics, aaEntryMatches, lmarena, lmarenaIndex, abilityDates, capabilities } = state;
 
   const [page, setPage] = useState<Page>(INITIAL_ROUTE.page);
   const [query, setQuery] = useState(INITIAL_ROUTE.query);
@@ -297,9 +301,10 @@ export default function App() {
   const [priceBands, setPriceBands] = useState<string[]>(INITIAL_ROUTE.priceBands);
   const [sizeBands, setSizeBands] = useState<string[]>(INITIAL_ROUTE.sizeBands);
   const [tagFilter, setTagFilter] = useState<string[]>(INITIAL_ROUTE.tagFilter);
+  const [minAa, setMinAa] = useState<string | null>(INITIAL_ROUTE.minAa);
   const [filterOpen, setFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>(INITIAL_ROUTE.sort);
-  const [mergeSame, setMergeSame] = useState(INITIAL_ROUTE.mergeSame);
+  const [mergeSame, setMergeSame] = useState(INITIAL_ROUTE.mergeSame);
   const [hideStale, setHideStale] = useState(INITIAL_ROUTE.hideStale);
   const [compareIds, setCompareIds] = useState<string[]>(
     INITIAL_ROUTE.compare.length ? INITIAL_ROUTE.compare : settings.compareIds,
@@ -329,6 +334,7 @@ export default function App() {
     setPriceBands(route.priceBands);
     setSizeBands(route.sizeBands);
     setTagFilter(route.tagFilter);
+    setMinAa(route.minAa);
     setSort(route.sort);
     setMergeSame(route.mergeSame);
     setHideStale(route.hideStale);
@@ -366,6 +372,7 @@ export default function App() {
       priceBands,
       sizeBands,
       tagFilter,
+      minAa,
       sort,
       hideStale,
       mergeSame,
@@ -390,7 +397,7 @@ export default function App() {
     } else {
       window.history.replaceState(null, '', next);
     }
-  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, hideStale, mergeSame, activeGroup?.key, routeModel, compareIds, compareOpen]);
+  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, activeGroup?.key, routeModel, compareIds, compareOpen]);
 
   /* 隐藏海外平台时清掉已保存的相关厂商筛选，避免结果为空 */
   useEffect(() => {
@@ -490,8 +497,8 @@ export default function App() {
   const staleIds = useMemo(() => staleModelIds(views), [views]);
 
   const filters = useMemo<FilterSelection>(
-    () => ({ category, vendorFilter, familyFilter, priceBands, sizeBands, tagFilter, hideStale }),
-    [category, vendorFilter, familyFilter, priceBands, sizeBands, tagFilter, hideStale],
+    () => ({ category, vendorFilter, familyFilter, priceBands, sizeBands, tagFilter, minAa, hideStale }),
+    [category, vendorFilter, familyFilter, priceBands, sizeBands, tagFilter, minAa, hideStale],
   );
 
   const patchFilters = (patch: Partial<FilterSelection>) => {
@@ -504,6 +511,7 @@ export default function App() {
     if (patch.priceBands !== undefined) setPriceBands(patch.priceBands);
     if (patch.sizeBands !== undefined) setSizeBands(patch.sizeBands);
     if (patch.tagFilter !== undefined) setTagFilter(patch.tagFilter);
+    if (patch.minAa !== undefined) setMinAa(patch.minAa);
     if (patch.hideStale !== undefined) setHideStale(patch.hideStale);
   };
 
@@ -526,9 +534,16 @@ export default function App() {
   }, [views]);
 
   const filtered = useMemo(() => {
-    const list = applyFilters(views, filters, { familyMap, staleIds, query });
+    const list = applyFilters(views, filters, {
+      familyMap,
+      staleIds,
+      query,
+      metrics: aaMetrics,
+      arena: lmarenaIndex,
+      abilityDates,
+    });
     return [...list].sort((a, b) => compareModels(a, b, sort, aaMetrics));
-  }, [views, filters, familyMap, staleIds, query, sort, aaMetrics]);
+  }, [views, filters, familyMap, staleIds, query, sort, aaMetrics, lmarenaIndex, abilityDates]);
 
   /* 未指定厂商时按同款合并，组内展示最低价 */
   const merged = mergeSame && vendorFilter.length === 0;
@@ -543,10 +558,22 @@ export default function App() {
     [views, mergeSame],
   );
 
+  const localByKey = useMemo(() => {
+    const map = new Map<string, ModelView>();
+    for (const view of views) {
+      const key = canonicalKey(view);
+      const previous = map.get(key);
+      if (!previous || (view.blendedPerM ?? Infinity) < (previous.blendedPerM ?? Infinity)) {
+        map.set(key, view);
+      }
+    }
+    return map;
+  }, [views]);
+
   /* 筛选、排序或展示方式变化后回到首批结果 */
   useEffect(() => {
     setRenderLimit(PAGE_SIZE);
-  }, [query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, hideStale, mergeSame, catalogView]);
+  }, [query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, catalogView]);
 
   const visibleGroups = useMemo(() => groups.slice(0, renderLimit), [groups, renderLimit]);
   const hasMore = groups.length > visibleGroups.length;
@@ -590,12 +617,12 @@ export default function App() {
     setRouteModel(null);
   }, [ready, routeModel, allGroups, views, mergeSame]);
 
-  /* 对比清单按同款合并后展示，避免同一模型重复 */
+  /* 对比清单按当前筛选收敛，并按同款合并避免重复 */
   const compareGroups = useMemo(() => {
     if (!compareIds.length) return [];
-    const selected = views.filter((view) => compareIds.includes(view.id));
+    const selected = filtered.filter((view) => compareIds.includes(view.id));
     return groupViews(selected);
-  }, [views, compareIds]);
+  }, [filtered, compareIds]);
 
   const toggleCompare = useCallback(
     (group: ModelGroup) => {
@@ -641,6 +668,7 @@ export default function App() {
       priceBands,
       sizeBands,
       tagFilter,
+      minAa,
       sort,
       hideStale,
       mergeSame,
@@ -663,6 +691,7 @@ export default function App() {
       priceBands,
       sizeBands,
       tagFilter,
+      minAa,
       sort,
       hideStale,
       mergeSame,
@@ -690,6 +719,7 @@ export default function App() {
     setPriceBands([]);
     setSizeBands([]);
     setTagFilter([]);
+    setMinAa(null);
     setHideStale(false);
     patchSettings({ vendorFilter: [] });
   };
@@ -869,7 +899,9 @@ export default function App() {
             <Suspense fallback={PAGE_FALLBACK}>
               <LeaderboardPage
                 aa={aa}
+                lmarena={lmarena}
                 matches={aaEntryMatches}
+                localByKey={localByKey}
                 onOpenModel={(model) => {
                   const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(model));
                   setActiveGroup(sameKey.length > 1 ? groupViews(sameKey)[0] : singleGroup(model));
@@ -945,6 +977,7 @@ export default function App() {
                   onReset={resetFilters}
                   open={filterOpen}
                   onToggle={() => setFilterOpen((prev) => !prev)}
+                  showAbility
                   mergeSame={mergeSame}
                   onToggleMerge={() => setMergeSame((prev) => !prev)}
                 />
@@ -1094,6 +1127,7 @@ export default function App() {
                   groups={visibleGroups}
                   unit={settings.displayUnit}
                   metrics={aaMetrics}
+                  capabilities={capabilities}
                   compareIds={compareIds}
                   sort={sort}
                   onSort={setSort}
@@ -1118,6 +1152,7 @@ export default function App() {
                       onTagClick={handleTagClick}
                       onToggleCompare={toggleCompare}
                       metric={aaMetrics.get(group.primary.id)}
+                      capability={capabilities.get(group.primary.id)}
                     />
                   ))}
                 </div>

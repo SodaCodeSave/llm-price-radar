@@ -1,12 +1,14 @@
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
+import { hasAnyScore } from '../lib/capabilities';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
-import type { AAMetric, DisplayUnit, ModelGroup, SortKey } from '../types';
+import type { AAMetric, CapabilityScores, DisplayUnit, ModelGroup, SortKey } from '../types';
 
 interface ModelTableProps {
   groups: ModelGroup[];
   unit: DisplayUnit;
   metrics: Map<string, AAMetric>;
+  capabilities?: Map<string, CapabilityScores>;
   compareIds: string[];
   sort: SortKey;
   onSort: (sort: SortKey) => void;
@@ -45,6 +47,7 @@ export function ModelTable({
   groups,
   unit,
   metrics,
+  capabilities,
   compareIds,
   sort,
   onSort,
@@ -145,6 +148,9 @@ export function ModelTable({
                       {metric.entry.intelligenceIndex.toFixed(1)}
                       {metric.valueRank ? <small>性价比 #{metric.valueRank}</small> : null}
                     </span>
+                  ) : capabilities?.has(group.primary.id) &&
+                    !hasAnyScore(capabilities.get(group.primary.id)!) ? (
+                    <span title="当前收录的评测榜单均未覆盖该模型，不代表能力低">暂无评测</span>
                   ) : (
                     '—'
                   )}

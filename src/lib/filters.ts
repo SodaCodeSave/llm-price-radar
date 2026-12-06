@@ -1,5 +1,8 @@
-import type { ModelCategory, ModelView } from '../types';
+import type { AAMetric, ModelCategory, ModelView } from '../types';
+import { capabilityOf, meetsAbilityFloor, type LMArenaIndex } from './capabilities';
 import { matchQuery } from './pricing';
+
+export { ABILITY_BANDS } from './capabilities';
 
 /** 参数规模档位，单位十亿（B） */
 export const SIZE_BANDS: { value: string; label: string; test: (view: ModelView) => boolean }[] = [
@@ -84,6 +87,8 @@ export interface FilterSelection {
   priceBands: string[];
   sizeBands: string[];
   tagFilter: string[];
+  /** 能力下限：AA 智能指数阈值或「仅看有评分」 */
+  minAa: string | null;
   /** 隐藏低于最新两个版本的旧模型 */
   hideStale: boolean;
 }
@@ -97,6 +102,7 @@ export function emptyFilters(): FilterSelection {
     priceBands: [],
     sizeBands: [],
     tagFilter: [],
+    minAa: null,
     hideStale: false,
   };
 }
@@ -109,9 +115,12 @@ export function applyFilters(
     familyMap: Map<string, string>;
     staleIds: Set<string>;
     query: string;
+    metrics?: Map<string, AAMetric>;
+    arena?: LMArenaIndex;
+    abilityDates?: { aa?: string | null; lmarena?: string | null };
   },
 ): ModelView[] {
-  const { familyMap, staleIds, query } = context;
+  const { familyMap, staleIds, query, metrics, arena, abilityDates } = context;
   return views.filter((view) => {
     if (filters.hideStale && staleIds.has(view.id)) return false;
     if (filters.vendorFilter.length && !filters.vendorFilter.includes(view.vendorId)) return false;
@@ -134,6 +143,9 @@ export function applyFilters(
     if (filters.tagFilter.length && !filters.tagFilter.some((value) => matchTagGroup(view, value))) {
       return false;
     }
+    if (filters.minAa && !meetsAbilityFloor(filters.minAa, capabilityOf(view, metrics, arena, abilityDates))) {
+      return false;
+    }
     return matchQuery(view, query);
   });
 }
@@ -147,6 +159,7 @@ export function activeFilterCount(filters: FilterSelection): number {
     (filters.priceBands.length ? 1 : 0) +
     (filters.sizeBands.length ? 1 : 0) +
     (filters.tagFilter.length ? 1 : 0) +
+    (filters.minAa ? 1 : 0) +
     (filters.hideStale ? 1 : 0)
   );
 }

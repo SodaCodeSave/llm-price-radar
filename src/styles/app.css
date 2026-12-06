@@ -2250,10 +2250,32 @@ button.tag:hover {
 .lb__head,
 .lb__row {
   display: grid;
-  grid-template-columns: 40px minmax(180px, 1.6fr) 160px 104px 132px 148px;
-  gap: 12px;
+  grid-template-columns: 36px minmax(170px, 1.6fr) repeat(7, minmax(74px, 1fr)) 132px;
+  gap: 10px;
   align-items: center;
   padding: 12px 16px;
+}
+
+@media (max-width: 1180px) {
+  .lb__head,
+  .lb__row {
+    grid-template-columns: 36px minmax(170px, 1.6fr) repeat(4, minmax(78px, 1fr)) 132px;
+  }
+}
+
+/* LMArena 视图没有美元价与首字延迟，列数比 AA 少两列；900 以下走卡片布局，不参与 */
+@media (min-width: 901px) {
+  .lb--arena .lb__head,
+  .lb--arena .lb__row {
+    grid-template-columns: 36px minmax(170px, 1.6fr) repeat(5, minmax(74px, 1fr)) 132px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .lb--arena .lb__head,
+  .lb--arena .lb__row {
+    grid-template-columns: 36px minmax(170px, 1.6fr) repeat(3, minmax(78px, 1fr)) 132px;
+  }
 }
 
 .lb__head {
@@ -2391,6 +2413,18 @@ button.tag:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* 中等宽度只保留核心列；选择器权重需高于 .lb__num 的 display:flex */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .lb__head > .lb__col--math,
+  .lb__head > .lb__col--speed,
+  .lb__head > .lb__col--ttft,
+  .lb__row > .lb__col--math,
+  .lb__row > .lb__col--speed,
+  .lb__row > .lb__col--ttft {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .lb__head {
     display: none;
@@ -2422,6 +2456,12 @@ button.tag:hover {
 
   .lb__num:empty {
     display: none;
+  }
+
+  .lb__col--math,
+  .lb__col--speed,
+  .lb__col--ttft {
+    display: flex;
   }
 
   .lb__bar {

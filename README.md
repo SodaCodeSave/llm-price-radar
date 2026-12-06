@@ -177,6 +177,7 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  ├─ scrape-ppio.mjs         # 抓 PPIO 派欧云模型价格表（￥/百万 tokens）
 │  │  ├─ scrape-mimo.mjs         # 走无头浏览器渲染小米 MiMo 按量计费页
 │  │  ├─ fetch-aa.mjs            # 从 AA 排行榜页提取评测快照
+│  │  ├─ fetch-lmarena.mjs       # 从 LMArena 公开数据集提取能力分
 │  │  └─ grab.mjs                # 通用无头浏览器抓取（客户端渲染页面）
 │  ├─ builders/                # 解析抓取结果并合并进 pricing.json
 │  │  ├─ build-siliconflow.mjs
@@ -205,10 +206,12 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
 │  │  ├─ model-meta.json       # AI 画像缓存（跨抓取保留，按模型名复用）
-│  │  └─ aa-leaderboard.json   # AA 评测快照（脚本生成）
+│  │  ├─ aa-leaderboard.json   # AA 评测快照（脚本生成）
+│  │  └─ lmarena.json          # LMArena 能力分快照（脚本生成）
 │  ├─ lib/
 │  │  ├─ pricing.ts            # 单位换算、格式化、搜索、排序
 │  │  ├─ aa.ts                 # AA 名称匹配、性价比计算
+│  │  ├─ capabilities.ts       # 能力下限、跨榜单分数来源与无评分判定
 │  │  ├─ filters.ts            # 筛选条件、档位与标签分组，价格页与沙盘共用
 │  │  ├─ version.ts            # 模型版本与产品线解析，判定过时条目
 │  │  ├─ sandbox.ts            # 成本沙盘：月账单、缓存与分档推算
@@ -284,7 +287,7 @@ Actions 抓取 ──▶ src/data/*.json ──▶ dist/（打包进 bundle）�
 ### 本地维护数据
 
 ```bash
-npm run data:all                     # 全部平台 + AA 快照 + 同步
+npm run data:all                     # 全部平台 + AA / LMArena 快照 + 同步
 npm run data:siliconflow             # 只抓硅基流动（需要本机 Edge / Chrome）
 npm run data:huaweicloud             # 只抓华为云 MaaS（纯 fetch，无需浏览器）
 npm run data:tokenhub                # 只抓腾讯云 TokenHub（纯 fetch）
@@ -307,6 +310,7 @@ npm run data:ucloud                  # 只抓优刻得优云智算 ModelVerse（
 npm run data:scnet                   # 只抓国家超算互联网模型计费表（纯 fetch）
 npm run data:openrouter              # 只抓 OpenRouter 官方模型 API（纯 fetch）
 npm run data:aa                      # 只刷 AA 快照
+npm run data:lmarena                 # 只刷 LMArena 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
 npm run data:api                     # 生成 public/api 只读价格与索引
@@ -398,6 +402,14 @@ node scripts/scrapers/grab.mjs https://www.siliconflow.cn/pricing --expand   # �
   `npm run data:aa`，或在 Actions 页手动触发 `update-data`
 - 快照来源页：`https://artificialanalysis.ai`（旧的 `/api/v2/data/*` 已于 2026-11-04 下线）
 - 字段归一化在 `scripts/scrapers/fetch-aa.mjs`，AA 调整字段名时只需改这个脚本
+- 字段诊断：`npm run data:aa:debug`，打印页面原始键名与候选字段覆盖率；本地有页面缓存时可加 `-- --html scripts/.cache/aa.html`
+
+## LMArena 能力榜
+
+- **内置快照**：`src/data/lmarena.json`，来自 LMArena 官方公开数据集 `lmarena-ai/leaderboard-dataset`，只保留能与本地价格库同款匹配的模型
+- **更新**：`npm run data:lmarena`；字段诊断用 `npm run data:lmarena:debug`
+- 编程 / 数学分与 AA 指数分属不同量纲，页面分榜展示，不合成综合分
+- 价格页「能力下限」按 AA 智能指数过滤；URL 参数 `minaa` 可分享筛选状态
 
 ## 订阅套餐对比（Plan）
 

@@ -126,6 +126,7 @@ export function CostSandboxPage({
       priceBands: config.priceBands,
       sizeBands: config.sizeBands,
       tagFilter: config.tagFilter,
+      minAa: null,
       hideStale: config.hideStale,
     }),
     [config],

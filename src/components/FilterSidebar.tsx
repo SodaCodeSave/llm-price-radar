@@ -2,6 +2,7 @@ import { ChipBrand } from './ChipBrand';
 import { Icon } from './Icons';
 import { FilterChip, FilledButton, TextButton } from '../ui/controls';
 import {
+  ABILITY_BANDS,
   PRICE_BANDS,
   SIZE_BANDS,
   TAG_GROUPS,
@@ -24,6 +25,8 @@ interface FilterSidebarProps {
   onReset: () => void;
   open: boolean;
   onToggle: () => void;
+  /** 是否展示能力下限分组，仅价格页启用 */
+  showAbility?: boolean;
   /** 同款合并开关，仅价格页传入 */
   mergeSame?: boolean;
   onToggleMerge?: () => void;
@@ -50,6 +53,7 @@ export function FilterSidebar({
   onReset,
   open,
   onToggle,
+  showAbility,
   mergeSame,
   onToggleMerge,
 }: FilterSidebarProps) {
@@ -224,6 +228,30 @@ export function FilterSidebar({
             ))}
           </div>
         </section>
+
+        {showAbility ? (
+          <section className="filter-group" aria-label="能力下限">
+            <h3 className="filter-group__title">
+              能力下限
+              <small>先过滤达标模型，再按当前排序</small>
+            </h3>
+            <div className="filter-group__chips">
+              <FilterChip
+                label="不限"
+                selected={!filters.minAa}
+                onClick={() => onChange({ minAa: null })}
+              />
+              {ABILITY_BANDS.map((band) => (
+                <FilterChip
+                  key={band.value}
+                  label={band.label}
+                  selected={filters.minAa === band.value}
+                  onClick={() => onChange({ minAa: band.value })}
+                />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="filter-group" aria-label="标签与特性">
           <h3 className="filter-group__title">

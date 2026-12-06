@@ -1,0 +1,2690 @@
+{
+  "schemaVersion": 1,
+  "source": "LMArena Leaderboard Dataset",
+  "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  "fetchedAt": "2026-12-06T09:29:54.925Z",
+  "publishDate": "2026-11-22",
+  "scoreScale": "arena-rating",
+  "totalModels": 427,
+  "models": [
+    {
+      "key": "gemini4carbon",
+      "name": "Gemini 4 Carbon (High)",
+      "organization": "google",
+      "overall": 1538.9,
+      "coding": 1563.4,
+      "math": null,
+      "overallRank": 1,
+      "codingRank": 1,
+      "mathRank": null,
+      "votes": 4255,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 4 Carbon (High)"
+      ]
+    },
+    {
+      "key": "gemini4argon",
+      "name": "Gemini 4 Argon (High)",
+      "organization": "google",
+      "overall": 1527.7,
+      "coding": 1540.2,
+      "math": 1544.5,
+      "overallRank": 2,
+      "codingRank": 4,
+      "mathRank": 1,
+      "votes": 28856,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 4 Argon (High)"
+      ]
+    },
+    {
+      "key": "gemini4neon",
+      "name": "Gemini 4 Neon (High)",
+      "organization": "google",
+      "overall": 1522.9,
+      "coding": 1555,
+      "math": 1543.7,
+      "overallRank": 3,
+      "codingRank": 2,
+      "mathRank": 2,
+      "votes": 5611,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 4 Neon (High)"
+      ]
+    },
+    {
+      "key": "claudeopus55",
+      "name": "Claude Opus 5.5 (High)",
+      "organization": "anthropic",
+      "overall": 1514.1,
+      "coding": 1542.8,
+      "math": 1524.3,
+      "overallRank": 4,
+      "codingRank": 3,
+      "mathRank": 7,
+      "votes": 18959,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 5.5 (High)"
+      ]
+    },
+    {
+      "key": "claudefable51",
+      "name": "Claude Fable 5.1 (Max)",
+      "organization": "anthropic",
+      "overall": 1511.8,
+      "coding": 1528.1,
+      "math": 1533.8,
+      "overallRank": 5,
+      "codingRank": 10,
+      "mathRank": 3,
+      "votes": 22920,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Fable 5.1 (Max)"
+      ]
+    },
+    {
+      "key": "claudeopus5",
+      "name": "Claude Opus 5 (Max)",
+      "organization": "anthropic",
+      "overall": 1506.2,
+      "coding": 1532,
+      "math": 1531.7,
+      "overallRank": 6,
+      "codingRank": 7,
+      "mathRank": 4,
+      "votes": 35495,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 5 (High)",
+        "Claude Opus 5 (Max)"
+      ]
+    },
+    {
+      "key": "musewonder",
+      "name": "Muse Wonder (Max)",
+      "organization": "meta",
+      "overall": 1503.7,
+      "coding": 1522.5,
+      "math": 1491.8,
+      "overallRank": 7,
+      "codingRank": 11,
+      "mathRank": 23,
+      "votes": 17102,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Muse Wonder (Max)"
+      ]
+    },
+    {
+      "key": "gemini4hydrogen",
+      "name": "Gemini 4 Hydrogen (High)",
+      "organization": "google",
+      "overall": 1502.1,
+      "coding": 1512.4,
+      "math": 1517.7,
+      "overallRank": 9,
+      "codingRank": 15,
+      "mathRank": 8,
+      "votes": 4737,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 4 Hydrogen (High)"
+      ]
+    },
+    {
+      "key": "claudeopus46",
+      "name": "Claude Opus 4.6 (High)",
+      "organization": "anthropic",
+      "overall": 1501.5,
+      "coding": 1534,
+      "math": 1517.6,
+      "overallRank": 10,
+      "codingRank": 6,
+      "mathRank": 9,
+      "votes": 84109,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 4.6",
+        "Claude Opus 4.6 (High)"
+      ]
+    },
+    {
+      "key": "gemini38flash",
+      "name": "Gemini 3.8 Flash (High)",
+      "organization": "google",
+      "overall": 1500.9,
+      "coding": 1509.4,
+      "math": 1524.6,
+      "overallRank": 11,
+      "codingRank": 17,
+      "mathRank": 6,
+      "votes": 76031,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.8 Flash (High)"
+      ]
+    },
+    {
+      "key": "mimov26pro",
+      "name": "MiMo-V2.6-Pro",
+      "organization": "xiaomi",
+      "overall": 1492.9,
+      "coding": 1534.6,
+      "math": 1495.2,
+      "overallRank": 14,
+      "codingRank": 5,
+      "mathRank": 19,
+      "votes": 4047,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiMo-V2.6-Pro"
+      ]
+    },
+    {
+      "key": "musespark13",
+      "name": "Muse Spark 1.3 (Max)",
+      "organization": "meta",
+      "overall": 1492.9,
+      "coding": 1509.6,
+      "math": 1490.2,
+      "overallRank": 13,
+      "codingRank": 16,
+      "mathRank": 24,
+      "votes": 31093,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Muse Spark 1.3 (Max)"
+      ]
+    },
+    {
+      "key": "claudefable5",
+      "name": "Claude Fable 5 (High)",
+      "organization": "anthropic",
+      "overall": 1491.8,
+      "coding": 1518.6,
+      "math": 1516.4,
+      "overallRank": 15,
+      "codingRank": 13,
+      "mathRank": 10,
+      "votes": 45277,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Fable 5 (High)"
+      ]
+    },
+    {
+      "key": "claudeopus47",
+      "name": "Claude Opus 4.7 (High)",
+      "organization": "anthropic",
+      "overall": 1489.8,
+      "coding": 1519,
+      "math": 1498.7,
+      "overallRank": 16,
+      "codingRank": 12,
+      "mathRank": 18,
+      "votes": 64030,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 4.7",
+        "Claude Opus 4.7 (High)"
+      ]
+    },
+    {
+      "key": "gemini37flash",
+      "name": "Gemini 3.7 Flash (High)",
+      "organization": "google",
+      "overall": 1489.1,
+      "coding": 1500.8,
+      "math": 1506.5,
+      "overallRank": 17,
+      "codingRank": 25,
+      "mathRank": 12,
+      "votes": 33059,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.7 Flash (High)"
+      ]
+    },
+    {
+      "key": "qwen38max",
+      "name": "Qwen3.8-Max",
+      "organization": "alibaba",
+      "overall": 1484.9,
+      "coding": 1502.7,
+      "math": 1505.5,
+      "overallRank": 18,
+      "codingRank": 24,
+      "mathRank": 14,
+      "votes": 41147,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.8-Max"
+      ]
+    },
+    {
+      "key": "musespark12",
+      "name": "Muse Spark 1.2 (xHigh)",
+      "organization": "meta",
+      "overall": 1483.5,
+      "coding": 1504.4,
+      "math": 1473.2,
+      "overallRank": 19,
+      "codingRank": 20,
+      "mathRank": 44,
+      "votes": 18973,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Muse Spark 1.2 (xHigh)"
+      ]
+    },
+    {
+      "key": "gemini35flash",
+      "name": "Gemini 3.5 Flash (High)",
+      "organization": "google",
+      "overall": 1482.8,
+      "coding": 1493,
+      "math": 1505.4,
+      "overallRank": 21,
+      "codingRank": 37,
+      "mathRank": 15,
+      "votes": 47406,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.5 Flash (High)",
+        "Gemini 3.5 Flash (Medium)"
+      ]
+    },
+    {
+      "key": "gemini31pro",
+      "name": "Gemini 3.1 Pro Preview",
+      "organization": "google",
+      "overall": 1480,
+      "coding": 1482.6,
+      "math": 1485.1,
+      "overallRank": 22,
+      "codingRank": 56,
+      "mathRank": 31,
+      "votes": 131773,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.1 Pro Preview"
+      ]
+    },
+    {
+      "key": "gemini36flash",
+      "name": "Gemini 3.6 Flash (High)",
+      "organization": "google",
+      "overall": 1479.3,
+      "coding": 1491.2,
+      "math": 1504.8,
+      "overallRank": 24,
+      "codingRank": 38,
+      "mathRank": 16,
+      "votes": 35239,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.6 Flash (High)"
+      ]
+    },
+    {
+      "key": "musespark11",
+      "name": "Muse Spark 1.1",
+      "organization": "meta",
+      "overall": 1479.2,
+      "coding": 1498.2,
+      "math": 1481.3,
+      "overallRank": 25,
+      "codingRank": 30,
+      "mathRank": 35,
+      "votes": 45294,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Muse Spark 1.1"
+      ]
+    },
+    {
+      "key": "claudefable52",
+      "name": "Claude Fable 5.2 (Max)",
+      "organization": "anthropic",
+      "overall": 1477.2,
+      "coding": 1486.2,
+      "math": 1492.2,
+      "overallRank": 27,
+      "codingRank": 49,
+      "mathRank": 22,
+      "votes": 5842,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Fable 5.2 (Max)"
+      ]
+    },
+    {
+      "key": "kimik3",
+      "name": "Kimi K3 (Max)",
+      "organization": "moonshot",
+      "overall": 1474.8,
+      "coding": 1505.6,
+      "math": 1494.9,
+      "overallRank": 28,
+      "codingRank": 19,
+      "mathRank": 20,
+      "votes": 45111,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K3 (Max)"
+      ]
+    },
+    {
+      "key": "qwen37max",
+      "name": "Qwen3.7-Max-Preview",
+      "organization": "alibaba",
+      "overall": 1474.8,
+      "coding": 1497.4,
+      "math": 1485.1,
+      "overallRank": 29,
+      "codingRank": 31,
+      "mathRank": 30,
+      "votes": 3888,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.7-Max-Preview"
+      ]
+    },
+    {
+      "key": "glm53",
+      "name": "GLM-5.3 (Max)",
+      "organization": "zai",
+      "overall": 1474.6,
+      "coding": 1499.7,
+      "math": 1500.7,
+      "overallRank": 30,
+      "codingRank": 27,
+      "mathRank": 17,
+      "votes": 35486,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-5.3 (Max)"
+      ]
+    },
+    {
+      "key": "glm53flash",
+      "name": "GLM-5.3-Flash",
+      "organization": "zai",
+      "overall": 1471.7,
+      "coding": 1509.4,
+      "math": 1506.1,
+      "overallRank": 32,
+      "codingRank": 18,
+      "mathRank": 13,
+      "votes": 57426,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-5.3-Flash"
+      ]
+    },
+    {
+      "key": "gpt55",
+      "name": "GPT-5.5 (High)",
+      "organization": "openai",
+      "overall": 1471,
+      "coding": 1493.5,
+      "math": 1485.8,
+      "overallRank": 34,
+      "codingRank": 36,
+      "mathRank": 28,
+      "votes": 68052,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.5",
+        "GPT-5.5 (High)"
+      ]
+    },
+    {
+      "key": "glm52",
+      "name": "GLM-5.2 (Max)",
+      "organization": "zai",
+      "overall": 1469.5,
+      "coding": 1487.9,
+      "math": 1484.5,
+      "overallRank": 35,
+      "codingRank": 43,
+      "mathRank": 32,
+      "votes": 53923,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-5.2 (Max)"
+      ]
+    },
+    {
+      "key": "claudesonnet55",
+      "name": "Claude Sonnet 5.5 (xHigh)",
+      "organization": "anthropic",
+      "overall": 1469.4,
+      "coding": 1499.6,
+      "math": 1494.8,
+      "overallRank": 36,
+      "codingRank": 28,
+      "mathRank": 21,
+      "votes": 17616,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Sonnet 5.5 (xHigh)"
+      ]
+    },
+    {
+      "key": "gpt54",
+      "name": "GPT-5.4 (High)",
+      "organization": "openai",
+      "overall": 1468.8,
+      "coding": 1496.5,
+      "math": 1487.5,
+      "overallRank": 37,
+      "codingRank": 32,
+      "mathRank": 26,
+      "votes": 63892,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.4",
+        "GPT-5.4 (High)"
+      ]
+    },
+    {
+      "key": "ernie51",
+      "name": "ERNIE 5.1",
+      "organization": "baidu",
+      "overall": 1468,
+      "coding": 1487.7,
+      "math": 1482.2,
+      "overallRank": 38,
+      "codingRank": 45,
+      "mathRank": 33,
+      "votes": 38911,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "ERNIE 5.1"
+      ]
+    },
+    {
+      "key": "gemini3flash",
+      "name": "Gemini 3 Flash",
+      "organization": "google",
+      "overall": 1465.9,
+      "coding": 1459.9,
+      "math": 1472.9,
+      "overallRank": 40,
+      "codingRank": 90,
+      "mathRank": 45,
+      "votes": 31096,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3 Flash",
+        "Gemini 3 Flash (Minimal)"
+      ]
+    },
+    {
+      "key": "mimov25pro",
+      "name": "MiMo-V2.5-Pro",
+      "organization": "xiaomi",
+      "overall": 1463.9,
+      "coding": 1500.5,
+      "math": 1480.5,
+      "overallRank": 41,
+      "codingRank": 26,
+      "mathRank": 36,
+      "votes": 76445,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiMo-V2.5-Pro"
+      ]
+    },
+    {
+      "key": "deepseekv41flash",
+      "name": "DeepSeek-V4.1-Flash-20260910 (Max)",
+      "organization": "deepseek",
+      "overall": 1462.8,
+      "coding": 1503.2,
+      "math": 1478.4,
+      "overallRank": 42,
+      "codingRank": 23,
+      "mathRank": 37,
+      "votes": 13471,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V4.1-Flash-20260910 (Max)"
+      ]
+    },
+    {
+      "key": "glm51",
+      "name": "GLM-5.1",
+      "organization": "zai",
+      "overall": 1462.3,
+      "coding": 1485.2,
+      "math": 1472.1,
+      "overallRank": 43,
+      "codingRank": 51,
+      "mathRank": 46,
+      "votes": 66739,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-5.1"
+      ]
+    },
+    {
+      "key": "claudeopus48",
+      "name": "Claude Opus 4.8 (High)",
+      "organization": "anthropic",
+      "overall": 1461.5,
+      "coding": 1490.9,
+      "math": 1485.2,
+      "overallRank": 44,
+      "codingRank": 39,
+      "mathRank": 29,
+      "votes": 62886,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 4.8",
+        "Claude Opus 4.8 (High)"
+      ]
+    },
+    {
+      "key": "kimik31pro",
+      "name": "Kimi K3.1 Pro (Max)",
+      "organization": "moonshot",
+      "overall": 1458.9,
+      "coding": 1487.4,
+      "math": 1466.2,
+      "overallRank": 45,
+      "codingRank": 46,
+      "mathRank": 54,
+      "votes": 7378,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K3.1 Pro (Max)"
+      ]
+    },
+    {
+      "key": "gemini25pro",
+      "name": "Gemini 2.5 Pro",
+      "organization": "google",
+      "overall": 1457.8,
+      "coding": 1451.8,
+      "math": 1450.4,
+      "overallRank": 46,
+      "codingRank": 107,
+      "mathRank": 75,
+      "votes": 124637,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 2.5 Pro"
+      ]
+    },
+    {
+      "key": "claudesonnet46",
+      "name": "Claude Sonnet 4.6",
+      "organization": "anthropic",
+      "overall": 1457.7,
+      "coding": 1503.6,
+      "math": 1461.2,
+      "overallRank": 47,
+      "codingRank": 21,
+      "mathRank": 60,
+      "votes": 69770,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Sonnet 4.6"
+      ]
+    },
+    {
+      "key": "gpt56sol",
+      "name": "GPT-5.6 Sol (xHigh)",
+      "organization": "openai",
+      "overall": 1457.4,
+      "coding": 1495,
+      "math": 1471.5,
+      "overallRank": 48,
+      "codingRank": 34,
+      "mathRank": 47,
+      "votes": 43730,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.6 Sol (xHigh)"
+      ]
+    },
+    {
+      "key": "kimik26",
+      "name": "Kimi K2.6",
+      "organization": "moonshot",
+      "overall": 1455.5,
+      "coding": 1488.8,
+      "math": 1474.6,
+      "overallRank": 49,
+      "codingRank": 41,
+      "mathRank": 42,
+      "votes": 39419,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K2.6"
+      ]
+    },
+    {
+      "key": "qwen37plus",
+      "name": "Qwen3.7-Plus",
+      "organization": "alibaba",
+      "overall": 1454.4,
+      "coding": 1472.5,
+      "math": 1466.6,
+      "overallRank": 50,
+      "codingRank": 69,
+      "mathRank": 52,
+      "votes": 41156,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.7-Plus"
+      ]
+    },
+    {
+      "key": "deepseekv4pro",
+      "name": "DeepSeek-V4-Pro",
+      "organization": "deepseek",
+      "overall": 1451.3,
+      "coding": 1469.1,
+      "math": 1453.9,
+      "overallRank": 53,
+      "codingRank": 74,
+      "mathRank": 74,
+      "votes": 56644,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4-Pro (High, 20260813)",
+        "DeepSeek-V4-Pro Preview (High)"
+      ]
+    },
+    {
+      "key": "grok420",
+      "name": "Grok 4.20 Beta (Reasoning, 0309)",
+      "organization": "xai",
+      "overall": 1451.3,
+      "coding": 1458.9,
+      "math": 1454.3,
+      "overallRank": 54,
+      "codingRank": 92,
+      "mathRank": 72,
+      "votes": 65514,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.20 Beta (Reasoning, 0309)"
+      ]
+    },
+    {
+      "key": "grok420multiagent",
+      "name": "Grok 4.20 Multi-Agent Beta (0309)",
+      "organization": "xai",
+      "overall": 1451,
+      "coding": 1457.8,
+      "math": 1440.7,
+      "overallRank": 55,
+      "codingRank": 93,
+      "mathRank": 87,
+      "votes": 64036,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.20 Multi-Agent Beta (0309)"
+      ]
+    },
+    {
+      "key": "claudeopus45",
+      "name": "Claude Opus 4.5 (20251101)",
+      "organization": "anthropic",
+      "overall": 1450.8,
+      "coding": 1503.2,
+      "math": 1463.4,
+      "overallRank": 56,
+      "codingRank": 22,
+      "mathRank": 57,
+      "votes": 72158,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 4.5 (20251101)",
+        "Claude Opus 4.5 (High, 32K, 20251101)"
+      ]
+    },
+    {
+      "key": "mimov26flash",
+      "name": "MiMo-V2.6-Flash",
+      "organization": "xiaomi",
+      "overall": 1450.3,
+      "coding": 1496,
+      "math": 1465.1,
+      "overallRank": 57,
+      "codingRank": 33,
+      "mathRank": 55,
+      "votes": 30312,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiMo-V2.6-Flash"
+      ]
+    },
+    {
+      "key": "gpt56terra",
+      "name": "GPT-5.6 Terra (xHigh)",
+      "organization": "openai",
+      "overall": 1448.9,
+      "coding": 1485.5,
+      "math": 1461.7,
+      "overallRank": 58,
+      "codingRank": 50,
+      "mathRank": 59,
+      "votes": 48549,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.6 Terra (xHigh)"
+      ]
+    },
+    {
+      "key": "grok45",
+      "name": "Grok 4.5",
+      "organization": "xai",
+      "overall": 1447.9,
+      "coding": 1474.2,
+      "math": 1457.1,
+      "overallRank": 62,
+      "codingRank": 67,
+      "mathRank": 68,
+      "votes": 38965,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.5"
+      ]
+    },
+    {
+      "key": "glm5",
+      "name": "GLM-5",
+      "organization": "zai",
+      "overall": 1445.9,
+      "coding": 1461.9,
+      "math": 1439.7,
+      "overallRank": 64,
+      "codingRank": 87,
+      "mathRank": 91,
+      "votes": 28916,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-5"
+      ]
+    },
+    {
+      "key": "gpt61sol",
+      "name": "GPT-6.1 Sol (Max)",
+      "organization": "openai",
+      "overall": 1445.7,
+      "coding": 1490.4,
+      "math": 1475.4,
+      "overallRank": 65,
+      "codingRank": 40,
+      "mathRank": 39,
+      "votes": 16525,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6.1 Sol (Max)"
+      ]
+    },
+    {
+      "key": "kimik25",
+      "name": "Kimi K2.5 (Thinking)",
+      "organization": "moonshot",
+      "overall": 1444.7,
+      "coding": 1484.2,
+      "math": 1468.7,
+      "overallRank": 68,
+      "codingRank": 53,
+      "mathRank": 50,
+      "votes": 73597,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K2.5 (Instant)",
+        "Kimi K2.5 (Thinking)"
+      ]
+    },
+    {
+      "key": "inkling",
+      "name": "Inkling",
+      "organization": "thinky",
+      "overall": 1444,
+      "coding": 1467.3,
+      "math": 1481.6,
+      "overallRank": 72,
+      "codingRank": 79,
+      "mathRank": 34,
+      "votes": 55011,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Inkling"
+      ]
+    },
+    {
+      "key": "step5",
+      "name": "Step 5 Preview",
+      "organization": "stepfun",
+      "overall": 1443.8,
+      "coding": 1481.3,
+      "math": 1466.8,
+      "overallRank": 73,
+      "codingRank": 60,
+      "mathRank": 51,
+      "votes": 12270,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Step 5 Preview"
+      ]
+    },
+    {
+      "key": "gemma431b",
+      "name": "Gemma 4 31B",
+      "organization": "google",
+      "overall": 1442.9,
+      "coding": 1459.3,
+      "math": 1462.6,
+      "overallRank": 74,
+      "codingRank": 91,
+      "mathRank": 58,
+      "votes": 6118,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 4 31B"
+      ]
+    },
+    {
+      "key": "gpt51",
+      "name": "GPT-5.1 (High)",
+      "organization": "openai",
+      "overall": 1442.5,
+      "coding": 1453.2,
+      "math": 1446.8,
+      "overallRank": 76,
+      "codingRank": 104,
+      "mathRank": 80,
+      "votes": 41354,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.1",
+        "GPT-5.1 (High)"
+      ]
+    },
+    {
+      "key": "claudesonnet5",
+      "name": "Claude Sonnet 5 (High)",
+      "organization": "anthropic",
+      "overall": 1441.7,
+      "coding": 1482.9,
+      "math": 1466.4,
+      "overallRank": 78,
+      "codingRank": 55,
+      "mathRank": 53,
+      "votes": 52744,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Sonnet 5 (High)"
+      ]
+    },
+    {
+      "key": "gpt6astra",
+      "name": "GPT-6 Astra (Max)",
+      "organization": "openai",
+      "overall": 1441.1,
+      "coding": 1494.4,
+      "math": 1456.1,
+      "overallRank": 79,
+      "codingRank": 35,
+      "mathRank": 70,
+      "votes": 21568,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6 Astra (Max)"
+      ]
+    },
+    {
+      "key": "glm46",
+      "name": "GLM-4.6",
+      "organization": "zai",
+      "overall": 1440.2,
+      "coding": 1448.9,
+      "math": 1431.8,
+      "overallRank": 81,
+      "codingRank": 112,
+      "mathRank": 106,
+      "votes": 35630,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.6"
+      ]
+    },
+    {
+      "key": "hy3",
+      "name": "Hy3",
+      "organization": "tencent",
+      "overall": 1440.2,
+      "coding": 1468.3,
+      "math": 1474.6,
+      "overallRank": 80,
+      "codingRank": 76,
+      "mathRank": 43,
+      "votes": 16292,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Hy3",
+        "Hy3 preview"
+      ]
+    },
+    {
+      "key": "qwen3max",
+      "name": "Qwen3-Max-Preview",
+      "organization": "alibaba",
+      "overall": 1439.2,
+      "coding": 1456,
+      "math": 1446.4,
+      "overallRank": 82,
+      "codingRank": 96,
+      "mathRank": 82,
+      "votes": 27286,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-Max (2025-09-23)",
+        "Qwen3-Max-Preview"
+      ]
+    },
+    {
+      "key": "claudesonnet45",
+      "name": "Claude Sonnet 4.5 (20250929)",
+      "organization": "anthropic",
+      "overall": 1438.5,
+      "coding": 1488,
+      "math": 1449,
+      "overallRank": 83,
+      "codingRank": 42,
+      "mathRank": 76,
+      "votes": 81948,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Sonnet 4.5 (20250929)",
+        "Claude Sonnet 4.5 (High, 32K, 20250929)"
+      ]
+    },
+    {
+      "key": "gpt52chat",
+      "name": "GPT-5.2 Chat (20260210)",
+      "organization": "openai",
+      "overall": 1438.2,
+      "coding": 1446.7,
+      "math": 1433.6,
+      "overallRank": 84,
+      "codingRank": 116,
+      "mathRank": 100,
+      "votes": 35578,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.2 Chat (20260210)"
+      ]
+    },
+    {
+      "key": "qwen3827b",
+      "name": "Qwen3.8-27B",
+      "organization": "alibaba",
+      "overall": 1437.7,
+      "coding": 1480.7,
+      "math": 1457.8,
+      "overallRank": 85,
+      "codingRank": 62,
+      "mathRank": 65,
+      "votes": 37444,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.8-27B"
+      ]
+    },
+    {
+      "key": "qwen35397ba17b",
+      "name": "Qwen3.5-397B-A17B",
+      "organization": "alibaba",
+      "overall": 1437.6,
+      "coding": 1463.6,
+      "math": 1454,
+      "overallRank": 86,
+      "codingRank": 86,
+      "mathRank": 73,
+      "votes": 97273,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.5-397B-A17B"
+      ]
+    },
+    {
+      "key": "qwen36plus",
+      "name": "Qwen3.6-Plus",
+      "organization": "alibaba",
+      "overall": 1436.1,
+      "coding": 1467.4,
+      "math": 1447.2,
+      "overallRank": 90,
+      "codingRank": 78,
+      "mathRank": 79,
+      "votes": 47420,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.6-Plus"
+      ]
+    },
+    {
+      "key": "glm47",
+      "name": "GLM-4.7",
+      "organization": "zai",
+      "overall": 1435.4,
+      "coding": 1454,
+      "math": 1422.7,
+      "overallRank": 91,
+      "codingRank": 98,
+      "mathRank": 122,
+      "votes": 12151,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.7"
+      ]
+    },
+    {
+      "key": "gemini35flashlite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "organization": "google",
+      "overall": 1435,
+      "coding": 1453.7,
+      "math": 1433.8,
+      "overallRank": 92,
+      "codingRank": 99,
+      "mathRank": 99,
+      "votes": 34934,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.5 Flash-Lite"
+      ]
+    },
+    {
+      "key": "gemma426ba4b",
+      "name": "Gemma 4 26B A4B",
+      "organization": "google",
+      "overall": 1434.2,
+      "coding": 1446.8,
+      "math": 1470.5,
+      "overallRank": 94,
+      "codingRank": 115,
+      "mathRank": 48,
+      "votes": 6060,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 4 26B A4B"
+      ]
+    },
+    {
+      "key": "deepseekv4flash",
+      "name": "DeepSeek-V4-Flash",
+      "organization": "deepseek",
+      "overall": 1431.8,
+      "coding": 1456.3,
+      "math": 1426,
+      "overallRank": 95,
+      "codingRank": 94,
+      "mathRank": 117,
+      "votes": 51186,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V4-Flash Preview (High)"
+      ]
+    },
+    {
+      "key": "gpt56luna",
+      "name": "GPT-5.6 Luna (xHigh)",
+      "organization": "openai",
+      "overall": 1430.9,
+      "coding": 1467.2,
+      "math": 1457.5,
+      "overallRank": 96,
+      "codingRank": 80,
+      "mathRank": 67,
+      "votes": 40411,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.6 Luna (xHigh)"
+      ]
+    },
+    {
+      "key": "glm45",
+      "name": "GLM-4.5",
+      "organization": "zai",
+      "overall": 1430.3,
+      "coding": 1434.4,
+      "math": 1427.8,
+      "overallRank": 97,
+      "codingRank": 138,
+      "mathRank": 114,
+      "votes": 23738,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.5"
+      ]
+    },
+    {
+      "key": "grok46",
+      "name": "Grok 4.6 (High)",
+      "organization": "xai",
+      "overall": 1430.1,
+      "coding": 1464.1,
+      "math": 1416.8,
+      "overallRank": 98,
+      "codingRank": 85,
+      "mathRank": 138,
+      "votes": 34413,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.6 (High)"
+      ]
+    },
+    {
+      "key": "mistrallarge3",
+      "name": "Mistral Large 3",
+      "organization": "mistral",
+      "overall": 1428.7,
+      "coding": 1449.1,
+      "math": 1415.7,
+      "overallRank": 100,
+      "codingRank": 111,
+      "mathRank": 142,
+      "votes": 88330,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Large 3"
+      ]
+    },
+    {
+      "key": "deepseekr1",
+      "name": "DeepSeek-R1 (0528)",
+      "organization": "deepseek",
+      "overall": 1427.7,
+      "coding": 1426.9,
+      "math": 1399.6,
+      "overallRank": 102,
+      "codingRank": 149,
+      "mathRank": 166,
+      "votes": 18147,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-R1",
+        "DeepSeek-R1 (0528)"
+      ]
+    },
+    {
+      "key": "minimaxm3",
+      "name": "MiniMax-M3",
+      "organization": "minimax",
+      "overall": 1426.2,
+      "coding": 1466.3,
+      "math": 1421.8,
+      "overallRank": 104,
+      "codingRank": 83,
+      "mathRank": 127,
+      "votes": 77768,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M3"
+      ]
+    },
+    {
+      "key": "gpt61terra",
+      "name": "GPT-6.1 Terra (Max)",
+      "organization": "openai",
+      "overall": 1426,
+      "coding": 1480.8,
+      "math": 1445.3,
+      "overallRank": 106,
+      "codingRank": 61,
+      "mathRank": 83,
+      "votes": 9100,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6.1 Terra (Max)"
+      ]
+    },
+    {
+      "key": "deepseekv32",
+      "name": "DeepSeek-V3.2-Exp (Thinking)",
+      "organization": "deepseek",
+      "overall": 1424.9,
+      "coding": 1453.6,
+      "math": 1434.8,
+      "overallRank": 108,
+      "codingRank": 100,
+      "mathRank": 98,
+      "votes": 8962,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V3.2",
+        "DeepSeek-V3.2 (Thinking)",
+        "DeepSeek-V3.2-Exp",
+        "DeepSeek-V3.2-Exp (Thinking)"
+      ]
+    },
+    {
+      "key": "beam10501ba23b",
+      "name": "Beam 1.0 501B A23B",
+      "organization": "reflection",
+      "overall": 1423.7,
+      "coding": 1474.7,
+      "math": 1460.9,
+      "overallRank": 112,
+      "codingRank": 66,
+      "mathRank": 61,
+      "votes": 3989,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Beam 1.0 501B A23B"
+      ]
+    },
+    {
+      "key": "mistralmedium35",
+      "name": "Mistral Medium 3.5",
+      "organization": "mistral",
+      "overall": 1420.7,
+      "coding": 1460.8,
+      "math": 1431.6,
+      "overallRank": 117,
+      "codingRank": 88,
+      "mathRank": 107,
+      "votes": 11621,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Medium 3.5"
+      ]
+    },
+    {
+      "key": "qwen3vl235ba22binstruct",
+      "name": "Qwen3-VL-235B-A22B-Instruct",
+      "organization": "alibaba",
+      "overall": 1420.1,
+      "coding": 1438.8,
+      "math": 1426.2,
+      "overallRank": 120,
+      "codingRank": 127,
+      "mathRank": 115,
+      "votes": 11274,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-VL-235B-A22B-Instruct"
+      ]
+    },
+    {
+      "key": "deepseekv31",
+      "name": "DeepSeek-V3.1",
+      "organization": "deepseek",
+      "overall": 1419.8,
+      "coding": 1417.1,
+      "math": 1420.6,
+      "overallRank": 121,
+      "codingRank": 163,
+      "mathRank": 132,
+      "votes": 14572,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V3.1",
+        "DeepSeek-V3.1 (Thinking)"
+      ]
+    },
+    {
+      "key": "deepseekv31terminus",
+      "name": "DeepSeek-V3.1-Terminus (Thinking)",
+      "organization": "deepseek",
+      "overall": 1419.5,
+      "coding": 1425.9,
+      "math": 1401.9,
+      "overallRank": 122,
+      "codingRank": 152,
+      "mathRank": 164,
+      "votes": 3354,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V3.1-Terminus",
+        "DeepSeek-V3.1-Terminus (Thinking)"
+      ]
+    },
+    {
+      "key": "claudeopus41",
+      "name": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+      "organization": "anthropic",
+      "overall": 1419.3,
+      "coding": 1479,
+      "math": 1431.2,
+      "overallRank": 125,
+      "codingRank": 63,
+      "mathRank": 109,
+      "votes": 49340,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Opus 4.1 (20250805)",
+        "Claude Opus 4.1 (Thinking 16K, 20250805)"
+      ]
+    },
+    {
+      "key": "qwen3235ba22binstruct",
+      "name": "Qwen3-235B-A22B-Instruct (2507)",
+      "organization": "alibaba",
+      "overall": 1419.2,
+      "coding": 1444.9,
+      "math": 1431.1,
+      "overallRank": 126,
+      "codingRank": 120,
+      "mathRank": 110,
+      "votes": 97518,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-235B-A22B-Instruct (2507)"
+      ]
+    },
+    {
+      "key": "qwen35122ba10b",
+      "name": "Qwen3.5-122B-A10B",
+      "organization": "alibaba",
+      "overall": 1417.7,
+      "coding": 1435.7,
+      "math": 1432,
+      "overallRank": 129,
+      "codingRank": 135,
+      "mathRank": 103,
+      "votes": 29406,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.5-122B-A10B"
+      ]
+    },
+    {
+      "key": "qwen3next80ba3binstruct",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
+      "organization": "alibaba",
+      "overall": 1417.2,
+      "coding": 1440.6,
+      "math": 1440,
+      "overallRank": 131,
+      "codingRank": 125,
+      "mathRank": 89,
+      "votes": 22670,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-Next-80B-A3B-Instruct"
+      ]
+    },
+    {
+      "key": "gpt52",
+      "name": "GPT-5.2 (High)",
+      "organization": "openai",
+      "overall": 1416.3,
+      "coding": 1441.7,
+      "math": 1439.8,
+      "overallRank": 134,
+      "codingRank": 124,
+      "mathRank": 90,
+      "votes": 49175,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.2",
+        "GPT-5.2 (High)"
+      ]
+    },
+    {
+      "key": "gemini31flashlite",
+      "name": "Gemini 3.1 Flash-Lite Preview",
+      "organization": "google",
+      "overall": 1416.1,
+      "coding": 1400.3,
+      "math": 1427.9,
+      "overallRank": 135,
+      "codingRank": 184,
+      "mathRank": 113,
+      "votes": 63402,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 3.1 Flash-Lite Preview"
+      ]
+    },
+    {
+      "key": "qwen3235ba22b",
+      "name": "Qwen3-235B-A22B-Thinking (2507)",
+      "organization": "alibaba",
+      "overall": 1415.3,
+      "coding": 1424.8,
+      "math": 1413.7,
+      "overallRank": 136,
+      "codingRank": 154,
+      "mathRank": 144,
+      "votes": 8810,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-235B-A22B",
+        "Qwen3-235B-A22B (Non-Thinking)",
+        "Qwen3-235B-A22B-Thinking (2507)"
+      ]
+    },
+    {
+      "key": "kimik2turbo",
+      "name": "Kimi K2 Thinking Turbo",
+      "organization": "moonshot",
+      "overall": 1414.5,
+      "coding": 1453.5,
+      "math": 1428.6,
+      "overallRank": 138,
+      "codingRank": 103,
+      "mathRank": 112,
+      "votes": 62847,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K2 Thinking Turbo"
+      ]
+    },
+    {
+      "key": "inklingsmall",
+      "name": "Inkling-Small",
+      "organization": "thinky",
+      "overall": 1414,
+      "coding": 1451.4,
+      "math": 1458.4,
+      "overallRank": 139,
+      "codingRank": 108,
+      "mathRank": 63,
+      "votes": 37427,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Inkling-Small"
+      ]
+    },
+    {
+      "key": "gpt62sol",
+      "name": "GPT-6.2 Sol (Max)",
+      "organization": "openai",
+      "overall": 1413.7,
+      "coding": 1449.8,
+      "math": 1446.7,
+      "overallRank": 141,
+      "codingRank": 109,
+      "mathRank": 81,
+      "votes": 5526,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6.2 Sol (Max)"
+      ]
+    },
+    {
+      "key": "mistrallarge4",
+      "name": "Mistral Large 4",
+      "organization": "mistral",
+      "overall": 1413.7,
+      "coding": 1460.2,
+      "math": 1444.6,
+      "overallRank": 140,
+      "codingRank": 89,
+      "mathRank": 84,
+      "votes": 10705,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Large 4"
+      ]
+    },
+    {
+      "key": "gpt62astra",
+      "name": "GPT-6.2 Astra (Max)",
+      "organization": "openai",
+      "overall": 1413.3,
+      "coding": 1446.6,
+      "math": 1463.4,
+      "overallRank": 142,
+      "codingRank": 118,
+      "mathRank": 56,
+      "votes": 5268,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6.2 Astra (Max)"
+      ]
+    },
+    {
+      "key": "gpt54mini",
+      "name": "GPT-5.4 mini (High)",
+      "organization": "openai",
+      "overall": 1411.6,
+      "coding": 1438.4,
+      "math": 1418.1,
+      "overallRank": 145,
+      "codingRank": 130,
+      "mathRank": 134,
+      "votes": 62577,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.4 mini (High)"
+      ]
+    },
+    {
+      "key": "qwen3527b",
+      "name": "Qwen3.5-27B",
+      "organization": "alibaba",
+      "overall": 1408.8,
+      "coding": 1426.8,
+      "math": 1429.5,
+      "overallRank": 149,
+      "codingRank": 150,
+      "mathRank": 111,
+      "votes": 28351,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.5-27B"
+      ]
+    },
+    {
+      "key": "gpt5",
+      "name": "GPT-5 (High)",
+      "organization": "openai",
+      "overall": 1406.4,
+      "coding": 1436.3,
+      "math": 1398,
+      "overallRank": 154,
+      "codingRank": 133,
+      "mathRank": 170,
+      "votes": 31621,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5 (High)"
+      ]
+    },
+    {
+      "key": "minimaxm27",
+      "name": "MiniMax-M2.7",
+      "organization": "minimax",
+      "overall": 1404.6,
+      "coding": 1453.6,
+      "math": 1421.8,
+      "overallRank": 156,
+      "codingRank": 101,
+      "mathRank": 126,
+      "votes": 89144,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M2.7"
+      ]
+    },
+    {
+      "key": "inkling2small",
+      "name": "Inkling 2 Small",
+      "organization": "thinky",
+      "overall": 1402.8,
+      "coding": 1456.2,
+      "math": null,
+      "overallRank": 158,
+      "codingRank": 95,
+      "mathRank": null,
+      "votes": 2682,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Inkling 2 Small"
+      ]
+    },
+    {
+      "key": "step35flash",
+      "name": "Step-3.5-Flash",
+      "organization": "stepfun",
+      "overall": 1402.6,
+      "coding": 1435.2,
+      "math": 1406.7,
+      "overallRank": 159,
+      "codingRank": 137,
+      "mathRank": 159,
+      "votes": 59599,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Step-3.5-Flash"
+      ]
+    },
+    {
+      "key": "hunyuant1",
+      "name": "Hunyuan T1 (20250711)",
+      "organization": "tencent",
+      "overall": 1400.8,
+      "coding": 1389.6,
+      "math": 1415.3,
+      "overallRank": 161,
+      "codingRank": 195,
+      "mathRank": 143,
+      "votes": 4584,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Hunyuan T1 (20250711)"
+      ]
+    },
+    {
+      "key": "grok47",
+      "name": "Grok 4.7 (xHigh)",
+      "organization": "xai",
+      "overall": 1400.6,
+      "coding": 1424.2,
+      "math": 1412.4,
+      "overallRank": 163,
+      "codingRank": 155,
+      "mathRank": 146,
+      "votes": 26362,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.7 (xHigh)"
+      ]
+    },
+    {
+      "key": "qwen3vl235ba22b",
+      "name": "Qwen3-VL-235B-A22B-Thinking",
+      "organization": "alibaba",
+      "overall": 1400.6,
+      "coding": 1425.6,
+      "math": 1411.6,
+      "overallRank": 162,
+      "codingRank": 153,
+      "mathRank": 149,
+      "votes": 7824,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-VL-235B-A22B-Thinking"
+      ]
+    },
+    {
+      "key": "gpt6sol",
+      "name": "GPT-6 Sol (Max)",
+      "organization": "openai",
+      "overall": 1397.9,
+      "coding": 1447.6,
+      "math": 1398.3,
+      "overallRank": 165,
+      "codingRank": 113,
+      "mathRank": 169,
+      "votes": 23792,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6 Sol (Max)"
+      ]
+    },
+    {
+      "key": "claudehaiku55",
+      "name": "Claude Haiku 5.5 (High)",
+      "organization": "anthropic",
+      "overall": 1397.8,
+      "coding": 1452.2,
+      "math": 1435.2,
+      "overallRank": 166,
+      "codingRank": 106,
+      "mathRank": 97,
+      "votes": 18415,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Haiku 5.5 (High)"
+      ]
+    },
+    {
+      "key": "qwen35flash",
+      "name": "Qwen3.5-Flash",
+      "organization": "alibaba",
+      "overall": 1397.2,
+      "coding": 1412,
+      "math": 1407.4,
+      "overallRank": 167,
+      "codingRank": 171,
+      "mathRank": 156,
+      "votes": 60964,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.5-Flash"
+      ]
+    },
+    {
+      "key": "grok43",
+      "name": "Grok 4.3",
+      "organization": "xai",
+      "overall": 1396.8,
+      "coding": 1413.9,
+      "math": 1387.4,
+      "overallRank": 168,
+      "codingRank": 167,
+      "mathRank": 188,
+      "votes": 69922,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Grok 4.3"
+      ]
+    },
+    {
+      "key": "claudehaiku45",
+      "name": "Claude Haiku 4.5 (20251001)",
+      "organization": "anthropic",
+      "overall": 1396.5,
+      "coding": 1453.5,
+      "math": 1397.8,
+      "overallRank": 169,
+      "codingRank": 102,
+      "mathRank": 171,
+      "votes": 153535,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Claude Haiku 4.5 (20251001)"
+      ]
+    },
+    {
+      "key": "qwen3535ba3b",
+      "name": "Qwen3.5-35B-A3B",
+      "organization": "alibaba",
+      "overall": 1394.8,
+      "coding": 1409.8,
+      "math": 1403.5,
+      "overallRank": 172,
+      "codingRank": 174,
+      "mathRank": 163,
+      "votes": 30092,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3.5-35B-A3B"
+      ]
+    },
+    {
+      "key": "minimaxm21",
+      "name": "MiniMax-M2.1 Preview",
+      "organization": "minimax",
+      "overall": 1391.9,
+      "coding": 1421.2,
+      "math": 1396.6,
+      "overallRank": 175,
+      "codingRank": 158,
+      "mathRank": 174,
+      "votes": 17103,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M2.1 Preview"
+      ]
+    },
+    {
+      "key": "gpt6luna",
+      "name": "GPT-6 Luna (Max)",
+      "organization": "openai",
+      "overall": 1390.6,
+      "coding": 1433.7,
+      "math": 1410.9,
+      "overallRank": 176,
+      "codingRank": 139,
+      "mathRank": 151,
+      "votes": 120692,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-6 Luna (Max)"
+      ]
+    },
+    {
+      "key": "solarpro4",
+      "name": "Solar Pro 4",
+      "organization": "upstage",
+      "overall": 1388.3,
+      "coding": 1437.1,
+      "math": 1417.4,
+      "overallRank": 179,
+      "codingRank": 132,
+      "mathRank": 137,
+      "votes": 26958,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Solar Pro 4"
+      ]
+    },
+    {
+      "key": "qwen330ba3binstruct",
+      "name": "Qwen3-30B-A3B-Instruct (2507)",
+      "organization": "alibaba",
+      "overall": 1383.7,
+      "coding": 1416.4,
+      "math": 1395.3,
+      "overallRank": 180,
+      "codingRank": 164,
+      "mathRank": 178,
+      "votes": 23264,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-30B-A3B-Instruct (2507)"
+      ]
+    },
+    {
+      "key": "glm45air",
+      "name": "GLM-4.5-Air",
+      "organization": "zai",
+      "overall": 1383.6,
+      "coding": 1397.5,
+      "math": 1395.4,
+      "overallRank": 181,
+      "codingRank": 188,
+      "mathRank": 177,
+      "votes": 30590,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.5-Air"
+      ]
+    },
+    {
+      "key": "gpt41",
+      "name": "GPT-4.1 (2025-04-14)",
+      "organization": "openai",
+      "overall": 1382.9,
+      "coding": 1390.7,
+      "math": 1369.3,
+      "overallRank": 182,
+      "codingRank": 194,
+      "mathRank": 203,
+      "votes": 50211,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-4.1 (2025-04-14)"
+      ]
+    },
+    {
+      "key": "kimik2",
+      "name": "Kimi K2 Preview (0905)",
+      "organization": "moonshot",
+      "overall": 1380.1,
+      "coding": 1399.4,
+      "math": 1397.1,
+      "overallRank": 183,
+      "codingRank": 185,
+      "mathRank": 172,
+      "votes": 11567,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Kimi K2 Preview (0711)",
+        "Kimi K2 Preview (0905)"
+      ]
+    },
+    {
+      "key": "gemini25flashlite",
+      "name": "Gemini 2.5 Flash-Lite Preview (Non-Thinking, 09-2025)",
+      "organization": "google",
+      "overall": 1379.5,
+      "coding": 1372.9,
+      "math": 1373.2,
+      "overallRank": 184,
+      "codingRank": 212,
+      "mathRank": 197,
+      "votes": 47169,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini 2.5 Flash-Lite Preview (Non-Thinking, 09-2025)",
+        "Gemini 2.5 Flash-Lite Preview (Thinking, 06-17)"
+      ]
+    },
+    {
+      "key": "hunyuanturbos",
+      "name": "Hunyuan TurboS (20250416)",
+      "organization": "tencent",
+      "overall": 1377.1,
+      "coding": 1361.4,
+      "math": 1358.5,
+      "overallRank": 186,
+      "codingRank": 228,
+      "mathRank": 216,
+      "votes": 10619,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Hunyuan TurboS (20250226)",
+        "Hunyuan TurboS (20250416)"
+      ]
+    },
+    {
+      "key": "glm46v",
+      "name": "GLM-4.6V",
+      "organization": "zai",
+      "overall": 1376.3,
+      "coding": 1390.7,
+      "math": null,
+      "overallRank": 188,
+      "codingRank": 193,
+      "mathRank": null,
+      "votes": 2822,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.6V"
+      ]
+    },
+    {
+      "key": "deepseekv3",
+      "name": "DeepSeek-V3 (0324)",
+      "organization": "deepseek",
+      "overall": 1374.6,
+      "coding": 1367.8,
+      "math": 1372,
+      "overallRank": 189,
+      "codingRank": 218,
+      "mathRank": 201,
+      "votes": 44907,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "DeepSeek-V3",
+        "DeepSeek-V3 (0324)"
+      ]
+    },
+    {
+      "key": "gpt5mini",
+      "name": "GPT-5 mini (High)",
+      "organization": "openai",
+      "overall": 1373.6,
+      "coding": 1406.2,
+      "math": 1378.4,
+      "overallRank": 190,
+      "codingRank": 179,
+      "mathRank": 192,
+      "votes": 26691,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5 mini (High)"
+      ]
+    },
+    {
+      "key": "gpt54nano",
+      "name": "GPT-5.4 nano (High)",
+      "organization": "openai",
+      "overall": 1371.9,
+      "coding": 1404.1,
+      "math": 1405.4,
+      "overallRank": 192,
+      "codingRank": 181,
+      "mathRank": 160,
+      "votes": 61458,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5.4 nano (High)"
+      ]
+    },
+    {
+      "key": "qwen3next80ba3b",
+      "name": "Qwen3-Next-80B-A3B-Thinking",
+      "organization": "alibaba",
+      "overall": 1368.5,
+      "coding": 1391.6,
+      "math": 1398.3,
+      "overallRank": 197,
+      "codingRank": 191,
+      "mathRank": 168,
+      "votes": 13439,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-Next-80B-A3B-Thinking"
+      ]
+    },
+    {
+      "key": "gptoss120b",
+      "name": "gpt-oss-120b",
+      "organization": "openai",
+      "overall": 1365.4,
+      "coding": 1379.4,
+      "math": 1388.7,
+      "overallRank": 202,
+      "codingRank": 205,
+      "mathRank": 186,
+      "votes": 30104,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "gpt-oss-120b"
+      ]
+    },
+    {
+      "key": "lingflash20",
+      "name": "Ling-flash-2.0",
+      "organization": "ant-group",
+      "overall": 1361,
+      "coding": 1387.9,
+      "math": 1363.8,
+      "overallRank": 206,
+      "codingRank": 196,
+      "mathRank": 210,
+      "votes": 6919,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Ling-flash-2.0"
+      ]
+    },
+    {
+      "key": "minimaxm25",
+      "name": "MiniMax-M2.5",
+      "organization": "minimax",
+      "overall": 1359.3,
+      "coding": 1380.6,
+      "math": 1377.3,
+      "overallRank": 208,
+      "codingRank": 203,
+      "mathRank": 193,
+      "votes": 42349,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M2.5"
+      ]
+    },
+    {
+      "key": "gemma327bit",
+      "name": "Gemma 3 27B IT",
+      "organization": "google",
+      "overall": 1357.8,
+      "coding": 1322.1,
+      "math": 1312,
+      "overallRank": 209,
+      "codingRank": 250,
+      "mathRank": 238,
+      "votes": 46602,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 3 27B IT"
+      ]
+    },
+    {
+      "key": "qwen3coder480ba35binstruct",
+      "name": "Qwen3-Coder-480B-A35B-Instruct",
+      "organization": "alibaba",
+      "overall": 1356.4,
+      "coding": 1412.6,
+      "math": 1365.1,
+      "overallRank": 211,
+      "codingRank": 170,
+      "mathRank": 208,
+      "votes": 25143,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-Coder-480B-A35B-Instruct"
+      ]
+    },
+    {
+      "key": "glm47flash",
+      "name": "GLM-4.7-Flash",
+      "organization": "zai",
+      "overall": 1350.7,
+      "coding": 1382,
+      "math": 1355.6,
+      "overallRank": 217,
+      "codingRank": 200,
+      "mathRank": 219,
+      "votes": 11916,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.7-Flash"
+      ]
+    },
+    {
+      "key": "inkling2mini",
+      "name": "Inkling 2 Mini",
+      "organization": "thinky",
+      "overall": 1343.7,
+      "coding": 1430.9,
+      "math": null,
+      "overallRank": 220,
+      "codingRank": 147,
+      "mathRank": null,
+      "votes": 1793,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Inkling 2 Mini"
+      ]
+    },
+    {
+      "key": "minimaxm1",
+      "name": "MiniMax-M1",
+      "organization": "minimax",
+      "overall": 1342.7,
+      "coding": 1358.8,
+      "math": 1361,
+      "overallRank": 221,
+      "codingRank": 232,
+      "mathRank": 212,
+      "votes": 34218,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M1"
+      ]
+    },
+    {
+      "key": "gpt41mini",
+      "name": "GPT-4.1 mini (2025-04-14)",
+      "organization": "openai",
+      "overall": 1340.4,
+      "coding": 1367.3,
+      "math": 1342.8,
+      "overallRank": 222,
+      "codingRank": 219,
+      "mathRank": 226,
+      "votes": 38649,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-4.1 mini (2025-04-14)"
+      ]
+    },
+    {
+      "key": "minimaxm2",
+      "name": "MiniMax-M2",
+      "organization": "minimax",
+      "overall": 1340.1,
+      "coding": 1371.3,
+      "math": 1352.3,
+      "overallRank": 224,
+      "codingRank": 215,
+      "mathRank": 223,
+      "votes": 6826,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "MiniMax-M2"
+      ]
+    },
+    {
+      "key": "qwen332b",
+      "name": "Qwen3-32B",
+      "organization": "alibaba",
+      "overall": 1340,
+      "coding": 1357.5,
+      "math": 1398.5,
+      "overallRank": 225,
+      "codingRank": 233,
+      "mathRank": 167,
+      "votes": 3926,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-32B"
+      ]
+    },
+    {
+      "key": "gemma312bit",
+      "name": "Gemma 3 12B IT",
+      "organization": "google",
+      "overall": 1334.2,
+      "coding": 1281.1,
+      "math": 1307.3,
+      "overallRank": 232,
+      "codingRank": 285,
+      "mathRank": 242,
+      "votes": 3829,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 3 12B IT"
+      ]
+    },
+    {
+      "key": "glm45v",
+      "name": "GLM-4.5V",
+      "organization": "zai",
+      "overall": 1332.6,
+      "coding": 1347.5,
+      "math": 1353.7,
+      "overallRank": 234,
+      "codingRank": 238,
+      "mathRank": 221,
+      "votes": 4807,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4.5V"
+      ]
+    },
+    {
+      "key": "commanda",
+      "name": "Command A (03-2025)",
+      "organization": "cohere",
+      "overall": 1330.9,
+      "coding": 1329.9,
+      "math": 1300.4,
+      "overallRank": 236,
+      "codingRank": 246,
+      "mathRank": 247,
+      "votes": 55647,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Command A (03-2025)"
+      ]
+    },
+    {
+      "key": "glm4plus",
+      "name": "GLM-4-Plus (0111)",
+      "organization": "zai",
+      "overall": 1330.8,
+      "coding": 1290.4,
+      "math": 1287.4,
+      "overallRank": 237,
+      "codingRank": 275,
+      "mathRank": 254,
+      "votes": 5760,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GLM-4-Plus",
+        "GLM-4-Plus (0111)"
+      ]
+    },
+    {
+      "key": "qwq32b",
+      "name": "QwQ-32B",
+      "organization": "alibaba",
+      "overall": 1329,
+      "coding": 1332.8,
+      "math": 1358.9,
+      "overallRank": 240,
+      "codingRank": 245,
+      "mathRank": 214,
+      "votes": 25153,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "QwQ-32B",
+        "QwQ-32B-Preview"
+      ]
+    },
+    {
+      "key": "qwenplus",
+      "name": "Qwen-Plus (0125)",
+      "organization": "alibaba",
+      "overall": 1326.4,
+      "coding": 1328,
+      "math": 1325.9,
+      "overallRank": 241,
+      "codingRank": 247,
+      "mathRank": 230,
+      "votes": 5819,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen-Plus (0125)"
+      ]
+    },
+    {
+      "key": "gpt5nano",
+      "name": "GPT-5 nano (High)",
+      "organization": "openai",
+      "overall": 1320,
+      "coding": 1351.3,
+      "math": 1318.3,
+      "overallRank": 243,
+      "codingRank": 236,
+      "mathRank": 232,
+      "votes": 8116,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-5 nano (High)"
+      ]
+    },
+    {
+      "key": "granite428b",
+      "name": "Granite 4.2 8B",
+      "organization": "ibm",
+      "overall": 1318.5,
+      "coding": 1375,
+      "math": null,
+      "overallRank": 248,
+      "codingRank": 211,
+      "mathRank": null,
+      "votes": 3174,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Granite 4.2 8B"
+      ]
+    },
+    {
+      "key": "qwen330ba3b",
+      "name": "Qwen3-30B-A3B",
+      "organization": "alibaba",
+      "overall": 1316.8,
+      "coding": 1337,
+      "math": 1354.7,
+      "overallRank": 250,
+      "codingRank": 244,
+      "mathRank": 220,
+      "votes": 26125,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen3-30B-A3B"
+      ]
+    },
+    {
+      "key": "yilightning",
+      "name": "Yi Lightning",
+      "organization": "",
+      "overall": 1301.5,
+      "coding": 1312.3,
+      "math": 1299.7,
+      "overallRank": 257,
+      "codingRank": 258,
+      "mathRank": 249,
+      "votes": 27332,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Yi Lightning"
+      ]
+    },
+    {
+      "key": "gpt4o",
+      "name": "GPT-4o (2024-05-13)",
+      "organization": "openai",
+      "overall": 1300.4,
+      "coding": 1297.1,
+      "math": 1285.4,
+      "overallRank": 258,
+      "codingRank": 270,
+      "mathRank": 256,
+      "votes": 112881,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-4o (2024-05-13)",
+        "GPT-4o (2024-08-06)"
+      ]
+    },
+    {
+      "key": "gemma34bit",
+      "name": "Gemma 3 4B IT",
+      "organization": "google",
+      "overall": 1290.8,
+      "coding": 1230.1,
+      "math": 1239.1,
+      "overallRank": 267,
+      "codingRank": 312,
+      "mathRank": 295,
+      "votes": 4171,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 3 4B IT"
+      ]
+    },
+    {
+      "key": "gptoss20b",
+      "name": "gpt-oss-20b",
+      "organization": "openai",
+      "overall": 1287.6,
+      "coding": 1306.4,
+      "math": 1317.1,
+      "overallRank": 270,
+      "codingRank": 266,
+      "mathRank": 234,
+      "votes": 10393,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "gpt-oss-20b"
+      ]
+    },
+    {
+      "key": "gpt4omini",
+      "name": "GPT-4o mini (2024-07-18)",
+      "organization": "openai",
+      "overall": 1286.4,
+      "coding": 1289.6,
+      "math": 1267.4,
+      "overallRank": 274,
+      "codingRank": 277,
+      "mathRank": 278,
+      "votes": 68705,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-4o mini (2024-07-18)"
+      ]
+    },
+    {
+      "key": "gpt41nano",
+      "name": "GPT-4.1 nano (2025-04-14)",
+      "organization": "openai",
+      "overall": 1284.8,
+      "coding": 1305.5,
+      "math": 1274.3,
+      "overallRank": 275,
+      "codingRank": 267,
+      "mathRank": 265,
+      "votes": 6103,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "GPT-4.1 nano (2025-04-14)"
+      ]
+    },
+    {
+      "key": "qwenmax",
+      "name": "Qwen-Max (0919)",
+      "organization": "alibaba",
+      "overall": 1281.9,
+      "coding": 1288,
+      "math": 1275,
+      "overallRank": 279,
+      "codingRank": 278,
+      "mathRank": 263,
+      "votes": 16478,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen-Max (0919)"
+      ]
+    },
+    {
+      "key": "mistralsmall3124binstruct",
+      "name": "Mistral Small 3.1 24B Instruct (2503)",
+      "organization": "mistral",
+      "overall": 1277.1,
+      "coding": 1308.9,
+      "math": 1260.9,
+      "overallRank": 286,
+      "codingRank": 262,
+      "mathRank": 283,
+      "votes": 32649,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Small 3.1 24B Instruct (2503)"
+      ]
+    },
+    {
+      "key": "llama3370binstruct",
+      "name": "Llama 3.3 70B Instruct",
+      "organization": "meta",
+      "overall": 1274.3,
+      "coding": 1268.1,
+      "math": 1267.1,
+      "overallRank": 287,
+      "codingRank": 295,
+      "mathRank": 279,
+      "votes": 54472,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Llama 3.3 70B Instruct"
+      ]
+    },
+    {
+      "key": "qwen2572binstruct",
+      "name": "Qwen2.5-72B-Instruct",
+      "organization": "alibaba",
+      "overall": 1269,
+      "coding": 1292.4,
+      "math": 1282.6,
+      "overallRank": 293,
+      "codingRank": 273,
+      "mathRank": 259,
+      "votes": 39406,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen2.5-72B-Instruct"
+      ]
+    },
+    {
+      "key": "mistrallarge",
+      "name": "Mistral Large (2411)",
+      "organization": "mistral",
+      "overall": 1265.3,
+      "coding": 1275.4,
+      "math": 1261.1,
+      "overallRank": 295,
+      "codingRank": 288,
+      "mathRank": 282,
+      "votes": 28073,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Large (2402)",
+        "Mistral Large (2411)"
+      ]
+    },
+    {
+      "key": "llama3170binstruct",
+      "name": "Llama 3.1 70B Instruct",
+      "organization": "meta",
+      "overall": 1260.9,
+      "coding": 1259.6,
+      "math": 1251.7,
+      "overallRank": 301,
+      "codingRank": 300,
+      "mathRank": 285,
+      "votes": 55240,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Llama 3.1 70B Instruct"
+      ]
+    },
+    {
+      "key": "mistralsmall24binstruct",
+      "name": "Mistral Small 24B Instruct (2501)",
+      "organization": "mistral",
+      "overall": 1233.5,
+      "coding": 1245.7,
+      "math": 1240.2,
+      "overallRank": 310,
+      "codingRank": 306,
+      "mathRank": 294,
+      "votes": 14681,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Mistral Small 24B Instruct (2501)"
+      ]
+    },
+    {
+      "key": "gemma227bit",
+      "name": "Gemma 2 27B IT",
+      "organization": "google",
+      "overall": 1231.4,
+      "coding": 1210.9,
+      "math": 1212,
+      "overallRank": 311,
+      "codingRank": 320,
+      "mathRank": 311,
+      "votes": 75754,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemma 2 27B IT"
+      ]
+    },
+    {
+      "key": "qwen25coder32binstruct",
+      "name": "Qwen2.5-Coder-32B-Instruct",
+      "organization": "alibaba",
+      "overall": 1230,
+      "coding": 1275.6,
+      "math": 1250.5,
+      "overallRank": 312,
+      "codingRank": 287,
+      "mathRank": 289,
+      "votes": 5432,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Qwen2.5-Coder-32B-Instruct"
+      ]
+    },
+    {
+      "key": "commandr",
+      "name": "Command R+ (08-2024)",
+      "organization": "cohere",
+      "overall": 1228.9,
+      "coding": 1187,
+      "math": 1187.8,
+      "overallRank": 313,
+      "codingRank": 333,
+      "mathRank": 321,
+      "votes": 9866,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Command R",
+        "Command R (08-2024)",
+        "Command R+",
+        "Command R+ (08-2024)"
+      ]
+    },
+    {
+      "key": "phi4",
+      "name": "Phi-4",
+      "organization": "microsoft",
+      "overall": 1216.7,
+      "coding": 1231.3,
+      "math": 1245.8,
+      "overallRank": 325,
+      "codingRank": 310,
+      "mathRank": 290,
+      "votes": 24126,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Phi-4"
+      ]
+    },
+    {
+      "key": "ministral8b",
+      "name": "Ministral 8B (2410)",
+      "organization": "mistral",
+      "overall": 1190.9,
+      "coding": 1201.9,
+      "math": 1188.2,
+      "overallRank": 335,
+      "codingRank": 325,
+      "mathRank": 319,
+      "votes": 4781,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Ministral 8B (2410)"
+      ]
+    },
+    {
+      "key": "llama318binstruct",
+      "name": "Llama 3.1 8B Instruct",
+      "organization": "meta",
+      "overall": 1186.6,
+      "coding": 1194.8,
+      "math": 1179.2,
+      "overallRank": 338,
+      "codingRank": 329,
+      "mathRank": 328,
+      "votes": 49605,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Llama 3.1 8B Instruct"
+      ]
+    },
+    {
+      "key": "geminipro",
+      "name": "Gemini Pro (Dev API)",
+      "organization": "google",
+      "overall": 1148.8,
+      "coding": 1107.8,
+      "math": 1132.1,
+      "overallRank": 355,
+      "codingRank": 368,
+      "mathRank": 351,
+      "votes": 18354,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Gemini Pro",
+        "Gemini Pro (Dev API)"
+      ]
+    },
+    {
+      "key": "llama323binstruct",
+      "name": "Llama 3.2 3B Instruct",
+      "organization": "meta",
+      "overall": 1109.5,
+      "coding": 1097.7,
+      "math": 1125.9,
+      "overallRank": 372,
+      "codingRank": 372,
+      "mathRank": 353,
+      "votes": 7936,
+      "publishDate": "2026-11-22",
+      "variants": [
+        "Llama 3.2 3B Instruct"
+      ]
+    }
+  ]
+}

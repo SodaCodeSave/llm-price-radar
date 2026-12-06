@@ -144,6 +144,10 @@ export interface AAEntry {
   isReasoning: boolean;
   openWeights: boolean;
   parameters?: number | null;
+  /** 幻觉率指标，越低越好 */
+  omniscience?: number | null;
+  /** AA 页面分项原始分（0~1），键名沿用 AA 的 benchmark slug */
+  benchmarks?: Record<string, number | null> | null;
 }
 
 /** AA 排行榜数据集（快照或实时） */
@@ -152,6 +156,8 @@ export interface AADataset {
   source: string;
   sourceUrl: string;
   fetchedAt: string;
+  /** 评测分数最近一次发生变化的时间；抓取本身不代表榜单更新 */
+  scoresUpdatedAt?: string | null;
   models: AAEntry[];
 }
 
@@ -172,7 +178,60 @@ export interface AAEntryMatch extends AAMetric {
   model: ModelView;
 }
 
-export type LeaderboardSort = 'intelligence' | 'value' | 'price' | 'context';
+export type LeaderboardSort =
+  | 'intelligence'
+  | 'overall'
+  | 'value'
+  | 'price'
+  | 'context'
+  | 'coding'
+  | 'math'
+  | 'speed'
+  | 'ttft';
+
+/** 评测榜来源，分数只在同一来源内比较 */
+export type ScoreSource = 'aa' | 'lmarena';
+
+/** 单个模型按来源归并后的能力分数 */
+export interface CapabilityScores {
+  intelligence: number | null;
+  coding: number | null;
+  math: number | null;
+  speed: number | null;
+  ttft: number | null;
+  /** 每个维度实际使用的榜单来源 */
+  sources: Partial<Record<'intelligence' | 'coding' | 'math' | 'speed' | 'ttft', ScoreSource>>;
+  evaluatedAt: string | null;
+}
+
+/** LMArena 排行榜中的单个模型 */
+export interface LMArenaEntry {
+  key: string;
+  name: string;
+  organization: string;
+  overall: number | null;
+  coding: number | null;
+  math: number | null;
+  overallRank: number | null;
+  codingRank: number | null;
+  mathRank: number | null;
+  votes: number | null;
+  publishDate: string | null;
+  variants: string[];
+}
+
+/** LMArena 排行榜离线快照 */
+export interface LMArenaDataset {
+  schemaVersion: number;
+  source: string;
+  sourceUrl: string;
+  fetchedAt: string;
+  publishDate: string | null;
+  scoreScale: string;
+  /** 全榜条目数；快照只保留本地能匹配的部分，名次分母要用这个 */
+  totalModels?: number | null;
+  models: LMArenaEntry[];
+}
 
 /** 订阅套餐条目（Plan 价格对比） */
 export interface PlanEntry {

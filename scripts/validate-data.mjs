@@ -9,6 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MIN_MODELS = 150;
 const MIN_VENDORS = 8;
 const MIN_AA_MODELS = 100;
+const MIN_ARENA_MODELS = 50;
 const MIN_PLANS = 10;
 
 const errors = [];
@@ -76,6 +77,9 @@ if (aa) {
   const models = Array.isArray(aa.models) ? aa.models : [];
   check(models.length >= MIN_AA_MODELS, `AA 只有 ${models.length} 条，低于阈值 ${MIN_AA_MODELS}`);
   check(isDate(aa.fetchedAt), 'aa.fetchedAt 不是合法时间');
+  if (aa.scoresUpdatedAt !== null && aa.scoresUpdatedAt !== undefined) {
+    check(isDate(aa.scoresUpdatedAt), 'aa.scoresUpdatedAt 不是合法时间');
+  }
   checkUniqueIds(models, 'aa.models');
   for (const entry of models) {
     if (!isPrice(entry.price1mInput) || !isPrice(entry.price1mOutput)) {
@@ -84,7 +88,80 @@ if (aa) {
     if (entry.intelligenceIndex !== null && !isNum(entry.intelligenceIndex)) {
       errors.push(`AA ${entry.id} 的 intelligenceIndex 非法`);
     }
+    for (const field of [
+      'intelligenceIndex',
+      'codingIndex',
+      'mathIndex',
+      'outputSpeed',
+      'latencyFirstToken',
+      'cacheHitPrice',
+      'parameters',
+      'omniscience',
+    ]) {
+      const value = entry[field];
+      if (value !== null && value !== undefined && !isNum(value)) {
+        errors.push(`AA ${entry.id} 的 ${field} 必须是 number 或 null：${value}`);
+      }
+    }
+    if (entry.benchmarks !== null && entry.benchmarks !== undefined) {
+      if (typeof entry.benchmarks !== 'object' || Array.isArray(entry.benchmarks)) {
+        errors.push(`AA ${entry.id} 的 benchmarks 必须是对象或 null`);
+      } else {
+        for (const [key, value] of Object.entries(entry.benchmarks)) {
+          if (value !== null && !(isNum(value) && value >= 0 && value <= 1)) {
+            errors.push(`AA ${entry.id} 的分项 ${key} 必须是 0~1 之间的 number 或 null：${value}`);
+          }
+        }
+      }
+    }
   }
+  const speed = models.filter((entry) => isNum(entry.outputSpeed)).length;
+  const coding = models.filter((entry) => isNum(entry.codingIndex)).length;
+  const terminal = models.filter((entry) => isNum(entry.benchmarks?.['terminalbench-hard'])).length;
+  const gpqa = models.filter((entry) => isNum(entry.benchmarks?.['gpqa-diamond'])).length;
+  console.log(
+    `[validate] AA 能力覆盖：速度 ${speed} · Agent 编程 ${terminal} · 科学推理 ${gpqa} · 编程指数 ${coding} · 智能 ${aa.models.filter((m) => isNum(m.intelligenceIndex)).length}`,
+  );
+}
+
+/* ---------- LMArena 排行榜 ---------- */
+const arena = load('lmarena.json');
+if (arena) {
+  const models = Array.isArray(arena.models) ? arena.models : [];
+  check(models.length >= MIN_ARENA_MODELS, `LMArena 只有 ${models.length} 条，低于阈值 ${MIN_ARENA_MODELS}`);
+  check(arena.schemaVersion === 1, 'LMArena schemaVersion 不是 1');
+  check(isDate(arena.fetchedAt), 'lmarena.fetchedAt 不是合法时间');
+  check(typeof arena.publishDate === 'string' && isDate(arena.publishDate), 'lmarena.publishDate 不是合法日期');
+  check(
+    typeof arena.sourceUrl === 'string' && arena.sourceUrl.startsWith('https://'),
+    'lmarena.sourceUrl 不是 https 地址',
+  );
+  check(arena.scoreScale === 'arena-rating', 'lmarena.scoreScale 不是预期量纲');
+  if (arena.totalModels !== null && arena.totalModels !== undefined) {
+    check(
+      Number.isInteger(arena.totalModels) && arena.totalModels >= models.length,
+      `lmarena.totalModels 必须是不小于快照条数(${models.length})的整数：${arena.totalModels}`,
+    );
+  }
+  checkUniqueIds(models, 'lmarena.models', 'key');
+  for (const entry of models) {
+    for (const field of ['overall', 'coding', 'math']) {
+      const value = entry[field];
+      if (value !== null && (!isNum(value) || value < 0)) {
+        errors.push(`LMArena ${entry.key} 的 ${field} 非法：${value}`);
+      }
+    }
+    for (const field of ['overallRank', 'codingRank', 'mathRank', 'votes']) {
+      const value = entry[field];
+      if (value !== null && (!Number.isInteger(value) || value < 0)) {
+        errors.push(`LMArena ${entry.key} 的 ${field} 非法：${value}`);
+      }
+    }
+    if (!Array.isArray(entry.variants)) errors.push(`LMArena ${entry.key} 缺少 variants`);
+  }
+  console.log(
+    `[validate] LMArena 能力覆盖：编程 ${models.filter((m) => isNum(m.coding)).length} · 数学 ${models.filter((m) => isNum(m.math)).length} · 评测日期 ${arena.publishDate}`,
+  );
 }
 
 /* ---------- 订阅套餐 ---------- */
@@ -111,5 +188,5 @@ if (errors.length) {
 }
 
 console.log(
-  `[validate] OK · 价格 ${pricing.models.length} 模型 / ${pricing.vendors.length} 平台 · AA ${aa.models.length} · 套餐 ${plans.plans.length} 档`,
+  `[validate] OK · 价格 ${pricing?.models.length ?? 0} 模型 / ${pricing?.vendors.length ?? 0} 平台 · AA ${aa?.models.length ?? 0} · LMArena ${arena?.models.length ?? 0} · 套餐 ${plans?.plans.length ?? 0} 档`,
 );

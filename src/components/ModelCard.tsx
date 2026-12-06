@@ -2,7 +2,8 @@ import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { LATEST_CHANGES } from '../lib/changes';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
-import type { AAMetric, DisplayUnit, ModelGroup } from '../types';
+import { hasAnyScore } from '../lib/capabilities';
+import type { AAMetric, CapabilityScores, DisplayUnit, ModelGroup } from '../types';
 
 interface ModelCardProps {
   group: ModelGroup;
@@ -16,6 +17,7 @@ interface ModelCardProps {
   onTagClick: (tag: string) => void;
   onToggleCompare: (group: ModelGroup) => void;
   metric?: AAMetric;
+  capability?: CapabilityScores;
 }
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -52,6 +54,7 @@ export function ModelCard({
   onTagClick,
   onToggleCompare,
   metric,
+  capability,
 }: ModelCardProps) {
   const model = group.display;
   const inputValue = fromPerMillion(model.inputPerM, unit);
@@ -206,7 +209,7 @@ export function ModelCard({
           </div>
         ) : null}
 
-        {(model.tags?.length ?? 0) > 0 || (model.tiers?.length ?? 0) > 0 || metric || multi || sizeLabel ? (
+        {(model.tags?.length ?? 0) > 0 || (model.tiers?.length ?? 0) > 0 || metric || capability || multi || sizeLabel ? (
           <div className="card__tags">
             {sizeLabel ? (
               <span className="tag tag--size" title={`参数规模 ${sizeLabel}${params?.activeB ? `，激活 ${params.activeB}B` : ''}`}>
@@ -225,6 +228,11 @@ export function ModelCard({
                 <Icon name="sparkle" size={11} className="ic--sm" />
                 AA {metric.entry.intelligenceIndex.toFixed(1)}
                 {metric.valueRank ? ` · 性价比 #${metric.valueRank}` : ''}
+              </span>
+            ) : null}
+            {capability && !hasAnyScore(capability) ? (
+              <span className="tag" title="当前收录的评测榜单均未覆盖该模型，不代表能力低">
+                暂无评测
               </span>
             ) : null}
             {model.tiers?.length ? (
