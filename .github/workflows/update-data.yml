@@ -35,6 +35,7 @@ on:
           - scnet
           - openrouter
           - aa
+          - aa-agents
           - lmarena
           - plans
           - meta
@@ -180,6 +181,11 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'
         continue-on-error: true
         run: npm run data:aa
+
+      - name: 抓 AA 编程 Agent 榜
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa-agents'
+        continue-on-error: true
+        run: npm run data:aa-agents
 
       - name: 抓 LMArena 竞技场分数
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'lmarena'

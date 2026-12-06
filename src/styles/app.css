@@ -2278,6 +2278,21 @@ button.tag:hover {
   }
 }
 
+/* Coding Agent 榜：指数 / 单任务成本 / Agent 用时 + 本地价格 */
+@media (min-width: 901px) {
+  .lb--agents .lb__head,
+  .lb--agents .lb__row {
+    grid-template-columns: 36px minmax(170px, 1.6fr) repeat(3, minmax(74px, 1fr)) 132px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .lb--agents .lb__head,
+  .lb--agents .lb__row {
+    grid-template-columns: 36px minmax(170px, 1.6fr) repeat(2, minmax(78px, 1fr)) 132px;
+  }
+}
+
 .lb__head {
   background: var(--md-sys-color-surface-container);
   border-bottom: 1px solid var(--md-sys-color-outline-variant);

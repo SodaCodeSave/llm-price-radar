@@ -192,6 +192,38 @@ export type LeaderboardSort =
 /** 评测榜来源，分数只在同一来源内比较 */
 export type ScoreSource = 'aa' | 'lmarena';
 
+/** AA Coding Agent Index 的单条 harness × 模型记录 */
+export interface CodingAgentRow {
+  id: string;
+  /** harness（Codex、Claude Code、OpenCode 等） */
+  agent: string | null;
+  agentName: string | null;
+  provider: string | null;
+  model: string | null;
+  /** 页面展示名，形如「Claude Code - Claude Fable 5.2 (Xhigh)」 */
+  label: string | null;
+  /** 多模型组合的路由 agent，分数不代表单一模型 */
+  isRouter: boolean;
+  /** Coding Agent Index 原始值 0~1 */
+  index: number;
+  costPerTask: number | null;
+  agentSeconds: number | null;
+  tokensPerTask: number | null;
+  cacheHitRate: number | null;
+  safetyRefusalRate: number | null;
+  components: Record<string, { label: string; weight: number | null; reward: number | null }> | null;
+}
+
+/** AA Coding Agent 榜单快照 */
+export interface CodingAgentDataset {
+  schemaVersion: number;
+  source: string;
+  sourceUrl: string;
+  fetchedAt: string;
+  components: { key: string; label: string; weight: number | null }[] | null;
+  rows: CodingAgentRow[];
+}
+
 /** 单个模型按来源归并后的能力分数 */
 export interface CapabilityScores {
   intelligence: number | null;

@@ -40,6 +40,8 @@
     "data:openrouter": "node scripts/scrapers/scrape-openrouter.mjs && node scripts/builders/build-openrouter.mjs",
     "data:aa": "node scripts/scrapers/fetch-aa.mjs",
     "data:aa:debug": "node scripts/scrapers/fetch-aa.mjs --debug-keys",
+    "data:aa-agents": "node scripts/scrapers/fetch-aa-agents.mjs",
+    "data:aa-agents:debug": "node scripts/scrapers/fetch-aa-agents.mjs --debug-keys",
     "data:lmarena": "node scripts/scrapers/fetch-lmarena.mjs",
     "data:lmarena:debug": "node scripts/scrapers/fetch-lmarena.mjs --debug-keys",
     "data:plans": "node scripts/scrapers/scrape-plans.mjs",
@@ -47,7 +49,7 @@
     "data:holidays": "node scripts/fetch-holidays.mjs",
     "data:diff": "node scripts/diff-history.mjs",
     "data:page": "node scripts/scrapers/grab.mjs",
-    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:baichuan && npm run data:lingyiwanwu && npm run data:deepseek && npm run data:zhipu && npm run data:stepfun && npm run data:minimax && npm run data:baidu && npm run data:aliyun && npm run data:doubao && npm run data:xfyun && npm run data:sensenova && npm run data:ppio && npm run data:mimo && npm run data:qiniu && npm run data:ucloud && npm run data:scnet && npm run data:openrouter && npm run data:aa && npm run data:lmarena && npm run data:plans && npm run data:meta",
+    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:baichuan && npm run data:lingyiwanwu && npm run data:deepseek && npm run data:zhipu && npm run data:stepfun && npm run data:minimax && npm run data:baidu && npm run data:aliyun && npm run data:doubao && npm run data:xfyun && npm run data:sensenova && npm run data:ppio && npm run data:mimo && npm run data:qiniu && npm run data:ucloud && npm run data:scnet && npm run data:openrouter && npm run data:aa && npm run data:aa-agents && npm run data:lmarena && npm run data:plans && npm run data:meta",
     "data:api": "node scripts/gen-api.mjs",
     "validate:data": "node scripts/validate-data.mjs"
   },

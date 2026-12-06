@@ -4,16 +4,22 @@ import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField } from '../ui/controls';
 import { AA_DOC_URL, formatUsd, normalizeName } from '../lib/aa';
 import { SCORE_SOURCE_LABEL, isScoreStale } from '../lib/capabilities';
-import { formatPrice } from '../lib/pricing';
+import { formatPrice, normalizeModelKey } from '../lib/pricing';
+import agentSnapshot from '../data/aa-coding-agents.json';
 import type {
   AAEntry,
   AAEntryMatch,
   AADataset,
+  CodingAgentDataset,
+  CodingAgentRow,
   LMArenaDataset,
   LMArenaEntry,
   LeaderboardSort,
   ModelView,
 } from '../types';
+
+/** AA Coding Agent 快照：随站点发布，运行时不做远程请求 */
+const CODING_AGENTS = agentSnapshot as unknown as CodingAgentDataset;
 
 interface LeaderboardPageProps {
   aa: AADataset;
@@ -25,7 +31,16 @@ interface LeaderboardPageProps {
   onOpenModel: (model: ModelView) => void;
 }
 
-type ScoreSourceView = 'aa' | 'lmarena';
+type ScoreSourceView = 'aa' | 'lmarena' | 'agents';
+
+/** Coding Agent 榜自己的排序键，与另外两榜不共用 */
+type AgentSort = 'index' | 'cost' | 'speed';
+
+const AGENT_SORTS: { key: AgentSort; label: string }[] = [
+  { key: 'index', label: 'Coding Agent 指数' },
+  { key: 'cost', label: '单任务成本' },
+  { key: 'speed', label: 'Agent 用时' },
+];
 
 const AA_SORT_LABEL: Record<LeaderboardSort, string> = {
   intelligence: '智能指数',
@@ -73,6 +88,13 @@ function benchText(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)}%`;
 }
 
+/** 秒数转「1h 23m」或「42m」 */
+function formatDuration(seconds: number): string {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.round((seconds % 3600) / 60);
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
+
 /** 空值恒排最后，不参与比较 */
 function desc(a: number | null | undefined, b: number | null | undefined): number {
   return (b ?? -Infinity) - (a ?? -Infinity);
@@ -111,6 +133,8 @@ export function LeaderboardPage({
   const [query, setQuery] = useState('');
   const [source, setSource] = useState<ScoreSourceView>('aa');
   const [sort, setSort] = useState<LeaderboardSort>('intelligence');
+  const [agentSort, setAgentSort] = useState<AgentSort>('index');
+  const [agentDedupe, setAgentDedupe] = useState(true);
   const [matchedOnly, setMatchedOnly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   const [reasoningOnly, setReasoningOnly] = useState(false);
@@ -160,7 +184,32 @@ export function LeaderboardPage({
     });
   }, [lmarena.models, q, sort, localByKey]);
 
-  const rows = source === 'aa' ? aaRows : arenaRows;
+  const agentRows = useMemo(() => {
+    const list = CODING_AGENTS.rows.filter((row) => {
+      if (!q) return true;
+      return (
+        normalizeName(row.label ?? '').includes(q) ||
+        normalizeName(row.model ?? '').includes(q) ||
+        normalizeName(row.agentName ?? '').includes(q)
+      );
+    });
+    // 同一模型被多个 harness 测过，默认只保留最高的那一条
+    const picked = agentDedupe
+      ? [...list.reduce((best, row) => {
+          const key = normalizeModelKey(row.model ?? row.label ?? '');
+          const current = best.get(key);
+          if (!current || row.index > current.index) best.set(key, row);
+          return best;
+        }, new Map<string, CodingAgentRow>()).values()]
+      : list;
+    return [...picked].sort((a, b) => {
+      if (agentSort === 'cost') return asc(a.costPerTask, b.costPerTask);
+      if (agentSort === 'speed') return asc(a.agentSeconds, b.agentSeconds);
+      return desc(a.index, b.index);
+    });
+  }, [q, agentSort, agentDedupe]);
+
+  const rows = source === 'aa' ? aaRows : source === 'lmarena' ? arenaRows : agentRows;
   const visibleSorts = source === 'aa' ? AA_SORTS : ARENA_SORTS;
   const sortLabel = (key: LeaderboardSort) =>
     source === 'aa' ? AA_SORT_LABEL[key] : (ARENA_SORT_LABEL[key] ?? AA_SORT_LABEL[key]);
@@ -173,21 +222,30 @@ export function LeaderboardPage({
     () => Math.max(1, ...lmarena.models.map((entry) => entry.overall ?? 0)),
     [lmarena.models],
   );
+  const maxAgentIndex = useMemo(
+    () => Math.max(1, ...CODING_AGENTS.rows.map((row) => row.index)),
+    [],
+  );
 
   /** 名次分母用全榜条目数，快照只保留能匹配本地价格的那部分 */
   const arenaTotal = lmarena.totalModels && lmarena.totalModels > 0 ? lmarena.totalModels : lmarena.models.length;
 
   const scoredCount = aa.models.filter((entry) => entry.intelligenceIndex !== null).length;
   const matchedCount = matches.size;
+  const agentMatchedCount = CODING_AGENTS.rows.filter((row) => localByKey.has(normalizeModelKey(row.model ?? ''))).length;
   // AA 每周都会重抓，但评测分数可能长期不变；日期用分数最近一次变化的时刻
   const sourceDate =
-    source === 'aa' ? (aa.scoresUpdatedAt ?? aa.fetchedAt) : lmarena.publishDate;
+    source === 'aa'
+      ? (aa.scoresUpdatedAt ?? aa.fetchedAt)
+      : source === 'lmarena'
+        ? lmarena.publishDate
+        : CODING_AGENTS.fetchedAt;
   const sourceStale = isScoreStale(sourceDate);
 
   const switchSource = (next: ScoreSourceView) => {
     if (next === source) return;
     setSource(next);
-    setSort(next === 'aa' ? 'intelligence' : 'overall');
+    if (next !== 'agents') setSort(next === 'aa' ? 'intelligence' : 'overall');
   };
 
   return (
@@ -195,8 +253,9 @@ export function LeaderboardPage({
       <div className="page-head">
         <h2>能力排行榜</h2>
         <p>
-          AA 提供智能指数、速度与首字延迟；LMArena 提供盲测竞技分与编程 / 数学分类分。
-          两套分数量纲不同，只在同一榜单内排序，不合成综合分。
+          AA 提供智能指数、速度与首字延迟；LMArena 提供盲测竞技分与编程 / 数学分类分；
+          AA 编程 Agent 榜按「模型 × harness」给出 Coding Agent 指数与单任务成本。
+          三套分数量纲不同，只在同一榜单内排序，不合成综合分。
         </p>
       </div>
 
@@ -204,14 +263,18 @@ export function LeaderboardPage({
         <div className="stat">
           <div className="stat__label">
             <Icon name="pricing" size={12} className="ic--sm" />
-            榜上模型
+            {source === 'agents' ? '榜上组合' : '榜上模型'}
           </div>
           <div className="stat__value">
-            {source === 'aa' ? aa.models.length : lmarena.models.length}
+            {source === 'aa' ? aa.models.length : source === 'lmarena' ? lmarena.models.length : CODING_AGENTS.rows.length}
             <small>个</small>
           </div>
           <div className="stat__sub">
-            {source === 'aa' ? `其中 ${scoredCount} 个有智能指数` : `其中 ${lmarena.models.filter((m) => m.coding !== null).length} 个有编程分`}
+            {source === 'aa'
+              ? `其中 ${scoredCount} 个有智能指数`
+              : source === 'lmarena'
+                ? `其中 ${lmarena.models.filter((m) => m.coding !== null).length} 个有编程分`
+                : `${CODING_AGENTS.rows.filter((r) => !r.isRouter).length} 个单一模型，其余为路由组合`}
           </div>
         </div>
         <div className="stat">
@@ -220,7 +283,11 @@ export function LeaderboardPage({
             已匹配本地价格
           </div>
           <div className="stat__value">
-            {source === 'aa' ? matchedCount : lmarena.models.filter((m) => localByKey.has(m.key)).length}
+            {source === 'aa'
+              ? matchedCount
+              : source === 'lmarena'
+                ? lmarena.models.filter((m) => localByKey.has(m.key)).length
+                : agentMatchedCount}
             <small>个</small>
           </div>
           <div className="stat__sub">可点击跳转价格详情</div>
@@ -231,11 +298,11 @@ export function LeaderboardPage({
             数据来源
           </div>
           <div className="stat__value" style={{ fontSize: 18, lineHeight: '26px' }}>
-            {SCORE_SOURCE_LABEL[source]}
+            {source === 'agents' ? 'AA 编程 Agent' : SCORE_SOURCE_LABEL[source]}
           </div>
           <div className="stat__sub">
             {sourceDate
-              ? `${new Date(sourceDate).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })} ${source === 'aa' ? '评测更新' : '评测日期'}`
+              ? `${new Date(sourceDate).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })} ${source === 'lmarena' ? '评测日期' : '评测更新'}`
               : '日期未知'}
           </div>
         </div>
@@ -272,10 +339,20 @@ export function LeaderboardPage({
         <div className="filter-row">
           <FilterChip label="AA 评测" selected={source === 'aa'} onClick={() => switchSource('aa')} />
           <FilterChip label="LMArena 竞技场" selected={source === 'lmarena'} onClick={() => switchSource('lmarena')} />
+          <FilterChip label="AA 编程 Agent" selected={source === 'agents'} onClick={() => switchSource('agents')} />
           <span className="filter-divider" />
-          {visibleSorts.map((key) => (
-            <FilterChip key={key} label={sortLabel(key)} selected={sort === key} onClick={() => setSort(key)} />
-          ))}
+          {source === 'agents'
+            ? AGENT_SORTS.map((item) => (
+                <FilterChip
+                  key={item.key}
+                  label={item.label}
+                  selected={agentSort === item.key}
+                  onClick={() => setAgentSort(item.key)}
+                />
+              ))
+            : visibleSorts.map((key) => (
+                <FilterChip key={key} label={sortLabel(key)} selected={sort === key} onClick={() => setSort(key)} />
+              ))}
           {source === 'aa' ? (
             <>
               <span className="filter-divider" />
@@ -284,44 +361,75 @@ export function LeaderboardPage({
               <FilterChip label="推理模型" selected={reasoningOnly} onClick={() => setReasoningOnly((v) => !v)} />
             </>
           ) : null}
+          {source === 'agents' ? (
+            <>
+              <span className="filter-divider" />
+              <FilterChip
+                label="每模型只留最佳"
+                selected={agentDedupe}
+                onClick={() => setAgentDedupe((v) => !v)}
+              />
+            </>
+          ) : null}
         </div>
       </div>
 
       <div className="result-bar">
-        <span className="result-bar__count">共 {rows.length} 个模型</span>
+        <span className="result-bar__count">
+          共 {rows.length} {source === 'agents' ? '个组合' : '个模型'}
+        </span>
         <span className="result-bar__hint">
-          {source === 'aa' ? 'AA 快照 · 价格单位美元 / 百万 tokens' : `LMArena ${lmarena.scoreScale} · 全榜 ${arenaTotal} 个 · 同源名次，不跨榜比较`}
+          {source === 'aa'
+            ? 'AA 快照 · 价格单位美元 / 百万 tokens'
+            : source === 'lmarena'
+              ? `LMArena ${lmarena.scoreScale} · 全榜 ${arenaTotal} 个 · 同源名次，不跨榜比较`
+              : 'Coding Agent 指数 = FrontierCode + SWE-Atlas + Terminal-Bench 等权合成 · 成本为单任务均值'}
         </span>
         <span className="result-bar__spacer" />
         <a
           className="result-bar__link"
-          href={source === 'aa' ? AA_DOC_URL : lmarena.sourceUrl}
+          href={source === 'aa' ? AA_DOC_URL : source === 'lmarena' ? lmarena.sourceUrl : CODING_AGENTS.sourceUrl}
           target="_blank"
           rel="noreferrer noopener"
         >
           <Icon name="external" size={14} className="ic--sm" />
-          {source === 'aa' ? 'artificialanalysis.ai' : 'huggingface.co/datasets/lmarena-ai'}
+          {source === 'aa'
+            ? 'artificialanalysis.ai'
+            : source === 'lmarena'
+              ? 'huggingface.co/datasets/lmarena-ai'
+              : 'artificialanalysis.ai/agents/coding-agents'}
         </a>
       </div>
 
-      <div className={`lb ${source === 'aa' ? 'lb--aa' : 'lb--arena'}`}>
+      <div className={`lb ${source === 'aa' ? 'lb--aa' : source === 'lmarena' ? 'lb--arena' : 'lb--agents'}`}>
         <div className="lb__head">
           <span title="按当前排序的序号">#</span>
           <span>模型</span>
-          <span className="lb__num">{source === 'aa' ? '智能指数 (AA)' : '综合分 (LMArena)'}</span>
-          <span className="lb__num">{source === 'aa' ? 'Agent 编程' : '编程 (LMArena)'}</span>
-          <span className="lb__num lb__col--math">{source === 'aa' ? '科学推理' : '数学 (LMArena)'}</span>
-          <span className="lb__num lb__col--speed">{source === 'aa' ? '输出速度' : '投票数'}</span>
-          {source === 'aa' ? (
+          {source === 'agents' ? (
             <>
-              <span className="lb__num lb__col--ttft">首字延迟</span>
-              <span className="lb__num">上下文</span>
-              <span className="lb__num">输入 / 输出</span>
+              <span className="lb__num">Coding Agent 指数</span>
+              <span className="lb__num">单任务成本</span>
+              <span className="lb__num lb__col--speed">Agent 用时</span>
+              <span className="lb__num">本地价格</span>
             </>
           ) : (
-            <span className="lb__num">上下文</span>
+            <>
+              <span className="lb__num">{source === 'aa' ? '智能指数 (AA)' : '综合分 (LMArena)'}</span>
+              <span className="lb__num">{source === 'aa' ? 'Agent 编程' : '编程 (LMArena)'}</span>
+              <span className="lb__num lb__col--math">{source === 'aa' ? '科学推理' : '数学 (LMArena)'}</span>
+              <span className="lb__num lb__col--speed">{source === 'aa' ? '输出速度' : '投票数'}</span>
+              {source === 'aa' ? (
+                <>
+                  <span className="lb__num lb__col--ttft">首字延迟</span>
+                  <span className="lb__num">上下文</span>
+                  <span className="lb__num">输入 / 输出</span>
+                </>
+              ) : (
+                <span className="lb__num">上下文</span>
+              )}
+              <span className="lb__num">本地价格</span>
+            </>
           )}
-          <span className="lb__num">本地价格</span>
         </div>
         {rows.length === 0 ? (
           <div className="empty">
@@ -425,7 +533,7 @@ export function LeaderboardPage({
               </div>
             );
           })
-        ) : (
+        ) : source === 'lmarena' ? (
           arenaRows.map((entry: LMArenaEntry, index) => {
             const local = localByKey.get(entry.key);
             return (
@@ -480,6 +588,84 @@ export function LeaderboardPage({
                 </span>
                 <span className="lb__num">
                   {local?.contextLength ? `${Math.round(local.contextLength / 1000)}K` : '—'}
+                </span>
+                <span className="lb__num">
+                  {local ? (
+                    <>
+                      <span className="lb__local">
+                        {formatPrice(local.inputPerM)} / {formatPrice(local.outputPerM)}
+                      </span>
+                      <span className="lb__local-unit">元/M · {local.vendor.name}</span>
+                    </>
+                  ) : (
+                    <span className="lb__local-unit">未收录</span>
+                  )}
+                </span>
+              </div>
+            );
+          })
+        ) : (
+          agentRows.map((row, index) => {
+            const local = localByKey.get(normalizeModelKey(row.model ?? ''));
+            const componentText = row.components
+              ? Object.values(row.components)
+                  .map((item) => `${item.label} ${item.reward == null ? '—' : (item.reward * 100).toFixed(0)}`)
+                  .join(' · ')
+              : '';
+            return (
+              <div
+                className={`lb__row ${local ? 'lb__row--linked' : ''}`}
+                key={row.id}
+                onClick={() => (local ? onOpenModel(local) : undefined)}
+                role={local ? 'button' : undefined}
+                tabIndex={local ? 0 : undefined}
+                aria-label={local ? `查看 ${row.model} 的价格详情` : undefined}
+                onKeyDown={(event) => {
+                  if (local && (event.key === 'Enter' || event.key === ' ')) {
+                    event.preventDefault();
+                    onOpenModel(local);
+                  }
+                }}
+              >
+                <span className="lb__rank" title="按当前排序的序号">
+                  {index + 1}
+                </span>
+                <span className="lb__model">
+                  <BrandIcon
+                    name={row.model ?? row.label ?? ''}
+                    icon={local?.iconBrand}
+                    vendorName={row.provider ?? undefined}
+                    vendorIcon={local?.vendor.icon}
+                    size={22}
+                    fallbackColor={local?.vendor.color}
+                    fallbackLabel={row.agentName ?? row.provider ?? ''}
+                  />
+                  <span className="lb__model-text">
+                    <span className="lb__name">
+                      <span className="lb__name-text">{row.label ?? row.model}</span>
+                      {row.isRouter ? (
+                        <span className="tag" title="多模型路由组合，分数不代表单一模型">
+                          路由
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="lb__creator">
+                      {row.agentName ?? row.agent} · {row.provider ?? '未知厂商'}
+                    </span>
+                  </span>
+                </span>
+                <span className="lb__num" title={componentText}>
+                  <span className="lb__score">{(row.index * 100).toFixed(1)}</span>
+                  <span className="lb__bar">
+                    <i style={{ width: `${(row.index / maxAgentIndex) * 100}%` }} />
+                  </span>
+                </span>
+                <span className="lb__num">
+                  {row.costPerTask == null ? '—' : `$${row.costPerTask.toFixed(2)}`}
+                  <span className="lb__local-unit">单任务</span>
+                </span>
+                <span className="lb__num lb__col--speed">
+                  {row.agentSeconds == null ? '—' : formatDuration(row.agentSeconds)}
                 </span>
                 <span className="lb__num">
                   {local ? (

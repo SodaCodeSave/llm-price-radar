@@ -411,6 +411,14 @@ node scripts/scrapers/grab.mjs https://www.siliconflow.cn/pricing --expand   # �
 - 编程 / 数学分与 AA 指数分属不同量纲，页面分榜展示，不合成综合分
 - 价格页「能力下限」按 AA 智能指数过滤；URL 参数 `minaa` 可分享筛选状态
 
+## AA 编程 Agent 榜
+
+- **为什么单独一榜**：AA 已停发模型级 Coding Index / Agentic Index（API 字段长期为 `null`），编程能力改为按「模型 × harness」评的 Coding Agent Index，粒度与模型级榜单不同，不混排
+- **内置快照**：`src/data/aa-coding-agents.json`，来自 `artificialanalysis.ai/agents/coding-agents`，落盘 harness、模型、指数、单任务成本、Agent 用时与三个分项
+- **更新**：`npm run data:aa-agents`；字段诊断用 `npm run data:aa-agents:debug`
+- 指数 = FrontierCode + SWE-Atlas-QnA + Terminal-Bench 等权合成；默认每个模型只保留得分最高的 harness，可关掉该筛选看全部组合
+- 多模型路由型 agent（如 Copilot Fusion）标「路由」，分数不代表单一模型
+
 ## 订阅套餐对比（Plan）
 
 侧栏 / 底部导航第三项。收录 10 家 38 个**付费**档位，只比**价格与权益**，不做额度等价换算（各家 prompts / 积分 / 美元额度口径不同，换算一定失真）。免费档不进对比：没有价格就衡量不出单位成本。

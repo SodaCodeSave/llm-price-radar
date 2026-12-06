@@ -10,6 +10,7 @@ const MIN_MODELS = 150;
 const MIN_VENDORS = 8;
 const MIN_AA_MODELS = 100;
 const MIN_ARENA_MODELS = 50;
+const MIN_AGENT_ROWS = 20;
 const MIN_PLANS = 10;
 
 const errors = [];
@@ -124,8 +125,29 @@ if (aa) {
   );
 }
 
-/* ---------- LMArena 排行榜 ---------- */
-const arena = load('lmarena.json');
+/* ---------- AA 编程 Agent 榜 ---------- */
+const agents = load('aa-coding-agents.json');
+if (agents) {
+  const rows = Array.isArray(agents.rows) ? agents.rows : [];
+  check(rows.length >= MIN_AGENT_ROWS, `AA 编程 Agent 只有 ${rows.length} 条，低于阈值 ${MIN_AGENT_ROWS}`);
+  check(isDate(agents.fetchedAt), 'aa-coding-agents.fetchedAt 不是合法时间');
+  checkUniqueIds(rows, 'aa-coding-agents.rows');
+  for (const row of rows) {
+    if (!isNum(row.index) || row.index < 0 || row.index > 1) {
+      errors.push(`AA Agent ${row.id} 的指数必须是 0~1：${row.index}`);
+    }
+    if (typeof row.model !== 'string' || !row.model) errors.push(`AA Agent ${row.id} 缺少 model`);
+    if (!isPrice(row.costPerTask)) errors.push(`AA Agent ${row.id} 的单任务成本非法：${row.costPerTask}`);
+    if (row.agentSeconds !== null && !isNum(row.agentSeconds)) {
+      errors.push(`AA Agent ${row.id} 的 agentSeconds 非法：${row.agentSeconds}`);
+    }
+  }
+  console.log(
+    `[validate] AA 编程 Agent：${rows.length} 个组合 / ${rows.filter((r) => !r.isRouter).length} 个单一模型 / ${agents.components?.length ?? 0} 个分项`,
+  );
+}
+
+/* ---------- LMArena 排行榜 ---------- */const arena = load('lmarena.json');
 if (arena) {
   const models = Array.isArray(arena.models) ? arena.models : [];
   check(models.length >= MIN_ARENA_MODELS, `LMArena 只有 ${models.length} 条，低于阈值 ${MIN_ARENA_MODELS}`);
@@ -188,5 +210,5 @@ if (errors.length) {
 }
 
 console.log(
-  `[validate] OK · 价格 ${pricing?.models.length ?? 0} 模型 / ${pricing?.vendors.length ?? 0} 平台 · AA ${aa?.models.length ?? 0} · LMArena ${arena?.models.length ?? 0} · 套餐 ${plans?.plans.length ?? 0} 档`,
+  `[validate] OK · 价格 ${pricing?.models.length ?? 0} 模型 / ${pricing?.vendors.length ?? 0} 平台 · AA ${aa?.models.length ?? 0} · 编程 Agent ${agents?.rows.length ?? 0} · LMArena ${arena?.models.length ?? 0} · 套餐 ${plans?.plans.length ?? 0} 档`,
 );
