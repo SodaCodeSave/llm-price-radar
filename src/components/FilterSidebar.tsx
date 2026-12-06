@@ -30,6 +30,10 @@ interface FilterSidebarProps {
   /** 同款合并开关，仅价格页传入 */
   mergeSame?: boolean;
   onToggleMerge?: () => void;
+  /** 关注清单数量与「只看关注」状态，仅价格页传入 */
+  watchCount?: number;
+  watchOnly?: boolean;
+  onToggleWatchOnly?: () => void;
 }
 
 const CATEGORIES: { value: ModelCategory | 'all'; label: string }[] = [
@@ -56,6 +60,9 @@ export function FilterSidebar({
   showAbility,
   mergeSame,
   onToggleMerge,
+  watchCount = 0,
+  watchOnly = false,
+  onToggleWatchOnly,
 }: FilterSidebarProps) {
   const { official, platform } = vendorGroups;
   const { main: mainFamilies, other: otherFamilies, otherCount: otherFamilyCount } = families;
@@ -145,6 +152,23 @@ export function FilterSidebar({
           <span className="filter-sidebar__spacer" />
           {count ? <TextButton onClick={onReset}>重置</TextButton> : null}
         </div>
+
+        {onToggleWatchOnly ? (
+          <section className="filter-group" aria-label="关注筛选">
+            <h3 className="filter-group__title">
+              关注
+              <small>星标模型</small>
+            </h3>
+            <div className="filter-group__chips">
+              <FilterChip label="全部" selected={!watchOnly} onClick={() => watchOnly && onToggleWatchOnly()} />
+              <FilterChip
+                label={`只看关注 ${watchCount}`}
+                selected={watchOnly}
+                onClick={onToggleWatchOnly}
+              />
+            </div>
+          </section>
+        ) : null}
 
         <section className="filter-group" aria-label="模型类型">
           <h3 className="filter-group__title">类型</h3>

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { CostEstimator } from './CostEstimator';
 import { Icon } from './Icons';
@@ -19,12 +19,19 @@ import {
 } from '../lib/pricing';
 import type { AiMeta, DisplayUnit, MetaConfidence, ModelGroup } from '../types';
 
+/** 走势图与历史数据按需加载，首屏不背这部分体积 */
+const PriceHistory = lazy(() =>
+  import('./PriceHistory').then((module) => ({ default: module.PriceHistory })),
+);
+
 interface ModelSheetProps {
   group: ModelGroup | null;
   unit: DisplayUnit;
   onClose: () => void;
   onCopy: (text: string, label: string) => void;
   onShare: () => void;
+  watched: boolean;
+  onToggleWatch: (group: ModelGroup) => void;
 }
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -81,7 +88,7 @@ function hostOf(url: string): string {
 }
 
 /** 模型详情面板：移动端底部抽屉，桌面端居中面板 */
-export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheetProps) {
+export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onToggleWatch }: ModelSheetProps) {
   const lastRef = useRef<ModelGroup | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -223,6 +230,13 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
               {model.tiers?.length ? <span className="tag tag--warn">{model.tiers.length + 1} 档价格</span> : null}
             </div>
           </div>
+          <IconButton
+            aria-label={watched ? '取消关注' : '关注'}
+            selected={watched}
+            onClick={() => onToggleWatch(shown)}
+          >
+            <Icon name="star" size={20} className="ic--20" />
+          </IconButton>
           <IconButton aria-label="关闭详情" onClick={onClose}>
             <Icon name="close" size={20} className="ic--20" />
           </IconButton>
@@ -460,6 +474,10 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare }: ModelSheet
             成本估算
           </div>
           <CostEstimator group={shown} />
+
+          <Suspense fallback={<div className="history__loading">加载价格走势…</div>}>
+            <PriceHistory group={shown} unit={unit} />
+          </Suspense>
 
           {meta ? (
             <>

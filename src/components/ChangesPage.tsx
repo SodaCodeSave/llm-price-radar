@@ -121,7 +121,8 @@ export function ChangesPage({ onOpenModel }: ChangesPageProps) {
                 <div className="changes__summary">
                   {summary.up ? <span className="changes__badge changes__badge--up">涨 {summary.up}</span> : null}
                   {summary.down ? <span className="changes__badge changes__badge--down">降 {summary.down}</span> : null}
-                  {!summary.up && !summary.down ? <span className="changes__badge">无变化</span> : null}
+                  {summary.billing ? <span className="changes__badge">开始计费 {summary.billing}</span> : null}
+                  {!summary.up && !summary.down && !summary.billing ? <span className="changes__badge">无变化</span> : null}
                 </div>
               </header>
 
@@ -158,8 +159,8 @@ export function ChangesPage({ onOpenModel }: ChangesPageProps) {
                             {formatPrice(toPerMillion(item.to, item.unit as PriceUnit))}
                           </span>
                         </td>
-                        <td className={up ? 'changes__pct changes__pct--up' : 'changes__pct changes__pct--down'}>
-                          {up ? '↑' : '↓'} {formatPct(item.pct)}
+                        <td className={item.kind === 'billing' ? 'changes__pct' : up ? 'changes__pct changes__pct--up' : 'changes__pct changes__pct--down'}>
+                          {item.kind === 'billing' ? '开始计费' : `${up ? '↑' : '↓'} ${formatPct(item.pct)}`}
                         </td>
                       </tr>
                     );

@@ -4413,3 +4413,319 @@ button.tag:hover {
   font-weight: 500;
   letter-spacing: 0;
 }
+
+/* 价格历史走势 */
+.history {
+  margin: 14px 0 4px;
+}
+
+.history__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-label--inline {
+  margin: 0;
+}
+
+.history__tabs,
+.history__scopes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container);
+}
+
+.history__tabs button,
+.history__scopes button,
+.history__table-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  cursor: pointer;
+}
+
+.history__tabs button.is-on,
+.history__scopes button.is-on {
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-primary);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.history__scopes {
+  margin-top: 8px;
+}
+
+.history__summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+}
+
+.history__delta {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
+
+.history__delta--up {
+  color: var(--md-sys-color-error);
+}
+
+.history__best,
+.history__unit {
+  color: var(--md-sys-color-tertiary);
+}
+
+.history__unit {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.history__chart {
+  position: relative;
+  margin-top: 4px;
+}
+
+.history__chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.history__grid {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 3;
+}
+
+.history__area {
+  fill: var(--md-sys-color-primary);
+  opacity: 0.08;
+}
+
+.history__line {
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.history__dot {
+  fill: var(--md-sys-color-surface-container-lowest);
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 1.2;
+}
+
+.history__low {
+  fill: var(--md-sys-color-tertiary);
+}
+
+.history__event {
+  fill: var(--md-sys-color-tertiary-container);
+  stroke: var(--md-sys-color-tertiary);
+  stroke-width: 1.2;
+}
+
+.history__current {
+  fill: var(--md-sys-color-primary);
+  stroke: var(--md-sys-color-surface-container-lowest);
+  stroke-width: 1.5;
+}
+
+.history__axis {
+  fill: var(--md-sys-color-on-surface-variant);
+  font-size: 8px;
+}
+
+.history__tip {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.history__table {
+  margin-top: 8px;
+}
+
+.history__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+}
+
+.history__table-toggle {
+  padding: 5px 8px;
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  flex: none;
+}
+
+.history__empty,
+.history__loading {
+  margin: 10px 0 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+}
+
+/* 关注清单与星标 */
+.card__watch--on,
+.card__watch--on .ic {
+  color: var(--md-sys-color-tertiary);
+}
+
+.card__watch--on .ic {
+  fill: currentColor;
+}
+
+.watchlist {
+  margin-bottom: 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.watchlist__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.watchlist__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.watchlist__expand strong {
+  font-weight: 600;
+}
+
+.watchlist__expand > span {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+}
+
+.watchlist__toggle {
+  border: 0;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.watchlist__toggle[aria-pressed='true'] {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.watchlist__items {
+  display: grid;
+  gap: 4px;
+  padding: 0 8px 8px;
+}
+
+.watchlist__item {
+  display: flex;
+  align-items: center;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.watchlist__open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.watchlist__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watchlist__vendor {
+  color: var(--md-sys-color-on-surface-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watchlist__price {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.watchlist__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+}
+
+.watchlist__remove:hover {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+@media (max-width: 430px) {
+  .watchlist__head {
+    flex-wrap: wrap;
+  }
+}

@@ -28,6 +28,7 @@ export type IconName =
   | 'plus'
   | 'table'
   | 'share'
+  | 'star'
   | 'arrow-up-circle';
 
 const PATHS: Record<IconName, string> = {
@@ -59,6 +60,7 @@ const PATHS: Record<IconName, string> = {
   plus: 'M12 5v14M5 12h14',
   table: 'M4 5h16v14H4V5Zm0 5h16M4 14.5h16M9.5 5v14M15 5v14',
   share: 'M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13',
+  star: 'M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 17l-5.2 2.6 1-5.8L3.6 9.7l5.8-.8L12 3.6Z',
   'arrow-up-circle': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m0-8-3.5 3.5M12 8l3.5 3.5',
 };
 

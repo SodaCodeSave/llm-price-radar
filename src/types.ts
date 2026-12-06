@@ -325,6 +325,8 @@ export interface PriceChange {
   /** 涨跌百分比，正数为涨价 */
   pct: number;
   unit: string;
+  /** 免费转收费单独标记，不做百分比换算 */
+  kind?: 'billing';
 }
 
 /** 一期调价快照 */
@@ -341,4 +343,29 @@ export interface ChangesDataset {
   schemaVersion: number;
   updatedAt: string;
   periods: ChangePeriod[];
+}
+
+/** 历史价格点，全部按每百万 tokens 归一化；per_call 保留原口径 */
+export interface PriceHistoryPoint {
+  /** 记录日期 YYYY-MM-DD */
+  d: string;
+  in: number | null;
+  out: number | null;
+  cached: number | null;
+  unit: 'per_1m_tokens' | 'per_call';
+  free: boolean;
+  /** 分档条件指纹 */
+  tiers: string;
+  /** 只有分档变化、基础价未变 */
+  event?: 'tiers';
+  /** 模型下线 */
+  removed?: boolean;
+}
+
+/** 按厂商 + 同款模型键组织的价格时序 */
+export interface PriceHistoryDataset {
+  schemaVersion: number;
+  updatedAt: string;
+  retention: number;
+  series: Record<string, PriceHistoryPoint[]>;
 }

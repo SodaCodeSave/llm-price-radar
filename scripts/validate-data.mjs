@@ -1,5 +1,5 @@
 // 部署与数据提交前的兜底校验：抓取异常时拦住坏数据，避免把空库或脏数据发布上线
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,6 +70,47 @@ if (pricing) {
       }
     }
   }
+}
+
+/* ---------- 价格历史 ---------- */
+const history = load('history.json');
+if (history) {
+  const series = history.series;
+  check(history.schemaVersion === 1, 'history.schemaVersion 不是 1');
+  check(/^\d{4}-\d{2}-\d{2}$/.test(history.updatedAt) && isDate(history.updatedAt), 'history.updatedAt 不是合法日期');
+  check(history.retention === 52, `history.retention 不是 52：${history.retention}`);
+  check(series && typeof series === 'object' && !Array.isArray(series), 'history.series 必须是对象');
+  const size = statSync(resolve(root, 'src/data', 'history.json')).size;
+  check(size < 1024 * 1024, `history.json 体积 ${(size / 1024).toFixed(0)}KB，超过 1 MB`);
+
+  let pointCount = 0;
+  let removedCount = 0;
+  for (const [key, points] of Object.entries(series ?? {})) {
+    check(/^[a-z0-9-]+:[a-z0-9-]+$/.test(key), `history 序列键非法：${key}`);
+    check(Array.isArray(points) && points.length > 0 && points.length <= history.retention, `history 序列 ${key} 的点数非法`);
+    let previousDate = '';
+    for (const point of points ?? []) {
+      pointCount += 1;
+      check(/^\d{4}-\d{2}-\d{2}$/.test(point.d) && isDate(point.d), `history ${key} 的日期非法：${point.d}`);
+      check(point.d >= previousDate, `history ${key} 的日期不是单调递增：${previousDate} → ${point.d}`);
+      previousDate = point.d;
+      if (point.removed) {
+        removedCount += 1;
+        check(point.in === undefined && point.out === undefined && point.cached === undefined, `history ${key} 的下线点不应带价格`);
+        continue;
+      }
+      for (const field of ['in', 'out', 'cached']) {
+        if (!isPrice(point[field])) errors.push(`history ${key} 的 ${field} 非法：${point[field]}`);
+      }
+      check(point.unit === 'per_1m_tokens' || point.unit === 'per_call', `history ${key} 的 unit 非法：${point.unit}`);
+      check(typeof point.free === 'boolean', `history ${key} 的 free 非法：${point.free}`);
+      check(typeof point.tiers === 'string' && point.tiers.length > 0, `history ${key} 缺少分档指纹`);
+      if (point.event !== undefined) check(point.event === 'tiers', `history ${key} 的事件类型非法：${point.event}`);
+    }
+  }
+  console.log(
+    `[validate] 价格历史：${Object.keys(series ?? {}).length} 个序列 / ${pointCount} 个点 / ${removedCount} 个下线标记 / ${(size / 1024).toFixed(0)}KB`,
+  );
 }
 
 /* ---------- AA 排行榜 ---------- */

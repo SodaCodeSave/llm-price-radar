@@ -57,6 +57,14 @@
 - 来源与时效：每条价格独立记录官方来源 URL 与核对日期
 - 分享：搜索词、筛选、排序会写进 URL，复制地址即可还原同一组条件
 
+**价格历史与关注**
+
+- 详情面板「成本估算」下方显示价格走势：综合价 / 输入价 / 输出价切换，阶梯线只在价格变化时落点，标注历史最低与较起点涨跌；可切到表格视图
+- 同款多平台时可在「当前平台」与「同款最低」之间切换；分档调整标为事件，不算调价
+- 卡片与详情面板的星标会把模型加入关注清单，存在 `llmradar.watch.v1`，上限 50 款；价格页顶部有可折叠的「我的关注」，筛选器提供「只看关注」chip，URL 参数 `watch=1`
+- 历史数据由 `npm run data:diff` 在构建期生成，序列键为 `厂商 id:同款归一化名`，每个序列最多保留 52 个点；只记录变化，不存每周重复值
+- 订阅源：`/rss.xml` 是全站调价动态，`/rss/<vendorId>.xml` 是每家平台的调价动态；不做每模型 RSS
+
 **AA 排行榜**
 
 - 293 个模型（127 个有智能指数），按智能指数 / 性价比 / 价格 / 上下文排序
@@ -205,6 +213,8 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 ├─ src/
 │  ├─ data/
 │  │  ├─ pricing.json          # 【价格唯一数据源】厂商 + 模型
+│  │  ├─ changes.json          # 按抓取期次的调价记录（脚本生成）
+│  │  ├─ history.json          # 按模型的价格时序（脚本生成）
 │  │  ├─ model-meta.json       # AI 画像缓存（跨抓取保留，按模型名复用）
 │  │  ├─ aa-leaderboard.json   # AA 评测快照（脚本生成）
 │  │  └─ lmarena.json          # LMArena 能力分快照（脚本生成）
@@ -216,7 +226,9 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  │  ├─ version.ts            # 模型版本与产品线解析，判定过时条目
 │  │  ├─ sandbox.ts            # 成本沙盘：月账单、缓存与分档推算
 │  │  ├─ scroll.ts             # 横向滚轮交互
-│  │  └─ storage.ts            # localStorage
+│  │  ├─ storage.ts            # localStorage（设置、关注清单）
+│  │  ├─ watch.ts              # 关注键与同款匹配
+│  │  └─ history.ts            # 历史序列读取、跨平台最低与汇总
 │  ├─ hooks/useAppState.ts     # 数据加载（内置 JSON，无网络请求）
 │  ├─ ui/md.tsx                # @material/web 的 React 封装
 │  ├─ components/              # 卡片 / 详情面板 / 排行榜 / 设置

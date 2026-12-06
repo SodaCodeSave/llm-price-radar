@@ -7,7 +7,21 @@ export const STORAGE_KEYS = {
   sync: 'llmradar.sync.v1',
   aa: 'llmradar.aa.v1',
   aaDataset: 'llmradar.aa.dataset.v1',
+  watch: 'llmradar.watch.v1',
 } as const;
+
+/** 关注清单最多 50 款，存同款归一化键，切换合并模式不会丢 */
+export const MAX_WATCH = 50;
+
+export function loadWatch(): string[] {
+  const stored = read<string[]>(STORAGE_KEYS.watch);
+  if (!Array.isArray(stored)) return [];
+  return [...new Set(stored.filter((key) => typeof key === 'string'))].slice(0, MAX_WATCH);
+}
+
+export function saveWatch(keys: string[]): void {
+  write(STORAGE_KEYS.watch, [...new Set(keys)].slice(0, MAX_WATCH));
+}
 
 export interface AppSettings {
   theme: ThemeMode;
@@ -98,5 +112,6 @@ export function clearLocalData(): void {
   remove(STORAGE_KEYS.aa);
   remove(STORAGE_KEYS.aaDataset);
   remove(STORAGE_KEYS.sync);
+  remove(STORAGE_KEYS.watch);
   remove(STORAGE_KEYS.settings);
 }

@@ -13,9 +13,11 @@ interface ModelCardProps {
   minOutput: number;
   maxOutput: number;
   inCompare: boolean;
+  watched: boolean;
   onOpen: (group: ModelGroup) => void;
   onTagClick: (tag: string) => void;
   onToggleCompare: (group: ModelGroup) => void;
+  onToggleWatch: (group: ModelGroup) => void;
   metric?: AAMetric;
   capability?: CapabilityScores;
 }
@@ -50,9 +52,11 @@ export function ModelCard({
   minOutput,
   maxOutput,
   inCompare,
+  watched,
   onOpen,
   onTagClick,
   onToggleCompare,
+  onToggleWatch,
   metric,
   capability,
 }: ModelCardProps) {
@@ -105,11 +109,21 @@ export function ModelCard({
               {model.free ? <span className="tag tag--free">免费</span> : null}
               {change ? (
                 <span
-                  className={`tag tag--delta tag--delta-${change.pct > 0 ? 'up' : 'down'}`}
-                  title={`最近一期${change.field}价 ${change.pct > 0 ? '上涨' : '下降'} ${Math.abs(change.pct)}%`}
+                  className={`tag tag--delta${change.kind === 'billing' ? '' : ` tag--delta-${change.pct > 0 ? 'up' : 'down'}`}`}
+                  title={
+                    change.kind === 'billing'
+                      ? '最近一期从免费转为计费'
+                      : `最近一期${change.field}价 ${change.pct > 0 ? '上涨' : '下降'} ${Math.abs(change.pct)}%`
+                  }
                 >
-                  {change.pct > 0 ? '↑' : '↓'}
-                  {Math.abs(change.pct) >= 10 ? Math.round(Math.abs(change.pct)) : Math.abs(change.pct).toFixed(1)}%
+                  {change.kind === 'billing' ? (
+                    '开始计费'
+                  ) : (
+                    <>
+                      {change.pct > 0 ? '↑' : '↓'}
+                      {Math.abs(change.pct) >= 10 ? Math.round(Math.abs(change.pct)) : Math.abs(change.pct).toFixed(1)}%
+                    </>
+                  )}
                 </span>
               ) : null}
             </div>
@@ -135,6 +149,19 @@ export function ModelCard({
             ) : null}
           </div>
           <div className="card__actions">
+            <button
+              type="button"
+              className={`card__cmp card__cmp--icon card__watch${watched ? ' card__watch--on' : ''}`}
+              aria-pressed={watched}
+              aria-label={`${watched ? '取消关注' : '关注'}：${group.label}`}
+              title={watched ? '取消关注' : '关注'}
+              onClick={(event) => {
+                event.stopPropagation();
+                onToggleWatch(group);
+              }}
+            >
+              <Icon name="star" size={14} className="ic--sm" />
+            </button>
             <button
               type="button"
               className={`card__cmp card__cmp--icon${inCompare ? ' card__cmp--on' : ''}`}

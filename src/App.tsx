@@ -7,8 +7,10 @@ import { ModelCard } from './components/ModelCard';
 import { ModelIconGrid } from './components/ModelIconGrid';
 import { ModelSheet } from './components/ModelSheet';
 import { ModelTable } from './components/ModelTable';
+import { Watchlist } from './components/Watchlist';
 import { useAppState } from './hooks/useAppState';
-import { clearLocalData } from './lib/storage';
+import { clearLocalData, loadWatch, saveWatch } from './lib/storage';
+import { isWatched, toggleWatch, watchKeyOf } from './lib/watch';
 import { canonicalKey, copyText, formatDateTime, formatPrice, groupViews, singleGroup } from './lib/pricing';
 import {
   ABILITY_BANDS,
@@ -177,6 +179,8 @@ interface RouteState {
   compare: string[];
   /** 是否直接展开对比面板 */
   openCompare: boolean;
+  /** 只看关注清单 */
+  watchOnly: boolean;
 }
 
 const PAGE_NAMES: Page[] = ['pricing', 'leaderboard', 'sandbox', 'changes', 'plans', 'settings'];
@@ -231,6 +235,7 @@ function readRoute(hash: string): RouteState {
     model: modelFromPath || params.get('model') || null,
     compare: list('cmp').slice(0, 6),
     openCompare: params.get('open') === '1',
+    watchOnly: params.get('watch') === '1',
   };
 }
 
@@ -252,6 +257,7 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
   if (route.model) params.set('model', route.model);
   if (route.compare.length) params.set('cmp', route.compare.join(','));
   if (route.openCompare) params.set('open', '1');
+  if (route.watchOnly) params.set('watch', '1');
   const qs = params.toString();
   return qs ? `#/pricing?${qs}` : '#/pricing';
 }
@@ -310,6 +316,8 @@ export default function App() {
     INITIAL_ROUTE.compare.length ? INITIAL_ROUTE.compare : settings.compareIds,
   );
   const [compareOpen, setCompareOpen] = useState(INITIAL_ROUTE.openCompare);
+  const [watch, setWatch] = useState<string[]>(loadWatch);
+  const [watchOnly, setWatchOnly] = useState(INITIAL_ROUTE.watchOnly);
   const [catalogView, setCatalogView] = useState<'card' | 'table' | 'icon'>(settings.catalogView);
   const [renderLimit, setRenderLimit] = useState(PAGE_SIZE);
   const [activeGroup, setActiveGroup] = useState<ModelGroup | null>(null);
@@ -341,6 +349,7 @@ export default function App() {
     /* 分享链接里带了对比清单时才覆盖，避免普通链接清空本地清单 */
     if (route.compare.length) setCompareIds(route.compare);
     setCompareOpen(route.openCompare);
+    setWatchOnly(route.watchOnly);
   }, []);
 
   /* 主题应用到根节点 */
@@ -379,6 +388,7 @@ export default function App() {
       model: activeGroup?.key ?? routeModel,
       compare: compareIds,
       openCompare: compareOpen,
+      watchOnly,
     });
     if (next === window.location.hash) {
       lastHashRef.current = next;
@@ -397,7 +407,7 @@ export default function App() {
     } else {
       window.history.replaceState(null, '', next);
     }
-  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, activeGroup?.key, routeModel, compareIds, compareOpen]);
+  }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, activeGroup?.key, routeModel, compareIds, compareOpen, watchOnly]);
 
   /* 隐藏海外平台时清掉已保存的相关厂商筛选，避免结果为空 */
   useEffect(() => {
@@ -432,6 +442,11 @@ export default function App() {
   useEffect(() => {
     patchSettings({ compareIds });
   }, [compareIds, patchSettings]);
+
+  /* 关注清单独立存储，清空设置时一并移除 */
+  useEffect(() => {
+    saveWatch(watch);
+  }, [watch]);
 
   /* 顶栏分隔阴影与回到顶部按钮 */
   useEffect(() => {
@@ -542,8 +557,9 @@ export default function App() {
       arena: lmarenaIndex,
       abilityDates,
     });
-    return [...list].sort((a, b) => compareModels(a, b, sort, aaMetrics));
-  }, [views, filters, familyMap, staleIds, query, sort, aaMetrics, lmarenaIndex, abilityDates]);
+    const scoped = watchOnly ? list.filter((view) => watch.includes(watchKeyOf(view))) : list;
+    return [...scoped].sort((a, b) => compareModels(a, b, sort, aaMetrics));
+  }, [views, filters, familyMap, staleIds, query, sort, aaMetrics, lmarenaIndex, abilityDates, watchOnly, watch]);
 
   /* 未指定厂商时按同款合并，组内展示最低价 */
   const merged = mergeSame && vendorFilter.length === 0;
@@ -557,6 +573,21 @@ export default function App() {
     () => (mergeSame ? groupViews(views) : views.map(singleGroup)),
     [views, mergeSame],
   );
+
+  const watchedGroups = useMemo(() => {
+    const seen = new Set<string>();
+    return allGroups.filter((group) => {
+      if (!isWatched(watch, group)) return false;
+      const key = watchKeyOf(group.primary);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [allGroups, watch]);
+
+  const handleToggleWatch = useCallback((group: ModelGroup) => {
+    setWatch((prev) => toggleWatch(prev, group));
+  }, []);
 
   const localByKey = useMemo(() => {
     const map = new Map<string, ModelView>();
@@ -573,7 +604,7 @@ export default function App() {
   /* 筛选、排序或展示方式变化后回到首批结果 */
   useEffect(() => {
     setRenderLimit(PAGE_SIZE);
-  }, [query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, catalogView]);
+  }, [query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, minAa, sort, hideStale, mergeSame, catalogView, watchOnly]);
 
   const visibleGroups = useMemo(() => groups.slice(0, renderLimit), [groups, renderLimit]);
   const hasMore = groups.length > visibleGroups.length;
@@ -675,6 +706,7 @@ export default function App() {
       model: activeGroup?.key ?? null,
       compare: compareIds,
       openCompare: false,
+      watchOnly,
     });
     void handleCopy(`${base}${hash}`, '详情链接');
   };
@@ -698,6 +730,7 @@ export default function App() {
       model: null,
       compare: compareIds,
       openCompare: true,
+      watchOnly,
     });
     void handleCopy(`${base}${hash}`, '对比链接');
   };
@@ -721,10 +754,11 @@ export default function App() {
     setTagFilter([]);
     setMinAa(null);
     setHideStale(false);
+    setWatchOnly(false);
     patchSettings({ vendorFilter: [] });
   };
 
-  const hasFilter = activeFilterCount(filters) > 0 || query.trim() !== '';
+  const hasFilter = activeFilterCount(filters) > 0 || query.trim() !== '' || watchOnly;
 
   /* 价格数据未就绪时先出骨架，避免首屏空白；加载失败则给出可重试的说明页 */
   if (!ready) {
@@ -980,9 +1014,21 @@ export default function App() {
                   showAbility
                   mergeSame={mergeSame}
                   onToggleMerge={() => setMergeSame((prev) => !prev)}
+                  watchCount={watchedGroups.length}
+                  watchOnly={watchOnly}
+                  onToggleWatchOnly={() => setWatchOnly((prev) => !prev)}
                 />
 
                 <div className="catalog-main">
+                  <Watchlist
+                    groups={watchedGroups}
+                    unit={settings.displayUnit}
+                    watchOnly={watchOnly}
+                    onOpen={setActiveGroup}
+                    onToggleWatch={handleToggleWatch}
+                    onToggleWatchOnly={() => setWatchOnly((prev) => !prev)}
+                  />
+
                   <div className="search-region">
                     <OutlinedTextField
                       ref={searchRef}
@@ -1148,9 +1194,11 @@ export default function App() {
                       minOutput={minOutputBar}
                       maxOutput={maxOutput}
                       inCompare={compareIds.includes(group.primary.id)}
+                      watched={isWatched(watch, group)}
                       onOpen={setActiveGroup}
                       onTagClick={handleTagClick}
                       onToggleCompare={toggleCompare}
+                      onToggleWatch={handleToggleWatch}
                       metric={aaMetrics.get(group.primary.id)}
                       capability={capabilities.get(group.primary.id)}
                     />
@@ -1245,6 +1293,8 @@ export default function App() {
         onClose={() => setActiveGroup(null)}
         onCopy={handleCopy}
         onShare={handleShare}
+        watched={activeGroup ? isWatched(watch, activeGroup) : false}
+        onToggleWatch={handleToggleWatch}
       />
 
       {snack ? (

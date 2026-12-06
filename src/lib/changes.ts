@@ -28,14 +28,16 @@ export const LATEST_CHANGES: Map<string, PriceChange> = (() => {
 })();
 
 /** 期间汇总：涨跌条数 */
-export function periodSummary(period: ChangePeriod): { up: number; down: number } {
+export function periodSummary(period: ChangePeriod): { up: number; down: number; billing: number } {
   let up = 0;
   let down = 0;
+  let billing = 0;
   for (const item of period.items) {
-    if (item.pct > 0) up += 1;
+    if (item.kind === 'billing') billing += 1;
+    else if (item.pct > 0) up += 1;
     else if (item.pct < 0) down += 1;
   }
-  return { up, down };
+  return { up, down, billing };
 }
 
 /** 变动幅度格式化，带正负号 */
