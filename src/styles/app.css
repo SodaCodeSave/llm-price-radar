@@ -4103,3 +4103,258 @@ button.tag:hover {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================================
+   成本沙盘
+   ============================================================ */
+
+.sb-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sb-field {
+  width: 100%;
+}
+
+.sb-label {
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.sb-presets {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.sb-section {
+  margin-top: 28px;
+}
+
+.sb {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.sb__head,
+.sb__row {
+  display: grid;
+  grid-template-columns: 40px minmax(170px, 1.7fr) 156px 94px 116px 90px 134px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.sb__head {
+  background: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.sb__row {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  cursor: pointer;
+  transition: background var(--app-dur-short) var(--app-ease-standard);
+}
+
+.sb__row:last-child {
+  border-bottom: 0;
+}
+
+.sb__row:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 5%, transparent);
+}
+
+.sb__row:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.sb__rank {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb__model {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sb__model .brand-glyph,
+.sb__model .brand-letter {
+  flex: 0 0 auto;
+}
+
+.sb__model-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sb__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sb__name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb__name .tag {
+  flex: 0 0 auto;
+}
+
+.sb__meta {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.sb__meta-sub {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb__num {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+.sb__money {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sb__bar {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+  overflow: hidden;
+}
+
+.sb__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--md-sys-color-primary);
+}
+
+.sb__save {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-success);
+}
+
+.sb__prices {
+  font-weight: 500;
+}
+
+.sb__head--vendor,
+.sb__row--vendor {
+  grid-template-columns: minmax(140px, 1fr) minmax(170px, 1.6fr) 150px 100px;
+}
+
+.sb__vendor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .sb__head {
+    display: none;
+  }
+
+  .sb__row {
+    grid-template-columns: 26px 1fr;
+    grid-auto-flow: row;
+    gap: 5px 10px;
+    padding: 14px 16px;
+  }
+
+  .sb__rank {
+    grid-row: 1;
+  }
+
+  .sb__model {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .sb__num {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .sb__cost {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sb__row--vendor {
+    grid-template-columns: 1fr auto;
+  }
+
+  .sb__row--vendor .sb__meta {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .sb-form {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+
+/* 筛选芯片上的功能状态标记 */
+.chip__beta {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+}

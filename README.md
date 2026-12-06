@@ -65,6 +65,28 @@
 - 筛选：仅在售于本地、开源权重、推理模型
 - 数据来源：随站点发布的内置快照，由 GitHub Actions 与价格同批刷新；公网版不收集任何 Key
 
+**成本沙盘**
+
+- 按自己的调用量换算月账单：每月请求数 × 平均输入 / 输出 tokens，全库条目一起算
+- 左侧筛选器与价格页共用：类型 / 厂家 / 官方直营 / 聚合平台 / 输入单价 / 参数规模 / 标签 / 版本，搜索框支持 model id 与别名
+- 三种省钱口径：缓存命中率（0 / 30 / 60 / 85%）、峰谷与长度分档（标准价 / 最优档）、同款跨平台取最低
+- 结果可下钻：月账单、每千次成本、缓存可省、档位可省、单价对照，点行打开模型详情
+- 平台视角：每个平台在当前工况下的最低账单与可计费模型数
+- 默认排除免额度条目与向量模型，工况与筛选存 localStorage，下次打开保持
+
+**版本过滤**
+
+- 从模型名解析版本号与产品线，忽略 `128K`、`70B`、`250414` 这类噪声，同系列只保留最高与次高两个版本
+- 价格页在「版本」分组切换，URL 带 `stale=1`；沙盘默认开启，并在结果栏提示隐藏了多少个旧版本
+- 该 chip 带「测试版」标记：版本判定规则仍在验证，可能把低频在售型号误判为旧版
+- 跨平台命名差异（`Kimi K3.1 Pro` / `Kimi-K3.1-Pro`）归一到同一产品线
+
+**只读 API**
+
+- 构建时输出 `public/api/pricing.json`（全量价格）与 `public/api/meta.json`（规模、版本、榜单时间）
+- 纯静态产物，部署后可直接拉取，无需 Key；字段口径与 `src/data/pricing.json` 一致
+- 对比清单可生成链接，`#/pricing?cmp=...&open=1` 打开即展开对比面板，托盘和面板里都有「复制链接」
+
 **其他**
 
 - 数据更新：仓库 Actions 每周抓取并提交，推送即重新部署；页面本身零请求、零 Key
@@ -177,6 +199,7 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  ├─ lib/                     # 浏览器探测 / 幂等写入 / HTML 网格 / Markdown 表格
 │  ├─ assets/                  # app-icon.{html,png} 图标源文件
 │  ├─ enrich-meta.mjs          # Tavily / DuckDuckGo 搜索 + OpenAI 兼容模型补模型画像
+│  ├─ gen-api.mjs              # 输出 public/api 只读价格 API
 │  └─ ai-meta.config.json      # 标签词表、搜索源顺序与并发配置（不含密钥）
 ├─ src/
 │  ├─ data/
@@ -186,6 +209,9 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 │  ├─ lib/
 │  │  ├─ pricing.ts            # 单位换算、格式化、搜索、排序
 │  │  ├─ aa.ts                 # AA 名称匹配、性价比计算
+│  │  ├─ filters.ts            # 筛选条件、档位与标签分组，价格页与沙盘共用
+│  │  ├─ version.ts            # 模型版本与产品线解析，判定过时条目
+│  │  ├─ sandbox.ts            # 成本沙盘：月账单、缓存与分档推算
 │  │  ├─ scroll.ts             # 横向滚轮交互
 │  │  └─ storage.ts            # localStorage
 │  ├─ hooks/useAppState.ts     # 数据加载（内置 JSON，无网络请求）
@@ -283,6 +309,7 @@ npm run data:openrouter              # 只抓 OpenRouter 官方模型 API（纯 
 npm run data:aa                      # 只刷 AA 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
+npm run data:api                     # 生成 public/api 只读价格与索引
 ```
 
 `data:siliconflow` 用无头浏览器打开价格页、逐个点开「展开更多」，再按行文本解析：

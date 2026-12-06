@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TextButton } from '../ui/controls';
@@ -9,8 +9,14 @@ interface CompareTrayProps {
   groups: ModelGroup[];
   unit: DisplayUnit;
   metrics: Map<string, AAMetric>;
+  /** 对比面板是否展开 */
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
   onRemove: (id: string) => void;
   onClear: () => void;
+  /** 复制可分享的对比链接 */
+  onShare: () => void;
 }
 
 /** 取所选列中的最低值，用于标出最便宜的一档 */
@@ -20,14 +26,13 @@ function lowestOf(values: (number | null)[]): number | null {
 }
 
 /** 对比清单：底部托盘 + 横向对比面板 */
-export function CompareTray({ groups, unit, metrics, onRemove, onClear }: CompareTrayProps) {
-  const [open, setOpen] = useState(false);
+export function CompareTray({ groups, unit, metrics, open, onOpen, onClose, onRemove, onClear, onShare }: CompareTrayProps) {
   const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('scroll-lock');
@@ -35,7 +40,7 @@ export function CompareTray({ groups, unit, metrics, onRemove, onClear }: Compar
       document.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('scroll-lock');
     };
-  }, [open]);
+  }, [open, onClose]);
 
   const columns = useMemo(() => groups.slice(0, 6), [groups]);
 
@@ -75,7 +80,10 @@ export function CompareTray({ groups, unit, metrics, onRemove, onClear }: Compar
         </div>
         <div className="cmp-tray__actions">
           <TextButton onClick={onClear}>清空</TextButton>
-          <FilledButton onClick={() => setOpen(true)} disabled={groups.length < 2}>
+          <TextButton onClick={onShare} disabled={groups.length < 2}>
+            复制链接
+          </TextButton>
+          <FilledButton onClick={onOpen} disabled={groups.length < 2}>
             对比 {groups.length}
           </FilledButton>
         </div>
@@ -83,14 +91,14 @@ export function CompareTray({ groups, unit, metrics, onRemove, onClear }: Compar
 
       {open ? (
         <>
-          <div className="scrim scrim--in" role="presentation" onClick={() => setOpen(false)} />
+          <div className="scrim scrim--in" role="presentation" onClick={onClose} />
           <div className="cmp-sheet" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
             <div className="cmp-sheet__head">
               <div className="cmp-sheet__title">
                 <h2 id="cmp-title">模型对比</h2>
                 <span>共 {columns.length} 款 · 价格为当前时段单价</span>
               </div>
-              <IconButton aria-label="关闭对比" onClick={() => setOpen(false)}>
+              <IconButton aria-label="关闭对比" onClick={onClose}>
                 <Icon name="close" size={20} className="ic--20" />
               </IconButton>
             </div>
@@ -225,6 +233,8 @@ export function CompareTray({ groups, unit, metrics, onRemove, onClear }: Compar
             </div>
             <div className="cmp-sheet__foot">
               <span>最多同时对比 6 款，绿色为该行最低价。</span>
+              <span className="cmp-sheet__spacer" />
+              <TextButton onClick={onShare}>复制对比链接</TextButton>
               <TextButton onClick={onClear}>清空清单</TextButton>
             </div>
           </div>
