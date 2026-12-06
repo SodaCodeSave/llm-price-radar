@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T02:30:00+08:00",
+  "generatedAt": "2026-12-06T06:28:19.011Z",
   "note": "各套餐按官方币种展示，美元套餐不做汇率折算；额度仅在权益里描述，不做跨套餐等价换算。免费档不纳入对比（无法衡量单位价格）。",
   "plans": [
     {
@@ -32,7 +32,8 @@
         "Cursor",
         "Qoder",
         "CodeBuddy",
-        "WorkBuddy"
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限指定工具）"
       ],
       "note": "连续包季 8 折、连续包年 7 折；非高峰时段积分按 50% 抵扣。",
       "sourceUrl": "https://bigmodel.cn/claude-code",
@@ -68,7 +69,8 @@
         "Cursor",
         "Qoder",
         "CodeBuddy",
-        "WorkBuddy"
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限指定工具）"
       ],
       "badge": "最受欢迎",
       "sourceUrl": "https://bigmodel.cn/claude-code",
@@ -103,7 +105,8 @@
         "Cursor",
         "Qoder",
         "CodeBuddy",
-        "WorkBuddy"
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限指定工具）"
       ],
       "sourceUrl": "https://bigmodel.cn/claude-code",
       "updatedAt": "2026-12-05"
@@ -162,7 +165,8 @@
       "tools": [
         "Kimi Code CLI",
         "VS Code",
-        "桌面端"
+        "桌面端",
+        "Kimi Code API Key（非开放平台）"
       ],
       "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
       "updatedAt": "2026-12-05"
@@ -193,7 +197,8 @@
         "Kimi Code CLI",
         "VS Code",
         "桌面端",
-        "Kimi Claw"
+        "Kimi Claw",
+        "Kimi Code API Key（非开放平台）"
       ],
       "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
       "updatedAt": "2026-12-05"
@@ -224,7 +229,8 @@
         "Kimi Code CLI",
         "VS Code",
         "桌面端",
-        "Kimi Claw"
+        "Kimi Claw",
+        "Kimi Code API Key（非开放平台）"
       ],
       "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
       "updatedAt": "2026-12-05"
@@ -254,7 +260,8 @@
         "Kimi Code CLI",
         "VS Code",
         "桌面端",
-        "Kimi Claw"
+        "Kimi Claw",
+        "Kimi Code API Key（非开放平台）"
       ],
       "sourceUrl": "https://kimi.com/help/membership/membership-pricing",
       "updatedAt": "2026-12-05"
@@ -298,7 +305,8 @@
         "TRAE",
         "Pi",
         "Hermes Agent",
-        "OpenClaw"
+        "OpenClaw",
+        "MiniMax API Key"
       ],
       "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
       "updatedAt": "2026-12-05",
@@ -345,7 +353,8 @@
         "TRAE",
         "Pi",
         "Hermes Agent",
-        "OpenClaw"
+        "OpenClaw",
+        "MiniMax API Key"
       ],
       "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
       "updatedAt": "2026-12-05",
@@ -392,7 +401,8 @@
         "TRAE",
         "Pi",
         "Hermes Agent",
-        "OpenClaw"
+        "OpenClaw",
+        "MiniMax API Key"
       ],
       "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
       "updatedAt": "2026-12-05"
@@ -439,7 +449,8 @@
         "TRAE",
         "Pi",
         "Hermes Agent",
-        "OpenClaw"
+        "OpenClaw",
+        "MiniMax API Key"
       ],
       "sourceUrl": "https://platform.minimax.cn/docs/m-plan/intro",
       "updatedAt": "2026-12-05",
@@ -508,7 +519,8 @@
         "Claude Code",
         "Codex",
         "OpenClaw",
-        "Kilo Code"
+        "Kilo Code",
+        "OpenCode API（OpenAI 兼容）"
       ],
       "sourceUrl": "https://opencode.ai/go",
       "updatedAt": "2026-12-05"
@@ -548,7 +560,8 @@
         "Claude Code",
         "Codex",
         "OpenClaw",
-        "Kilo Code"
+        "Kilo Code",
+        "OpenCode API（OpenAI 兼容）"
       ],
       "sourceUrl": "https://opencode.ai/go",
       "updatedAt": "2026-12-05"
@@ -577,7 +590,8 @@
         "OpenCode",
         "Claude Code",
         "Codex",
-        "OpenClaw"
+        "OpenClaw",
+        "OpenCode API（OpenAI 兼容）"
       ],
       "sourceUrl": "https://opencode.ai/go",
       "updatedAt": "2026-12-05"
@@ -595,7 +609,7 @@
         "含 $10 额度（约 9K 请求）",
         "开源模型为主",
         "用额度支付享折扣价（最高 -70%）",
-        "无 API 访问"
+        "API 需另购按量积分（OpenAI / Anthropic 兼容）"
       ],
       "models": [
         "GLM-5.3-Flash",
@@ -606,7 +620,8 @@
       ],
       "tools": [
         "Command Code CLI",
-        "桌面端"
+        "桌面端",
+        "OpenAI / Anthropic 兼容 API（按量积分）"
       ],
       "sourceUrl": "https://commandcode.ai/zh/pricing",
       "updatedAt": "2026-12-05"
@@ -920,6 +935,574 @@
       ],
       "sourceUrl": "https://open-design.ai/zh/pricing",
       "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "aliyun-token-lite",
+      "vendorId": "aliyun-token",
+      "vendorName": "阿里云百炼 Token Plan",
+      "icon": "Alibaba",
+      "plan": "Lite",
+      "audience": "尝鲜体验",
+      "currency": "CNY",
+      "monthly": 39,
+      "benefits": [
+        "20,000 Credits",
+        "1-2 个",
+        "文本、视觉等模型",
+        "联网搜索等内置工具",
+        "适配主流工具"
+      ],
+      "models": [
+        "auto",
+        "qwen4-max",
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.7-max",
+        "qwen3.7-plus",
+        "qwen3.6-flash",
+        "qwen-image-3.0-pro",
+        "qwen-audio-3.0-tts-plus",
+        "qwen-audio-3.0-realtime-plus",
+        "qwen-audio-3.0-asr-flash",
+        "wan2.7-image",
+        "wan2.7-image-pro",
+        "wan3.0-video",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4-flash-0731",
+        "glm-5.4",
+        "glm-5.3",
+        "glm-5.2",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-t2v",
+        "happyhorse-1.1-r2v",
+        "decision-model",
+        "decision-model-preview（ 即将下线 ）"
+      ],
+      "tools": [
+        "Claude Code",
+        "Grok Build",
+        "Qwen Code",
+        "Qoder",
+        "OpenClaw",
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限编程工具）"
+      ],
+      "note": "个人版；按 Credits 抵扣，支持 OpenAI / Anthropic 协议。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "aliyun-token-essential",
+      "vendorId": "aliyun-token",
+      "vendorName": "阿里云百炼 Token Plan",
+      "icon": "Alibaba",
+      "plan": "Essential",
+      "audience": "日常轻量使用",
+      "currency": "CNY",
+      "monthly": 79,
+      "benefits": [
+        "45,000 Credits",
+        "2-3 个",
+        "Lite 全部权益",
+        "更高 Credits 额度"
+      ],
+      "models": [
+        "auto",
+        "qwen4-max",
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.7-max",
+        "qwen3.7-plus",
+        "qwen3.6-flash",
+        "qwen-image-3.0-pro",
+        "qwen-audio-3.0-tts-plus",
+        "qwen-audio-3.0-realtime-plus",
+        "qwen-audio-3.0-asr-flash",
+        "wan2.7-image",
+        "wan2.7-image-pro",
+        "wan3.0-video",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4-flash-0731",
+        "glm-5.4",
+        "glm-5.3",
+        "glm-5.2",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-t2v",
+        "happyhorse-1.1-r2v",
+        "decision-model",
+        "decision-model-preview（ 即将下线 ）"
+      ],
+      "tools": [
+        "Claude Code",
+        "Grok Build",
+        "Qwen Code",
+        "Qoder",
+        "OpenClaw",
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限编程工具）"
+      ],
+      "note": "个人版；按 Credits 抵扣，支持 OpenAI / Anthropic 协议。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "aliyun-token-standard",
+      "vendorId": "aliyun-token",
+      "vendorName": "阿里云百炼 Token Plan",
+      "icon": "Alibaba",
+      "plan": "Standard",
+      "audience": "多模态与 Agent",
+      "currency": "CNY",
+      "monthly": 139,
+      "benefits": [
+        "80,000 Credits",
+        "3-4 个",
+        "Lite 全部权益",
+        "赠送 Harness 权益"
+      ],
+      "models": [
+        "auto",
+        "qwen4-max",
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.7-max",
+        "qwen3.7-plus",
+        "qwen3.6-flash",
+        "qwen-image-3.0-pro",
+        "qwen-audio-3.0-tts-plus",
+        "qwen-audio-3.0-realtime-plus",
+        "qwen-audio-3.0-asr-flash",
+        "wan2.7-image",
+        "wan2.7-image-pro",
+        "wan3.0-video",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4-flash-0731",
+        "glm-5.4",
+        "glm-5.3",
+        "glm-5.2",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-t2v",
+        "happyhorse-1.1-r2v",
+        "decision-model",
+        "decision-model-preview（ 即将下线 ）"
+      ],
+      "tools": [
+        "Claude Code",
+        "Grok Build",
+        "Qwen Code",
+        "Qoder",
+        "OpenClaw",
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限编程工具）"
+      ],
+      "note": "个人版；按 Credits 抵扣，支持 OpenAI / Anthropic 协议。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "aliyun-token-pro",
+      "vendorId": "aliyun-token",
+      "vendorName": "阿里云百炼 Token Plan",
+      "icon": "Alibaba",
+      "plan": "Pro",
+      "audience": "重度 Agent 使用",
+      "currency": "CNY",
+      "monthly": 312,
+      "benefits": [
+        "200,000 Credits",
+        "6-8 个",
+        "Standard 全部权益",
+        "更高并发上限",
+        "赠送 Harness 权益"
+      ],
+      "models": [
+        "auto",
+        "qwen4-max",
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.7-max",
+        "qwen3.7-plus",
+        "qwen3.6-flash",
+        "qwen-image-3.0-pro",
+        "qwen-audio-3.0-tts-plus",
+        "qwen-audio-3.0-realtime-plus",
+        "qwen-audio-3.0-asr-flash",
+        "wan2.7-image",
+        "wan2.7-image-pro",
+        "wan3.0-video",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4-pro",
+        "deepseek-v4-pro-0813",
+        "deepseek-v4-flash-0731",
+        "glm-5.4",
+        "glm-5.3",
+        "glm-5.2",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-t2v",
+        "happyhorse-1.1-r2v",
+        "decision-model",
+        "decision-model-preview（ 即将下线 ）"
+      ],
+      "tools": [
+        "Claude Code",
+        "Grok Build",
+        "Qwen Code",
+        "Qoder",
+        "OpenClaw",
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限编程工具）"
+      ],
+      "badge": "高额度",
+      "note": "个人版；按 Credits 抵扣，支持 OpenAI / Anthropic 协议。",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "mimo-token-lite",
+      "vendorId": "mimo-token",
+      "vendorName": "小米 MiMo Token Plan",
+      "icon": "XiaomiMiMo",
+      "plan": "Lite",
+      "audience": "尝鲜入门",
+      "currency": "CNY",
+      "monthly": 39,
+      "benefits": [
+        "每月 41 亿 Credits",
+        "覆盖 MiMo 旗舰模型",
+        "兼容主流开发工具链",
+        "TTS 模型限时免费"
+      ],
+      "models": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro-ultraspeed",
+        "mimo-v2.5-asr",
+        "mimo-v2.5-tts"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenCode",
+        "OpenClaw",
+        "Kilo Code",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "首购 88 折；夜间 0:00–8:00 按 0.8× 消耗 Credits；API Key 格式 tp-xxxxx。",
+      "sourceUrl": "https://platform.xiaomimimo.com/docs/zh-CN/tokenplan/Token%20Plan/subscription",
+      "yearlyTotal": 408,
+      "yearlyMonthly": 34,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "mimo-token-standard",
+      "vendorId": "mimo-token",
+      "vendorName": "小米 MiMo Token Plan",
+      "icon": "XiaomiMiMo",
+      "plan": "Standard",
+      "audience": "日常提效",
+      "currency": "CNY",
+      "monthly": 99,
+      "benefits": [
+        "每月 110 亿 Credits",
+        "覆盖 MiMo 旗舰模型",
+        "兼容主流开发工具链",
+        "TTS 模型限时免费"
+      ],
+      "models": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro-ultraspeed",
+        "mimo-v2.5-asr",
+        "mimo-v2.5-tts"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenCode",
+        "OpenClaw",
+        "Kilo Code",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "首购 88 折；夜间 0:00–8:00 按 0.8× 消耗 Credits；API Key 格式 tp-xxxxx。",
+      "sourceUrl": "https://platform.xiaomimimo.com/docs/zh-CN/tokenplan/Token%20Plan/subscription",
+      "yearlyTotal": 1044,
+      "yearlyMonthly": 87,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "mimo-token-pro",
+      "vendorId": "mimo-token",
+      "vendorName": "小米 MiMo Token Plan",
+      "icon": "XiaomiMiMo",
+      "plan": "Pro",
+      "audience": "专业开发",
+      "currency": "CNY",
+      "monthly": 329,
+      "benefits": [
+        "每月 380 亿 Credits",
+        "覆盖 MiMo 旗舰模型",
+        "含 pro-ultraspeed",
+        "兼容主流开发工具链"
+      ],
+      "models": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro-ultraspeed",
+        "mimo-v2.5-asr",
+        "mimo-v2.5-tts"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenCode",
+        "OpenClaw",
+        "Kilo Code",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "首购 88 折；夜间 0:00–8:00 按 0.8× 消耗 Credits；API Key 格式 tp-xxxxx。",
+      "sourceUrl": "https://platform.xiaomimimo.com/docs/zh-CN/tokenplan/Token%20Plan/subscription",
+      "yearlyTotal": 3468,
+      "yearlyMonthly": 289,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "mimo-token-max",
+      "vendorId": "mimo-token",
+      "vendorName": "小米 MiMo Token Plan",
+      "icon": "XiaomiMiMo",
+      "plan": "Max",
+      "audience": "高强度使用",
+      "currency": "CNY",
+      "monthly": 659,
+      "benefits": [
+        "每月 820 亿 Credits",
+        "覆盖 MiMo 旗舰模型",
+        "含 pro-ultraspeed",
+        "兼容主流开发工具链"
+      ],
+      "models": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro-ultraspeed",
+        "mimo-v2.5-asr",
+        "mimo-v2.5-tts"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenCode",
+        "OpenClaw",
+        "Kilo Code",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "badge": "最高额度",
+      "note": "首购 88 折；夜间 0:00–8:00 按 0.8× 消耗 Credits；API Key 格式 tp-xxxxx。",
+      "sourceUrl": "https://platform.xiaomimimo.com/docs/zh-CN/tokenplan/Token%20Plan/subscription",
+      "yearlyTotal": 6948,
+      "yearlyMonthly": 579,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "step-plan-plus",
+      "vendorId": "step-plan",
+      "vendorName": "阶跃星辰 Step Plan",
+      "icon": "Stepfun",
+      "plan": "Plus",
+      "audience": "主力日用",
+      "currency": "CNY",
+      "monthly": 99,
+      "benefits": [
+        "每月 1600M Credits",
+        "全部旗舰模型",
+        "智能路由与 MCP 工具",
+        "多设备登录",
+        "优先 API 速率"
+      ],
+      "models": [
+        "Step 5",
+        "Step 5 Preview",
+        "Step 3.7 Flash",
+        "Step 3.5 Flash"
+      ],
+      "tools": [
+        "OpenAI 兼容 API",
+        "Step Code",
+        "Claude Code",
+        "OpenClaw"
+      ],
+      "note": "含优先 API 速率与优先技术支持；Studio 额外赠送套餐 40% 创作额度。",
+      "sourceUrl": "https://platform.stepfun.com/step-plan",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "step-plan-pro",
+      "vendorId": "step-plan",
+      "vendorName": "阶跃星辰 Step Plan",
+      "icon": "Stepfun",
+      "plan": "Pro",
+      "audience": "专业优选",
+      "currency": "CNY",
+      "monthly": 199,
+      "benefits": [
+        "每月 8000M Credits",
+        "全部旗舰模型",
+        "智能路由与 MCP 工具",
+        "多设备登录",
+        "优先 API 速率"
+      ],
+      "models": [
+        "Step 5",
+        "Step 5 Preview",
+        "Step 3.7 Flash",
+        "Step 3.5 Flash"
+      ],
+      "tools": [
+        "OpenAI 兼容 API",
+        "Step Code",
+        "Claude Code",
+        "OpenClaw"
+      ],
+      "badge": "专业优选",
+      "note": "含优先 API 速率与优先技术支持；Studio 额外赠送套餐 40% 创作额度。",
+      "sourceUrl": "https://platform.stepfun.com/step-plan",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "step-plan-max",
+      "vendorId": "step-plan",
+      "vendorName": "阶跃星辰 Step Plan",
+      "icon": "Stepfun",
+      "plan": "Max",
+      "audience": "全能尊享",
+      "currency": "CNY",
+      "monthly": 399,
+      "benefits": [
+        "每月 20000M Credits",
+        "全部旗舰模型",
+        "智能路由与 MCP 工具",
+        "多设备登录",
+        "优先 API 速率"
+      ],
+      "models": [
+        "Step 5",
+        "Step 5 Preview",
+        "Step 3.7 Flash",
+        "Step 3.5 Flash"
+      ],
+      "tools": [
+        "OpenAI 兼容 API",
+        "Step Code",
+        "Claude Code",
+        "OpenClaw"
+      ],
+      "note": "含优先 API 速率与优先技术支持；Studio 额外赠送套餐 40% 创作额度。",
+      "sourceUrl": "https://platform.stepfun.com/step-plan",
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "xfyun-coding-efficient",
+      "vendorId": "xfyun-coding",
+      "vendorName": "讯飞星辰 MaaS Coding Plan",
+      "icon": "Spark",
+      "plan": "高效版",
+      "audience": "高频编程",
+      "currency": "CNY",
+      "monthly": 199,
+      "benefits": [
+        "每 5 小时：最多约 6,000 次请求",
+        "每周：最多约 45,000 次请求",
+        "每订阅月：最多约 90,000 次请求",
+        "支持 OpenAI / Anthropic 协议",
+        "兼容主流编程工具",
+        "模型可在订阅页切换"
+      ],
+      "models": [
+        "Spark X2 Agent",
+        "Spark X2",
+        "Spark-X2-Flash",
+        "Auto",
+        "GLM-5.2",
+        "GLM-5.1",
+        "GLM-5",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V3.2",
+        "Kimi-K2.6",
+        "KiMi-K2.5",
+        "MiniMax-M2.5",
+        "Qwen3.5-397B-A17B",
+        "Qwen3.6-35B-A3B",
+        "Qwen3.5-35B-A3B",
+        "Qwen3-Coder-Next-FP8",
+        "GLM-4.7-Flash",
+        "Kimi-K2.7-Code"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenClaw",
+        "Cursor",
+        "OpenCode",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "通过 OpenAI / Anthropic 协议接入；统一模型名 astron-code-latest。",
+      "sourceUrl": "https://xfyun.cn/doc/spark/CodingPlan.html",
+      "quarterlyMonthly": 179.33,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "id": "xfyun-coding-fast",
+      "vendorId": "xfyun-coding",
+      "vendorName": "讯飞星辰 MaaS Coding Plan",
+      "icon": "Spark",
+      "plan": "速通版",
+      "audience": "高峰优先响应",
+      "currency": "CNY",
+      "monthly": 999,
+      "benefits": [
+        "每订阅月：最多约 30,000 次请求",
+        "高峰优先通行",
+        "支持 OpenAI / Anthropic 协议",
+        "兼容主流编程工具"
+      ],
+      "models": [
+        "Spark X2 Agent",
+        "Spark X2",
+        "Spark-X2-Flash",
+        "Auto",
+        "GLM-5.2",
+        "GLM-5.1",
+        "GLM-5",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V3.2",
+        "Kimi-K2.6",
+        "KiMi-K2.5",
+        "MiniMax-M2.5",
+        "Qwen3.5-397B-A17B",
+        "Qwen3.6-35B-A3B",
+        "Qwen3.5-35B-A3B",
+        "Qwen3-Coder-Next-FP8",
+        "GLM-4.7-Flash",
+        "Kimi-K2.7-Code"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenClaw",
+        "Cursor",
+        "OpenCode",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "badge": "高峰优先",
+      "note": "通过 OpenAI / Anthropic 协议接入；统一模型名 astron-code-latest。",
+      "sourceUrl": "https://xfyun.cn/doc/spark/CodingPlan.html",
+      "quarterlyMonthly": 999,
+      "updatedAt": "2026-12-06"
     }
   ]
 }

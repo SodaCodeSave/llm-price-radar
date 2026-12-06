@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "note": "套餐自动抓取配置：vendors 里的静态信息与 parser 抓取到的价格/额度合并后写回 src/data/plans.json。",
+  "vendors": [
+    {
+      "id": "aliyun-token",
+      "vendorId": "aliyun-token",
+      "vendorName": "阿里云百炼 Token Plan",
+      "icon": "Alibaba",
+      "sourceUrl": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "parser": "aliyunToken",
+      "currency": "CNY",
+      "models": [
+        "qwen4-max",
+        "qwen3.8-max",
+        "deepseek-v4.1-flash",
+        "glm-5.4",
+        "qwen-image-3.0-pro"
+      ],
+      "tools": [
+        "Claude Code",
+        "Grok Build",
+        "Qwen Code",
+        "Qoder",
+        "OpenClaw",
+        "WorkBuddy",
+        "OpenAI / Anthropic 兼容 API（限编程工具）"
+      ],
+      "note": "个人版；按 Credits 抵扣，支持 OpenAI / Anthropic 协议。",
+      "plans": [
+        {
+          "id": "aliyun-token-lite",
+          "plan": "Lite",
+          "audience": "尝鲜体验",
+          "benefits": ["文本、视觉等模型", "联网搜索等内置工具", "适配主流工具"]
+        },
+        {
+          "id": "aliyun-token-essential",
+          "plan": "Essential",
+          "audience": "日常轻量使用",
+          "benefits": ["Lite 全部权益", "更高 Credits 额度"]
+        },
+        {
+          "id": "aliyun-token-standard",
+          "plan": "Standard",
+          "audience": "多模态与 Agent",
+          "benefits": ["Lite 全部权益", "赠送 Harness 权益"]
+        },
+        {
+          "id": "aliyun-token-pro",
+          "plan": "Pro",
+          "audience": "重度 Agent 使用",
+          "benefits": ["Standard 全部权益", "更高并发上限", "赠送 Harness 权益"],
+          "badge": "高额度"
+        }
+      ]
+    },
+    {
+      "id": "mimo-token",
+      "vendorId": "mimo-token",
+      "vendorName": "小米 MiMo Token Plan",
+      "icon": "XiaomiMiMo",
+      "sourceUrl": "https://platform.xiaomimimo.com/docs/zh-CN/tokenplan/Token%20Plan/subscription",
+      "parser": "mimoToken",
+      "currency": "CNY",
+      "models": [
+        "mimo-v2.6-pro",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro-ultraspeed",
+        "mimo-v2.5-asr",
+        "mimo-v2.5-tts"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenCode",
+        "OpenClaw",
+        "Kilo Code",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "首购 88 折；夜间 0:00–8:00 按 0.8× 消耗 Credits；API Key 格式 tp-xxxxx。",
+      "plans": [
+        {
+          "id": "mimo-token-lite",
+          "plan": "Lite",
+          "audience": "尝鲜入门",
+          "benefits": ["覆盖 MiMo 旗舰模型", "兼容主流开发工具链", "TTS 模型限时免费"]
+        },
+        {
+          "id": "mimo-token-standard",
+          "plan": "Standard",
+          "audience": "日常提效",
+          "benefits": ["覆盖 MiMo 旗舰模型", "兼容主流开发工具链", "TTS 模型限时免费"]
+        },
+        {
+          "id": "mimo-token-pro",
+          "plan": "Pro",
+          "audience": "专业开发",
+          "benefits": ["覆盖 MiMo 旗舰模型", "含 pro-ultraspeed", "兼容主流开发工具链"]
+        },
+        {
+          "id": "mimo-token-max",
+          "plan": "Max",
+          "audience": "高强度使用",
+          "benefits": ["覆盖 MiMo 旗舰模型", "含 pro-ultraspeed", "兼容主流开发工具链"],
+          "badge": "最高额度"
+        }
+      ]
+    },
+    {
+      "id": "step-plan",
+      "vendorId": "step-plan",
+      "vendorName": "阶跃星辰 Step Plan",
+      "icon": "Stepfun",
+      "sourceUrl": "https://platform.stepfun.com/step-plan",
+      "parser": "stepPlan",
+      "currency": "CNY",
+      "models": [
+        "Step 5",
+        "Step 5 Preview",
+        "Step 3.7 Flash",
+        "Step 3.5 Flash"
+      ],
+      "tools": [
+        "OpenAI 兼容 API",
+        "Step Code",
+        "Claude Code",
+        "OpenClaw"
+      ],
+      "note": "含优先 API 速率与优先技术支持；Studio 额外赠送套餐 40% 创作额度。",
+      "plans": [
+        {
+          "id": "step-plan-plus",
+          "plan": "Plus",
+          "audience": "主力日用",
+          "benefits": ["全部旗舰模型", "智能路由与 MCP 工具", "多设备登录", "优先 API 速率"]
+        },
+        {
+          "id": "step-plan-pro",
+          "plan": "Pro",
+          "audience": "专业优选",
+          "benefits": ["全部旗舰模型", "智能路由与 MCP 工具", "多设备登录", "优先 API 速率"],
+          "badge": "专业优选"
+        },
+        {
+          "id": "step-plan-max",
+          "plan": "Max",
+          "audience": "全能尊享",
+          "benefits": ["全部旗舰模型", "智能路由与 MCP 工具", "多设备登录", "优先 API 速率"]
+        }
+      ]
+    },
+    {
+      "id": "xfyun-coding",
+      "vendorId": "xfyun-coding",
+      "vendorName": "讯飞星辰 MaaS Coding Plan",
+      "icon": "Spark",
+      "sourceUrl": "https://xfyun.cn/doc/spark/CodingPlan.html",
+      "parser": "xfyunCoding",
+      "currency": "CNY",
+      "models": [
+        "Spark X2 Agent",
+        "Spark X2",
+        "Spark-X2-Flash",
+        "Auto",
+        "GLM-5.2",
+        "DeepSeek-V4-Pro",
+        "Kimi-K2.6",
+        "MiniMax-M2.5"
+      ],
+      "tools": [
+        "Claude Code",
+        "OpenClaw",
+        "Cursor",
+        "OpenCode",
+        "OpenAI / Anthropic 兼容 API"
+      ],
+      "note": "通过 OpenAI / Anthropic 协议接入；统一模型名 astron-code-latest。",
+      "plans": [
+        {
+          "id": "xfyun-coding-efficient",
+          "plan": "高效版",
+          "audience": "高频编程",
+          "benefits": ["支持 OpenAI / Anthropic 协议", "兼容主流编程工具", "模型可在订阅页切换"]
+        },
+        {
+          "id": "xfyun-coding-fast",
+          "plan": "速通版",
+          "audience": "高峰优先响应",
+          "benefits": ["高峰优先通行", "支持 OpenAI / Anthropic 协议", "兼容主流编程工具"],
+          "badge": "高峰优先"
+        }
+      ]
+    }
+  ]
+}

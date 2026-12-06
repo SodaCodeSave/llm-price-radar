@@ -34,6 +34,7 @@ on:
           - ucloud
           - scnet
           - aa
+          - plans
           - meta
 
 permissions:
@@ -172,6 +173,13 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'
         continue-on-error: true
         run: npm run data:aa
+
+      - name: 抓订阅套餐官方定价页
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'plans'
+        continue-on-error: true
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run data:plans
 
       - name: 留存抓取原始行
         if: always()

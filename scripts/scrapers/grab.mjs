@@ -11,6 +11,7 @@
  *   node scripts/scrapers/grab.mjs <url> --text               # 直接打印全文（滚完懒加载）
  *   node scripts/scrapers/grab.mjs <url> --json               # 输出 JSON，便于脚本消费
  *   node scripts/scrapers/grab.mjs <url> --expand             # 先点开「展开更多 / 月付 / 年付」类按钮
+ *   node scripts/scrapers/grab.mjs <url> --click 月付         # 点开指定文本的标签后再抓
  *
  * 输出同时落盘到 scripts/.cache/<slug>.txt，完整文本不截断。
  */
@@ -40,6 +41,7 @@ const maxLines = Number(value('lines', '200'));
 const wantJson = flag('json');
 const wantText = flag('text');
 const wantExpand = flag('expand');
+const clickText = value('click', '');
 
 /* ---------------- 启动无头浏览器 ---------------- */
 
@@ -170,6 +172,25 @@ if (wantExpand) {
   await sleep(800);
 }
 
+let clickFailed = false;
+if (clickText) {
+  // 点开指定文本的标签，例如 Step Plan 的「月付」
+  const clicked = await evaluate(`(() => {
+    const target = ${JSON.stringify(clickText)};
+    const hit = [...document.querySelectorAll('button, [role="button"], a, span, div')].find(
+      (el) => (el.innerText || '').trim() === target && el.offsetParent !== null,
+    );
+    if (!hit) return 0;
+    hit.click();
+    return 1;
+  })()`);
+  if (!clicked) {
+    console.error(`[grab] 未找到可点击标签：${clickText}`);
+    clickFailed = true;
+  }
+  await sleep(600);
+}
+
 const payload = await evaluate(`(() => {
   const clean = (s) => (s || '').replace(/\\u00a0/g, ' ').replace(/[ \\t]+/g, ' ').trim();
   const tables = [...document.querySelectorAll('table')].map((table) =>
@@ -236,4 +257,4 @@ if (wantJson) {
 
 ws.close();
 closeBrowser();
-process.exit(0);
+process.exit(clickFailed ? 2 : 0);

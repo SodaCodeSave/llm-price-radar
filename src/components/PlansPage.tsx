@@ -25,6 +25,10 @@ const VENDOR_COLOR: Record<string, string> = {
   opencode: '#111111',
   commandcode: '#1F2937',
   opendesign: '#6D5BD0',
+  'aliyun-token': '#FF6A00',
+  'mimo-token': '#FF6900',
+  'step-plan': '#0F62FE',
+  'xfyun-coding': '#0B5CFF',
 };
 
 /** 月付价格档位，按币种分别划分区间 */

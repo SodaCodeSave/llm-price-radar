@@ -368,13 +368,17 @@ node scripts/scrapers/grab.mjs https://www.siliconflow.cn/pricing --expand   # �
 
 ## 订阅套餐对比（Plan）
 
-侧栏 / 底部导航第三项。收录 6 家 25 个**付费**档位，只比**价格与权益**，不做额度等价换算（各家 prompts / 积分 / 美元额度口径不同，换算一定失真）。免费档不进对比：没有价格就衡量不出单位成本。
+侧栏 / 底部导航第三项。收录 10 家 38 个**付费**档位，只比**价格与权益**，不做额度等价换算（各家 prompts / 积分 / 美元额度口径不同，换算一定失真）。免费档不进对比：没有价格就衡量不出单位成本。
 
 | 平台 | 档位 | 月付 |
 | --- | --- | --- |
 | 智谱 GLM Coding Plan | Lite / Pro / Max | ¥118 / ¥538 / ¥1078 |
 | Kimi 会员 | Go / Plus / Pro / Max / Ultra | ¥49 / ¥99 / ¥199 / ¥699 / ¥1399 |
 | MiniMax M Plan | Go / Explore / Build / Scale | ¥49 / ¥119 / ¥469 / ¥1299（年付折合 ¥40.83 / ¥99.17 / ¥390.83 / ¥1082.5） |
+| 阿里云百炼 Token Plan | Lite / Essential / Standard / Pro | ¥39 / ¥79 / ¥139 / ¥312 |
+| 小米 MiMo Token Plan | Lite / Standard / Pro / Max | ¥39 / ¥99 / ¥329 / ¥659（年付折合 ¥34 / ¥87 / ¥289 / ¥579） |
+| 阶跃星辰 Step Plan | Plus / Pro / Max | ¥99 / ¥199 / ¥399 |
+| 讯飞星辰 MaaS Coding Plan | 高效版 / 速通版 | ¥199 / ¥999（季付折合 ¥179.33 / ¥999） |
 | OpenCode | Go / Go Plus / Go Teams | $10 / $40 / $20 每席位 |
 | Command Code | Go / GOAT / Pro / Max 10× / Max 20× / Teams | $1 / $10 / $20 / $100 / $200 / $40 |
 | OpenDesign | Go / Go Plus / Go Pro / Go Max | $10 / $20 / $100 / $200 |
@@ -413,7 +417,9 @@ MiniMax 现在的商品是 **M Plan**（2026-09-30 上线，取代原 Token Plan
 }
 ```
 
-加一家新套餐：在 `plans.json` 追加对象即可，页面会自动归并厂商 chip 与筛选。
+国内新增的 4 家（阿里云百炼 Token Plan、小米 MiMo Token Plan、阶跃星辰 Step Plan、讯飞星辰 MaaS Coding Plan）都提供 OpenAI / Anthropic 兼容 API；只接编程工具、明令禁止 API 调用的套餐不收。
+
+自动抓取：`npm run data:plans` 读取 `scripts/plans.config.json`，抓官方定价页后合并回 `plans.json`，已接入每周 `update-data.yml`（手动可选 `plans`）。单家失败保留旧值并告警；配置里追加 `vendors`（含 `parser`）即可扩展，页面会自动归并厂商 chip 与筛选。
 
 ## 部署与打包
 
