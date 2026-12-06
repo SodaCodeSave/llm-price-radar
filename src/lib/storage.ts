@@ -21,6 +21,8 @@ export interface AppSettings {
   plansShowNotes: boolean;
   /** 套餐页是否展示评价与信息来源 */
   plansShowReviews: boolean;
+  /** 是否隐藏数据里标记为海外的平台 */
+  hideOverseas: boolean;
   /** 价格页展示形态：卡片、表格或纯图标 */
   catalogView: 'card' | 'table' | 'icon';
   /** 对比清单中的模型 id */
@@ -35,6 +37,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   plansShowCny: false,
   plansShowNotes: true,
   plansShowReviews: true,
+  hideOverseas: true,
   catalogView: 'card',
   compareIds: [],
 };
@@ -77,6 +80,7 @@ export function loadSettings(): AppSettings {
     plansShowCny: typeof stored.plansShowCny === 'boolean' ? stored.plansShowCny : DEFAULT_SETTINGS.plansShowCny,
     plansShowNotes: typeof stored.plansShowNotes === 'boolean' ? stored.plansShowNotes : DEFAULT_SETTINGS.plansShowNotes,
     plansShowReviews: typeof stored.plansShowReviews === 'boolean' ? stored.plansShowReviews : DEFAULT_SETTINGS.plansShowReviews,
+    hideOverseas: typeof stored.hideOverseas === 'boolean' ? stored.hideOverseas : DEFAULT_SETTINGS.hideOverseas,
     catalogView:
       stored.catalogView === 'table' || stored.catalogView === 'icon' ? stored.catalogView : 'card',
     compareIds: Array.isArray(stored.compareIds)

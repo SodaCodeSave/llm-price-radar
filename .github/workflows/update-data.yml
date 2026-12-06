@@ -33,6 +33,7 @@ on:
           - qiniu
           - ucloud
           - scnet
+          - openrouter
           - aa
           - plans
           - meta
@@ -168,6 +169,11 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'scnet'
         continue-on-error: true
         run: npm run data:scnet
+
+      - name: 抓 OpenRouter 全量模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'openrouter'
+        continue-on-error: true
+        run: npm run data:openrouter
 
       - name: 抓 Artificial Analysis 排行榜
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'

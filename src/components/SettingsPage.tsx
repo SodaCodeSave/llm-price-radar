@@ -10,6 +10,7 @@ interface SettingsPageProps {
   modelCount: number;
   vendorCount: number;
   datasetGeneratedAt: string;
+  overseasVendorNames: string[];
   aaModelCount: number;
   aaFetchedAt: string;
   onPatch: (patch: Partial<AppSettings>) => void;
@@ -23,6 +24,7 @@ export function SettingsPage({
   modelCount,
   vendorCount,
   datasetGeneratedAt,
+  overseasVendorNames,
   aaModelCount,
   aaFetchedAt,
   onPatch,
@@ -81,6 +83,26 @@ export function SettingsPage({
           </div>
           <div className="setting-block__hint">
             各家官方定价单位不一致，这里统一换算后展示；切换单位不会改动原始数据。
+          </div>
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">隐藏海外平台</div>
+          <div className="segmented-row">
+            <FilterChip
+              label="显示"
+              selected={!settings.hideOverseas}
+              onClick={() => onPatch({ hideOverseas: false })}
+            />
+            <FilterChip
+              label="隐藏"
+              selected={settings.hideOverseas}
+              onClick={() => onPatch({ hideOverseas: true })}
+            />
+          </div>
+          <div className="setting-block__hint">
+            {overseasVendorNames.length
+              ? `将隐藏「${overseasVendorNames.join('」「')}」`
+              : '当前数据没有标记为海外平台的厂商。'}
           </div>
         </div>
       </section>

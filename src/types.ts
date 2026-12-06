@@ -44,6 +44,8 @@ export interface Vendor {
   icon?: string;
   /** 平台性质标签，如「官方直营」「聚合平台」 */
   badge?: string;
+  /** 平台地区，overseas 可被设置页统一隐藏 */
+  region?: 'domestic' | 'overseas';
 }
 
 /** 单个模型的价格条目 */
@@ -162,6 +164,12 @@ export interface AAMetric {
   valueRank: number | null;
   /** 智能指数在全部 AA 模型中的名次 */
   intelligenceRank: number | null;
+}
+
+/** 排行榜条目对应到的本地在售条目 */
+export interface AAEntryMatch extends AAMetric {
+  /** 匹配最可信、价格最低的在售条目 */
+  model: ModelView;
 }
 
 export type LeaderboardSort = 'intelligence' | 'value' | 'price' | 'context';

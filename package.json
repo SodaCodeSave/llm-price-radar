@@ -37,13 +37,14 @@
     "data:qiniu": "node scripts/scrapers/scrape-qiniu.mjs && node scripts/builders/build-qiniu.mjs",
     "data:ucloud": "node scripts/scrapers/scrape-ucloud.mjs && node scripts/builders/build-ucloud.mjs",
     "data:scnet": "node scripts/scrapers/scrape-scnet.mjs && node scripts/builders/build-scnet.mjs",
+    "data:openrouter": "node scripts/scrapers/scrape-openrouter.mjs && node scripts/builders/build-openrouter.mjs",
     "data:aa": "node scripts/scrapers/fetch-aa.mjs",
     "data:plans": "node scripts/scrapers/scrape-plans.mjs",
     "data:meta": "node scripts/enrich-meta.mjs",
     "data:holidays": "node scripts/fetch-holidays.mjs",
     "data:diff": "node scripts/diff-history.mjs",
     "data:page": "node scripts/scrapers/grab.mjs",
-    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:baichuan && npm run data:lingyiwanwu && npm run data:deepseek && npm run data:zhipu && npm run data:stepfun && npm run data:minimax && npm run data:baidu && npm run data:aliyun && npm run data:doubao && npm run data:xfyun && npm run data:sensenova && npm run data:ppio && npm run data:mimo && npm run data:qiniu && npm run data:ucloud && npm run data:scnet && npm run data:aa && npm run data:plans && npm run data:meta",
+    "data:all": "npm run data:siliconflow && npm run data:huaweicloud && npm run data:tokenhub && npm run data:jdcloud && npm run data:baichuan && npm run data:lingyiwanwu && npm run data:deepseek && npm run data:zhipu && npm run data:stepfun && npm run data:minimax && npm run data:baidu && npm run data:aliyun && npm run data:doubao && npm run data:xfyun && npm run data:sensenova && npm run data:ppio && npm run data:mimo && npm run data:qiniu && npm run data:ucloud && npm run data:scnet && npm run data:openrouter && npm run data:aa && npm run data:plans && npm run data:meta",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {

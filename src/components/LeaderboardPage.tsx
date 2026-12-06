@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
+import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField } from '../ui/controls';
 import { AA_DOC_URL, formatUsd, normalizeName } from '../lib/aa';
 import { formatPrice } from '../lib/pricing';
-import type { AAEntry, AADataset, AAMetric, LeaderboardSort, ModelView } from '../types';
+import type { AAEntry, AAEntryMatch, AADataset, LeaderboardSort, ModelView } from '../types';
 
 interface LeaderboardPageProps {
   aa: AADataset;
-  aaMetrics: Map<string, AAMetric>;
-  views: ModelView[];
+  /** AA 条目 -> 本地在售条目 */
+  matches: Map<string, AAEntryMatch>;
   onOpenModel: (model: ModelView) => void;
 }
 
@@ -19,46 +20,22 @@ const SORT_LABEL: Record<LeaderboardSort, string> = {
   context: '上下文',
 };
 
-export function LeaderboardPage({
-  aa,
-  aaMetrics,
-  views,
-  onOpenModel,
-}: LeaderboardPageProps) {
+export function LeaderboardPage({ aa, matches, onOpenModel }: LeaderboardPageProps) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<LeaderboardSort>('intelligence');
   const [matchedOnly, setMatchedOnly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   const [reasoningOnly, setReasoningOnly] = useState(false);
-  const localByAaId = useMemo(() => {
-    // 同一个 AA 模型可能对应多个平台的在售条目，取性价比最高的那条展示
-    const map = new Map<string, { model: ModelView; metric: AAMetric }>();
-    aaMetrics.forEach((metric, id) => {
-      const model = views.find((view) => view.id === id);
-      if (!model) return;
-      const current = map.get(metric.entry.id);
-      const better =
-        !current ||
-        (metric.valueIndex ?? -1) > (current.metric.valueIndex ?? -1) ||
-        ((metric.valueIndex ?? -1) === (current.metric.valueIndex ?? -1) &&
-          (model.inputPerM ?? Infinity) < (current.model.inputPerM ?? Infinity));
-      if (better) map.set(metric.entry.id, { model, metric });
-    });
-    return map;
-  }, [aaMetrics, views]);
 
   const rows = useMemo(() => {
     const q = normalizeName(query);
     const list = aa.models.filter((entry) => {
       if (entry.intelligenceIndex === null && entry.price1mInput === null) return false;
-      if (matchedOnly && !localByAaId.has(entry.id)) return false;
+      if (matchedOnly && !matches.has(entry.id)) return false;
       if (openOnly && !entry.openWeights) return false;
       if (reasoningOnly && !entry.isReasoning) return false;
       if (!q) return true;
-      return (
-        normalizeName(entry.name).includes(q) ||
-        normalizeName(entry.creator).includes(q)
-      );
+      return normalizeName(entry.name).includes(q) || normalizeName(entry.creator).includes(q);
     });
     const sorted = [...list];
     sorted.sort((a, b) => {
@@ -70,9 +47,9 @@ export function LeaderboardPage({
     return sorted;
 
     function metricValue(entry: AAEntry): number {
-      return localByAaId.get(entry.id)?.metric.valueIndex ?? 0;
+      return matches.get(entry.id)?.valueIndex ?? 0;
     }
-  }, [aa.models, query, sort, matchedOnly, openOnly, reasoningOnly, localByAaId]);
+  }, [aa.models, query, sort, matchedOnly, openOnly, reasoningOnly, matches]);
 
   const maxIntelligence = useMemo(
     () => Math.max(1, ...aa.models.map((entry) => entry.intelligenceIndex ?? 0)),
@@ -80,7 +57,7 @@ export function LeaderboardPage({
   );
 
   const scoredCount = aa.models.filter((entry) => entry.intelligenceIndex !== null).length;
-  const matchedCount = localByAaId.size;
+  const matchedCount = matches.size;
 
   return (
     <div>
@@ -204,7 +181,7 @@ export function LeaderboardPage({
           </div>
         ) : (
           rows.map((entry, index) => {
-            const local = localByAaId.get(entry.id);
+            const local = matches.get(entry.id);
             return (
               <div
                 className={`lb__row ${local ? 'lb__row--linked' : ''}`}
@@ -221,12 +198,23 @@ export function LeaderboardPage({
               >
                 <span className="lb__rank">{index + 1}</span>
                 <span className="lb__model">
-                  <span className="lb__name">
-                    {entry.name}
-                    {entry.openWeights ? <span className="tag">开源</span> : null}
-                    {entry.isReasoning ? <span className="tag">推理</span> : null}
+                  <BrandIcon
+                    name={entry.name}
+                    icon={local?.model.iconBrand}
+                    vendorName={entry.creator}
+                    vendorIcon={local?.model.vendor.icon}
+                    size={22}
+                    fallbackColor={local?.model.vendor.color}
+                    fallbackLabel={entry.creator}
+                  />
+                  <span className="lb__model-text">
+                    <span className="lb__name">
+                      <span className="lb__name-text">{entry.name}</span>
+                      {entry.openWeights ? <span className="tag">开源</span> : null}
+                      {entry.isReasoning ? <span className="tag">推理</span> : null}
+                    </span>
+                    <span className="lb__creator">{entry.creator}</span>
                   </span>
-                  <span className="lb__creator">{entry.creator}</span>
                 </span>
                 <span className="lb__num">
                   <span className="lb__score">
@@ -235,10 +223,10 @@ export function LeaderboardPage({
                   <span className="lb__bar">
                     <i style={{ width: `${((entry.intelligenceIndex ?? 0) / maxIntelligence) * 100}%` }} />
                   </span>
-                  {local?.metric.valueRank ? (
+                  {local?.valueRank ? (
                     <span className="lb__rank-badge">
-                      性价比 #{local.metric.valueRank}
-                      {local.metric.valueIndex ? ` · ${local.metric.valueIndex.toFixed(1)} 分/美元` : ''}
+                      性价比 #{local.valueRank}
+                      {local.valueIndex ? ` · ${local.valueIndex.toFixed(1)} 分/美元` : ''}
                     </span>
                   ) : null}
                 </span>

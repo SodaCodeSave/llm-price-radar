@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BrandIcon } from './components/BrandIcon';
+import { inferBrandKey, resolveBrandKey } from './components/BrandAvatars';
 import { CompareTray } from './components/CompareTray';
 import { Icon } from './components/Icons';
 import { ModelCard } from './components/ModelCard';
@@ -304,6 +305,11 @@ function buildHash(route: Omit<RouteState, 'hasQuery'>): string {
 
 const INITIAL_ROUTE = readRoute(window.location.hash);
 
+/** 系列名能否解析出品牌图形 */
+function hasFamilyIcon(family: string): boolean {
+  return Boolean(inferBrandKey(family) ?? resolveBrandKey(family));
+}
+
 interface ChipBrandProps {
   slot: 'icon' | 'selected-icon';
   icon?: string | null;
@@ -357,7 +363,7 @@ function compareModels(a: ModelView, b: ModelView, sort: SortKey, metrics: Map<s
 
 export default function App() {
   const state = useAppState();
-  const { ready, loading, loadError, fromCache, reload, settings, patchSettings, dataset, views, vendorStats, aa, aaMetrics } = state;
+  const { ready, loading, loadError, fromCache, reload, settings, patchSettings, dataset, overseasVendors, views, vendorStats, aa, aaMetrics, aaEntryMatches } = state;
 
   const [page, setPage] = useState<Page>(INITIAL_ROUTE.page);
   const [query, setQuery] = useState(INITIAL_ROUTE.query);
@@ -458,6 +464,16 @@ export default function App() {
     }
   }, [page, query, vendorFilter, category, familyFilter, priceBands, sizeBands, tagFilter, sort, mergeSame, activeGroup?.key, routeModel, compareIds]);
 
+  /* 隐藏海外平台时清掉已保存的相关厂商筛选，避免结果为空 */
+  useEffect(() => {
+    if (!settings.hideOverseas || !overseasVendors.length) return;
+    const hiddenIds = new Set(overseasVendors.map((vendor) => vendor.id));
+    const next = vendorFilter.filter((id) => !hiddenIds.has(id));
+    if (next.length === vendorFilter.length) return;
+    setVendorFilter(next);
+    patchSettings({ vendorFilter: next });
+  }, [settings.hideOverseas, overseasVendors, vendorFilter, patchSettings]);
+
   useEffect(() => {
     const onHash = () => {
       const route = readRoute(window.location.hash);
@@ -545,8 +561,29 @@ export default function App() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
   }, [views]);
 
+  const { mainFamilies, otherFamilies } = useMemo(() => {
+    const main: [string, number][] = [];
+    const other: [string, number][] = [];
+    for (const item of familyStats) {
+      if (item[0] === '未标注' || item[1] <= 3 || !hasFamilyIcon(item[0])) other.push(item);
+      else main.push(item);
+    }
+    return { mainFamilies: main, otherFamilies: other };
+  }, [familyStats]);
+
+  const otherFamilyCount = otherFamilies.reduce((sum, [, count]) => sum + count, 0);
+
   const toggleFamily = (family: string) => {
     setFamilyFilter((prev) => (prev.includes(family) ? prev.filter((item) => item !== family) : [...prev, family]));
+  };
+
+  const toggleOtherFamilies = () => {
+    const families = otherFamilies.map(([family]) => family);
+    setFamilyFilter((prev) =>
+      families.every((family) => prev.includes(family))
+        ? prev.filter((family) => !families.includes(family))
+        : [...new Set([...prev, ...families])],
+    );
   };
 
   const togglePriceBand = (value: string) => {
@@ -896,8 +933,7 @@ export default function App() {
             <Suspense fallback={PAGE_FALLBACK}>
               <LeaderboardPage
                 aa={aa}
-                aaMetrics={aaMetrics}
-                views={views}
+                matches={aaEntryMatches}
                 onOpenModel={(model) => {
                   const sameKey = views.filter((item) => canonicalKey(item) === canonicalKey(model));
                   setActiveGroup(sameKey.length > 1 ? groupViews(sameKey)[0] : singleGroup(model));
@@ -933,6 +969,7 @@ export default function App() {
                 modelCount={dataset.models.length}
                 vendorCount={dataset.vendors.length}
                 datasetGeneratedAt={dataset.generatedAt}
+                overseasVendorNames={overseasVendors.map((vendor) => vendor.name)}
                 aaModelCount={aa.models.length}
                 aaFetchedAt={aa.fetchedAt}
                 onPatch={patchSettings}
@@ -993,7 +1030,7 @@ export default function App() {
                           selected={familyFilter.length === 0}
                           onClick={() => setFamilyFilter([])}
                         />
-                        {familyStats.map(([family, count]) => (
+                        {mainFamilies.map(([family, count]) => (
                           <FilterChip
                             key={family}
                             label={`${family} ${count}`}
@@ -1004,6 +1041,13 @@ export default function App() {
                             <ChipBrand slot="selected-icon" icon={family} name={family} fallbackLabel={family.slice(0, 2)} />
                           </FilterChip>
                         ))}
+                        {otherFamilies.length ? (
+                          <FilterChip
+                            label={`其他 ${otherFamilyCount}`}
+                            selected={otherFamilies.every(([family]) => familyFilter.includes(family))}
+                            onClick={toggleOtherFamilies}
+                          />
+                        ) : null}
                       </div>
                     </section>
 

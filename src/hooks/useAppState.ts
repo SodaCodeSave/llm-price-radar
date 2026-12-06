@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AA_SNAPSHOT, buildMetrics } from '../lib/aa';
+import { AA_SNAPSHOT, buildEntryMatches, buildMetrics } from '../lib/aa';
 import { buildViews } from '../lib/pricing';
 import { STORAGE_KEYS, loadSettings, saveSettings } from '../lib/storage';
 import type { AppSettings } from '../lib/storage';
@@ -126,11 +126,32 @@ export function useAppState() {
   );
 
   const ready = dataset !== null;
-  const current = dataset ?? EMPTY_DATASET;
+  const rawDataset = dataset ?? EMPTY_DATASET;
+  const overseasVendors = useMemo(
+    () => rawDataset.vendors.filter((vendor) => vendor.region === 'overseas'),
+    [rawDataset],
+  );
+  const overseasVendorIds = useMemo(
+    () => new Set(overseasVendors.map((vendor) => vendor.id)),
+    [overseasVendors],
+  );
+  const current = useMemo(() => {
+    if (!settings.hideOverseas || !overseasVendorIds.size) return rawDataset;
+    return {
+      ...rawDataset,
+      vendors: rawDataset.vendors.filter((vendor) => !overseasVendorIds.has(vendor.id)),
+      models: rawDataset.models.filter((model) => !overseasVendorIds.has(model.vendorId)),
+    };
+  }, [rawDataset, settings.hideOverseas, overseasVendorIds]);
   const views = useMemo(() => buildViews(current, now), [current, now]);
 
   const aaMetrics = useMemo(
     () => buildMetrics(aa.models, views, settings.usdCnyRate),
+    [aa, views, settings.usdCnyRate],
+  );
+
+  const aaEntryMatches = useMemo(
+    () => buildEntryMatches(aa.models, views, settings.usdCnyRate),
     [aa, views, settings.usdCnyRate],
   );
 
@@ -151,10 +172,12 @@ export function useAppState() {
     settings,
     patchSettings,
     dataset: current,
+    overseasVendors,
     views,
     vendorStats,
     aa,
     aaMetrics,
+    aaEntryMatches,
   };
 }
 

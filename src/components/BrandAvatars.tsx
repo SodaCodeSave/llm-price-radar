@@ -19,6 +19,7 @@ import Minimax from '@lobehub/icons/es/Minimax/components/Color';
 import Mistral from '@lobehub/icons/es/Mistral/components/Color';
 import Moonshot from '@lobehub/icons/es/Moonshot/components/Mono';
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
+import OpenRouter from '@lobehub/icons/es/OpenRouter/components/Color';
 import Qwen from '@lobehub/icons/es/Qwen/components/Color';
 import Qiniu from '@lobehub/icons/es/Qiniu/components/Color';
 import PPIO from '@lobehub/icons/es/PPIO/components/Color';
@@ -36,6 +37,27 @@ import Zhipu from '@lobehub/icons/es/Zhipu/components/Color';
 import OpenCode from '@lobehub/icons/es/OpenCode/components/Mono';
 import CommandCode from '@lobehub/icons/es/CommandCode/components/Color';
 import XiaomiMiMo from '@lobehub/icons/es/XiaomiMiMo/components/Mono';
+import Ai2 from '@lobehub/icons/es/Ai2/components/Color';
+import Ai21 from '@lobehub/icons/es/Ai21/components/Mono';
+import Arcee from '@lobehub/icons/es/Arcee/components/Color';
+import Aws from '@lobehub/icons/es/Aws/components/Color';
+import Cohere from '@lobehub/icons/es/Cohere/components/Color';
+import IBM from '@lobehub/icons/es/IBM/components/Mono';
+import Inception from '@lobehub/icons/es/Inception/components/Mono';
+import LG from '@lobehub/icons/es/LG/components/Color';
+import Liquid from '@lobehub/icons/es/Liquid/components/Mono';
+import Microsoft from '@lobehub/icons/es/Microsoft/components/Color';
+import Nvidia from '@lobehub/icons/es/Nvidia/components/Color';
+import NousResearch from '@lobehub/icons/es/NousResearch/components/Mono';
+import Perplexity from '@lobehub/icons/es/Perplexity/components/Color';
+import Reka from '@lobehub/icons/es/Reka/components/Mono';
+import Upstage from '@lobehub/icons/es/Upstage/components/Color';
+import XAI from '@lobehub/icons/es/XAI/components/Mono';
+import Claude from '@lobehub/icons/es/Claude/components/Color';
+import Gemini from '@lobehub/icons/es/Gemini/components/Color';
+import Gemma from '@lobehub/icons/es/Gemma/components/Color';
+import Grok from '@lobehub/icons/es/Grok/components/Mono';
+import Nova from '@lobehub/icons/es/Nova/components/Color';
 
 export type BrandGlyphProps = {
   size?: number | string;
@@ -89,6 +111,7 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Mistral,
   Moonshot,
   OpenAI,
+  OpenRouter,
   Qwen,
   Qiniu,
   PPIO,
@@ -106,6 +129,27 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   OpenCode,
   XiaomiMiMo,
   CommandCode,
+  Ai2,
+  Ai21,
+  Arcee,
+  Aws,
+  Cohere,
+  IBM,
+  Inception,
+  LG,
+  Liquid,
+  Microsoft,
+  Nvidia,
+  NousResearch,
+  Perplexity,
+  Reka,
+  Upstage,
+  XAI,
+  Claude,
+  Gemini,
+  Gemma,
+  Grok,
+  Nova,
   JDCloud: GenericCloud,
   Tianyi: StateCloud,
   UCloud: GenericCloud,
@@ -121,6 +165,13 @@ export const BRAND_TINT: Record<string, string> = {
   Moonshot: '#111111',
   OpenAI: '#111111',
   OpenCode: '#111111',
+  IBM: '#0F62FE',
+  Inception: '#111111',
+  Liquid: '#111111',
+  NousResearch: '#111111',
+  Reka: '#111111',
+  XAI: '#111111',
+  Grok: '#111111',
   JDCloud: '#e1251b',
   UCloud: '#0057FF',
   SCNet: '#1B57C7',
@@ -202,15 +253,18 @@ export const BRAND_ALIASES: Record<string, string> = {
   mistral: 'Mistral',
   mixtral: 'Mistral',
   google: 'Google',
-  gemma: 'Google',
-  gemini: 'Google',
+  gemma: 'Gemma',
+  gemini: 'Gemini',
   openai: 'OpenAI',
+  openrouter: 'OpenRouter',
   opencode: 'OpenCode',
   'open code': 'OpenCode',
   commandcode: 'CommandCode',
   'command code': 'CommandCode',
   anthropic: 'Anthropic',
-  claude: 'Anthropic',
+  claude: 'Claude',
+  grok: 'Grok',
+  nova: 'Nova',
   jdcloud: 'JDCloud',
   jd: 'JDCloud',
   京东云: 'JDCloud',
@@ -226,6 +280,36 @@ export const BRAND_ALIASES: Record<string, string> = {
   商汤: 'SenseNova',
   商汤日日新: 'SenseNova',
   日日新: 'SenseNova',
+  ai2: 'Ai2',
+  'allen institute for ai': 'Ai2',
+  ai21: 'Ai21',
+  'ai21 labs': 'Ai21',
+  arcee: 'Arcee',
+  'arcee ai': 'Arcee',
+  aws: 'Aws',
+  amazon: 'Aws',
+  cohere: 'Cohere',
+  ibm: 'IBM',
+  inception: 'Inception',
+  lg: 'LG',
+  'lg ai research': 'LG',
+  liquid: 'Liquid',
+  'liquid ai': 'Liquid',
+  microsoft: 'Microsoft',
+  nvidia: 'Nvidia',
+  nousresearch: 'NousResearch',
+  'nous research': 'NousResearch',
+  perplexity: 'Perplexity',
+  reka: 'Reka',
+  'reka ai': 'Reka',
+  upstage: 'Upstage',
+  xai: 'XAI',
+  spacexai: 'XAI',
+  'z ai': 'Zhipu',
+  'z.ai': 'Zhipu',
+  'z-ai': 'Zhipu',
+  inclusionai: 'Ling',
+  'bytedance seed': 'ByteDance',
   ppio: 'PPIO',
   派欧: 'PPIO',
   派欧云: 'PPIO',
@@ -251,28 +335,34 @@ const NAME_RULES: Array<[RegExp, string]> = [
   [/glm|chatglm|zhipu|智谱/i, 'Zhipu'],
   [/kimi|moonshot|月之暗面/i, 'Kimi'],
   [/minimax|abab|hailuo|海螺/i, 'Minimax'],
-  [/hunyuan|混元|tencent\s*hy|tencent-hy/i, 'Hunyuan'],
+  [/(^|[^a-z])hy\s?-?\d|hunyuan|混元|tencent\s*hy/i, 'Hunyuan'],
   [/doubao|豆包/i, 'Doubao'],
   [/ernie|wenxin|文心/i, 'Wenxin'],
-  [/spark|xfyun|讯飞|星火/i, 'Spark'],
-  [/step-?\d|stepfun|阶跃/i, 'Stepfun'],
+  [/^spark|xfyun|讯飞|星火/i, 'Spark'],
+  [/step\s?-?\d|stepfun|阶跃/i, 'Stepfun'],
   [/baai|智源|aquila|bge-|flagembedding/i, 'BAAI'],
   [/baichuan|百川/i, 'Baichuan'],
   [/(^|[^a-z])ling([^a-z]|$)|百灵|inclusion/i, 'Ling'],
   [/longcat|龙猫/i, 'LongCat'],
   [/(^|[^a-z0-9])yi[-.\s]|零一万物|01\.ai/i, 'Yi'],
   [/internlm|书生/i, 'InternLM'],
+  [/nemotron/i, 'Nvidia'],
+  [/hermes/i, 'NousResearch'],
   [/llama|meta-/i, 'Meta'],
-  [/mistral|mixtral|devstral/i, 'Mistral'],
-  [/gemma|gemini/i, 'Google'],
+  [/mistral|mixtral|magistral|devstral|ministral/i, 'Mistral'],
+  [/gemini/i, 'Gemini'],
+  [/gemma/i, 'Gemma'],
   [/gpt|openai|(^|[^a-z])o[13](-|$)/i, 'OpenAI'],
   [/mimo|小米/i, 'XiaomiMiMo'],
   [/sensenova|商汤|日日新/i, 'SenseNova'],
   [/ppio|派欧/i, 'PPIO'],
   [/jdcloud|京东/i, 'JDCloud'],
   [/tianyi|中国电信|天翼|天翼云|天翼 ai/i, 'Tianyi'],
-  [/claude|anthropic/i, 'Anthropic'],
+  [/claude/i, 'Claude'],
   [/siliconcloud|siliconflow/i, 'SiliconCloud'],
+  [/grok/i, 'Grok'],
+  [/(^|[^a-z])nova([^a-z]|$)/i, 'Nova'],
+  [/cohere|command\s?-?a/i, 'Cohere'],
 ];
 
 /** 直接按图标名或别名取注册表键 */

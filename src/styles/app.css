@@ -2291,6 +2291,18 @@ button.tag:hover {
 
 .lb__model {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lb__model .brand-glyph,
+.lb__model .brand-letter {
+  flex: 0 0 auto;
+}
+
+.lb__model-text {
+  display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
@@ -2300,12 +2312,21 @@ button.tag:hover {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
+}
+
+.lb__name-text {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.lb__name .tag {
+  flex: 0 0 auto;
 }
 
 .lb__creator {
