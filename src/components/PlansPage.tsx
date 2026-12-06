@@ -17,6 +17,31 @@ type SortKey = 'price' | 'vendor';
 
 const PAYMENT_LABEL: Record<Currency, string> = { CNY: '人民币支付', USD: '美元支付' };
 
+/** B站链接取 BV 号，其他链接取域名 */
+function sourceLabel(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (/(^|\.)bilibili\.com$/.test(host) || host === 'b23.tv') {
+      const bv = parsed.pathname.match(/BV[0-9A-Za-z]{10}/)?.[0];
+      if (bv) return bv;
+    }
+    return host;
+  } catch {
+    return '来源链接';
+  }
+}
+
+/** 备注与评价共用的来源链接 */
+function SourceLink({ url, className }: { url: string; className?: string }) {
+  return (
+    <a className={className} href={url} target="_blank" rel="noreferrer noopener">
+      <Icon name="external" size={11} className="ic--sm" />
+      {sourceLabel(url)}
+    </a>
+  );
+}
+
 /** 字母兜底时的品牌色 */
 const VENDOR_COLOR: Record<string, string> = {
   zhipu: '#1F7A8C',
@@ -153,9 +178,21 @@ interface PlansPageProps {
   usdCnyRate: number;
   showCny: boolean;
   onToggleShowCny: (value: boolean) => void;
+  showNotes: boolean;
+  onToggleShowNotes: (value: boolean) => void;
+  showReviews: boolean;
+  onToggleShowReviews: (value: boolean) => void;
 }
 
-export function PlansPage({ usdCnyRate, showCny, onToggleShowCny }: PlansPageProps) {
+export function PlansPage({
+  usdCnyRate,
+  showCny,
+  onToggleShowCny,
+  showNotes,
+  onToggleShowNotes,
+  showReviews,
+  onToggleShowReviews,
+}: PlansPageProps) {
   const [query, setQuery] = useState('');
   const [vendorFilter, setVendorFilter] = useState<string[]>([]);
   const [payment, setPayment] = useState<Currency | 'all'>('all');
@@ -455,6 +492,24 @@ export function PlansPage({ usdCnyRate, showCny, onToggleShowCny }: PlansPagePro
           <div className="result-bar">
             <span className="result-bar__count">共 {list.length} 个档位</span>
             {hasFilter ? <TextButton onClick={resetFilters}>重置筛选</TextButton> : null}
+            <button
+              type="button"
+              className={`note-toggle${showNotes ? ' is-on' : ''}`}
+              onClick={() => onToggleShowNotes(!showNotes)}
+              aria-pressed={showNotes}
+            >
+              <Icon name="info" size={16} className="ic--sm" />
+              {showNotes ? '隐藏备注' : '显示备注'}
+            </button>
+            <button
+              type="button"
+              className={`note-toggle${showReviews ? ' is-on' : ''}`}
+              onClick={() => onToggleShowReviews(!showReviews)}
+              aria-pressed={showReviews}
+            >
+              <Icon name="sparkle" size={16} className="ic--sm" />
+              {showReviews ? '隐藏评价' : '显示评价'}
+            </button>
             <span className="result-bar__spacer" />
             <div className="sort-control">
               <Icon name="sort" size={16} className="ic--sm" />
@@ -549,6 +604,32 @@ export function PlansPage({ usdCnyRate, showCny, onToggleShowCny }: PlansPagePro
                         <td key={plan.id}>{(plan.tools ?? []).join(' · ') || '—'}</td>
                       ))}
                     </tr>
+                    {showNotes ? (
+                      <tr>
+                        <th scope="row">备注 / 来源</th>
+                        {selectedPlans.map((plan) => (
+                          <td key={plan.id}>
+                            <div className="plan-cell__note">{plan.note ?? '—'}</div>
+                            {plan.note ? (
+                              <SourceLink className="plan-cell__source" url={plan.noteSourceUrl ?? plan.sourceUrl} />
+                            ) : null}
+                          </td>
+                        ))}
+                      </tr>
+                    ) : null}
+                    {showReviews ? (
+                      <tr>
+                        <th scope="row">评价 / 来源</th>
+                        {selectedPlans.map((plan) => (
+                          <td key={plan.id}>
+                            <div className="plan-cell__note">{plan.review ?? '—'}</div>
+                            {plan.review && plan.reviewSourceUrl ? (
+                              <SourceLink className="plan-cell__source" url={plan.reviewSourceUrl} />
+                            ) : null}
+                          </td>
+                        ))}
+                      </tr>
+                    ) : null}
                   </tbody>
                 </table>
               </div>
@@ -630,7 +711,27 @@ export function PlansPage({ usdCnyRate, showCny, onToggleShowCny }: PlansPagePro
                       </div>
                     </div>
 
-                    {plan.note ? <p className="plan-card__note">{plan.note}</p> : null}
+                    {showNotes && plan.note ? (
+                      <div className="plan-note">
+                        <p className="plan-note__text">{plan.note}</p>
+                        <div className="plan-note__source">
+                          <span>信息来源</span>
+                          <SourceLink url={plan.noteSourceUrl ?? plan.sourceUrl} />
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {showReviews && plan.review ? (
+                      <div className="plan-note plan-note--review">
+                        <p className="plan-note__text">{plan.review}</p>
+                        {plan.reviewSourceUrl ? (
+                          <div className="plan-note__source">
+                            <span>评价来源</span>
+                            <SourceLink url={plan.reviewSourceUrl} />
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
 
                     <footer className="plan-card__foot">
                       <a href={plan.sourceUrl} target="_blank" rel="noreferrer noopener">

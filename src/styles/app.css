@@ -982,6 +982,35 @@ a {
   background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
 }
 
+.note-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+  transition: background var(--app-dur-short) var(--app-ease-standard),
+    border-color var(--app-dur-short), color var(--app-dur-short);
+}
+
+.note-toggle:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+}
+
+.note-toggle.is-on {
+  border-color: transparent;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
 .sort-control {
   display: inline-flex;
   align-items: center;
@@ -2778,14 +2807,49 @@ button.tag:hover {
   gap: 4px;
 }
 
-.plan-card__note {
-  margin: 0;
+.plan-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--md-sys-color-surface-container);
   font-size: 11px;
   line-height: 17px;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.plan-note--review {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 45%, var(--md-sys-color-surface-container));
+}
+
+.plan-note__text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.plan-note__source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.plan-note__source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-note__source a:hover {
+  text-decoration: underline;
 }
 
 .plan-card__foot {
@@ -2994,6 +3058,28 @@ button.tag:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+.plan-cell__note {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: pre-line;
+}
+
+.plan-cell__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+  color: var(--md-sys-color-primary);
+  font-size: 11px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.plan-cell__source:hover {
+  text-decoration: underline;
 }
 
 /* ============================================================

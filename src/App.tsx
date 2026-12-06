@@ -920,6 +920,10 @@ export default function App() {
                 usdCnyRate={settings.usdCnyRate}
                 showCny={settings.plansShowCny}
                 onToggleShowCny={(value) => patchSettings({ plansShowCny: value })}
+                showNotes={settings.plansShowNotes}
+                onToggleShowNotes={(value) => patchSettings({ plansShowNotes: value })}
+                showReviews={settings.plansShowReviews}
+                onToggleShowReviews={(value) => patchSettings({ plansShowReviews: value })}
               />
             </Suspense>
           ) : page === 'settings' ? (

@@ -522,6 +522,8 @@
         "Kilo Code",
         "OpenCode API（OpenAI 兼容）"
       ],
+      "review": "计费：DeepSeek V4.1 Flash 每月 $100 额度，高峰 3× 扣费；GLM-5.3 单列 $200。全通御三家，支持国内直连、支付宝/微信并开发票；Jamy4R 额度近期由 $30 砍半至 $15。\n实测：首字均速约 5~6 秒，深夜遇欧美高峰时降至 93 tps、耗时翻倍；DeepSeek 可能是降智模型，代码能力可能偏弱、难以完成复杂任务，额度虽大但实用性可能有限。",
+      "reviewSourceUrl": "https://www.bilibili.com/video/BV1DJCwzJEBa/",
       "sourceUrl": "https://opencode.ai/go",
       "updatedAt": "2026-12-05"
     },
@@ -656,6 +658,8 @@
         "OpenAI / Anthropic 兼容 API"
       ],
       "badge": "最超值",
+      "review": "计费：DeepSeek V4.1 Flash 每月 $100 额度，高峰 3× 扣费；新增 Fast 加速版共用池子，但缓存贵 5×；65 款开源模型全家桶，白送 3 款免费模型；Moat 批发会员年付折合 $5，无上限按量付费；GPT-6 Luna 等御三家已调通，Claude 需配环境。\n实测：以官方直连为基准，白天最快 195 tps；DeepSeek V4.1 Flash 思维链不进上下文，一次思考常超 5 分钟、有时超 10 分钟，用作子代理一个任务要 4–6 小时，可能几乎无法使用；默认模型一个活要半小时，实际返回模型标识为 deepseek-v4.1-flash-dedicated；DeepSeek 整体可能偏慢，不推荐使用。",
+      "reviewSourceUrl": "https://www.bilibili.com/video/BV1DJCwzJEBa/",
       "sourceUrl": "https://commandcode.ai/zh/pricing",
       "updatedAt": "2026-12-05"
     },
@@ -839,6 +843,8 @@
         "OpenDesign",
         "OpenDesign API"
       ],
+      "review": "计费：账面 $120，但全天按官方原价扣费，闲时实际价值可能偏低；MiniMax M4 给到 $60；实测网关关闭流式会吞指令导致卡死，必须开启流式输出；支持团队共享，适合工作日高峰使用。\n实测：首字时快时慢，快时 200K 上下文不到 2 秒吐首字，慢时 20 多秒；缓存命中率逼近 100%；周四测试昼夜可能最稳，但 Eco 版可能极慢；周五高峰出现多次超时与 503 限流，高峰期思考到一半可能卡住、吐不出内容，需开启自动重试。",
+      "reviewSourceUrl": "https://www.bilibili.com/video/BV1DJCwzJEBa/",
       "sourceUrl": "https://open-design.ai/zh/pricing",
       "updatedAt": "2026-12-05"
     },

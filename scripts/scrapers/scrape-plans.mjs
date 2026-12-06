@@ -54,6 +54,9 @@ function baseOf(vendor, template) {
     tools: [...vendor.tools],
     ...(template.badge ? { badge: template.badge } : {}),
     ...(template.note || vendor.note ? { note: template.note ?? vendor.note } : {}),
+    ...(template.noteSourceUrl ? { noteSourceUrl: template.noteSourceUrl } : {}),
+    ...(template.review ? { review: template.review } : {}),
+    ...(template.reviewSourceUrl ? { reviewSourceUrl: template.reviewSourceUrl } : {}),
     sourceUrl: vendor.sourceUrl,
   };
 }

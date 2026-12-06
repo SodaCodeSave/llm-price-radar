@@ -195,6 +195,12 @@ export interface PlanEntry {
   tools?: string[];
   badge?: string;
   note?: string;
+  /** 备注的来源链接，缺省时沿用官方链接 */
+  noteSourceUrl?: string;
+  /** 编辑整理的使用评价 */
+  review?: string;
+  /** 评价的来源链接 */
+  reviewSourceUrl?: string;
   sourceUrl: string;
   updatedAt: string;
 }
