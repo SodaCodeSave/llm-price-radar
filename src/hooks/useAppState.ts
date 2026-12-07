@@ -4,7 +4,7 @@ import { buildLMArenaIndex, capabilityOf, LMARENA_SNAPSHOT } from '../lib/capabi
 import { buildViews } from '../lib/pricing';
 import { STORAGE_KEYS, loadSettings, saveSettings } from '../lib/storage';
 import type { AppSettings } from '../lib/storage';
-import type { AADataset, CapabilityScores, LMArenaDataset, PricingDataset } from '../types';
+import type { CapabilityScores, PricingDataset } from '../types';
 
 const EMPTY_DATASET: PricingDataset = {
   schemaVersion: 0,
@@ -66,23 +66,32 @@ function describeError(error: unknown): string {
 export function useAppState() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [dataset, setDataset] = useState<PricingDataset | null>(null);
-  const [aa] = useState<AADataset>(AA_SNAPSHOT);
-  const [lmarena] = useState<LMArenaDataset>(LMARENA_SNAPSHOT);
   const [now, setNow] = useState(() => new Date());
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [fromCache, setFromCache] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
+  /* 两份评测快照随构建发布，运行期不会变化，直接使用模块常量 */
+  const aa = AA_SNAPSHOT;
+  const lmarena = LMARENA_SNAPSHOT;
+
   useEffect(() => {
     saveSettings(settings);
   }, [settings]);
 
+  /* 没有时段价的模型不随时间变化，避免每分钟重建整份视图 */
+  const hasTimePricing = useMemo(
+    () => (dataset?.models ?? []).some((model) => (model.tiers?.length ?? 0) > 0),
+    [dataset],
+  );
+
   /* 时段价按分钟刷新，跨过高峰 / 空闲边界时自动切换展示价 */
   useEffect(() => {
+    if (!hasTimePricing) return;
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [hasTimePricing]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -122,10 +131,9 @@ export function useAppState() {
     setAttempt((prev) => prev + 1);
   }, []);
 
-  const patchSettings = useMemo(
-    () => (patch: Partial<AppSettings>) => setSettings((prev) => ({ ...prev, ...patch })),
-    [],
-  );
+  const patchSettings = useCallback((patch: Partial<AppSettings>) => {
+    setSettings((prev) => ({ ...prev, ...patch }));
+  }, []);
 
   const ready = dataset !== null;
   const rawDataset = dataset ?? EMPTY_DATASET;
@@ -202,5 +210,3 @@ export function useAppState() {
     capabilities,
   };
 }
-
-export type AppState = ReturnType<typeof useAppState>;

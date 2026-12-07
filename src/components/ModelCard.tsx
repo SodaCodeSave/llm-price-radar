@@ -1,8 +1,12 @@
+import { useRef } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { LATEST_CHANGES } from '../lib/changes';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
+import { intelligenceOf } from '../lib/aa';
+import { CATEGORY_LABEL, compactName, unitShort as unitShortOf } from '../lib/constants';
 import { hasAnyScore } from '../lib/capabilities';
+import { moeOf, portraitUrl } from '../lib/moe';
 import type { AAMetric, CapabilityScores, DisplayUnit, ModelGroup } from '../types';
 
 interface ModelCardProps {
@@ -20,16 +24,9 @@ interface ModelCardProps {
   onToggleWatch: (group: ModelGroup) => void;
   metric?: AAMetric;
   capability?: CapabilityScores;
+  /** 是否在悬停时透出看板娘立绘 */
+  showMoe?: boolean;
 }
-
-const CATEGORY_LABEL: Record<string, string> = {
-  chat: '对话',
-  reasoning: '推理',
-  code: '代码',
-  vision: '视觉',
-  multimodal: '多模态',
-  embedding: '向量',
-};
 
 /**
  * 价格条宽度：按对数刻度映射到 8%–100%。
@@ -59,17 +56,19 @@ export function ModelCard({
   onToggleWatch,
   metric,
   capability,
+  showMoe = false,
 }: ModelCardProps) {
   const model = group.display;
   const inputValue = fromPerMillion(model.inputPerM, unit);
   const outputValue = fromPerMillion(model.outputPerM, unit);
-  const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
+  const unitShort = unitShortOf(unit);
   const isFree = model.free === true;
   const multi = group.vendorCount > 1;
   const inputPct = barWidth(model.inputPerM, minInput, maxInput);
   const outputPct = barWidth(model.outputPerM, minOutput, maxOutput);
   const params = model.aiMeta?.params;
   const sizeLabel = params?.totalB ? `${params.totalB}B` : null;
+  const aaScore = intelligenceOf(metric);
   /* 最近一期调价：同款合并后逐条查，取幅度最大的一条做角标 */
   let change = LATEST_CHANGES.get(model.id) ?? null;
   for (const entry of group.entries) {
@@ -77,19 +76,34 @@ export function ModelCard({
     if (item && (!change || Math.abs(item.pct) > Math.abs(change.pct))) change = item;
   }
   /* 卡片标题已展示模型名，model id 与标题一致时不再重复占一行 */
-  const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const modelId = model.modelId?.trim() ?? '';
   const showModelId =
     modelId !== '' &&
-    normalizeName(modelId) !== normalizeName(group.label) &&
-    normalizeName(modelId) !== normalizeName(model.name ?? '');
+    compactName(modelId) !== compactName(group.label) &&
+    compactName(modelId) !== compactName(model.name);
+
+  /* 看板娘：先按模型名匹配，再按平台兜底；设置里关掉时不做任何匹配 */
+  const moe = showMoe ? moeOf(`${group.label} ${model.name} ${modelId}`, model.vendor.id) : null;
+  const moeImg = useRef<HTMLImageElement | null>(null);
+
+  /* 立绘单张近 1MB，指针进入卡片时才挂 src，避免首屏一千多个请求 */
+  const loadMoe = () => {
+    const img = moeImg.current;
+    if (moe && img && !img.getAttribute('src')) img.src = portraitUrl(moe.slug);
+  };
 
   return (
     <article
       className="mcard"
       style={{ ['--vendor' as string]: model.vendor.color }}
+      onPointerEnter={loadMoe}
       onClick={() => onOpen(group)}
     >
+      {moe ? (
+        <div className="mcard__moe" aria-hidden="true">
+          <img ref={moeImg} alt="" decoding="async" />
+        </div>
+      ) : null}
       <div className="mcard__inner">
         <div className="card__head">
           <div className="card__avatar">
@@ -250,11 +264,11 @@ export function ModelCard({
                 {group.vendorCount} 平台在售 · 最低
               </span>
             ) : null}
-            {metric && metric.entry.intelligenceIndex !== null ? (
+            {aaScore !== null ? (
               <span className="tag tag--aa" title="Artificial Analysis 智能指数">
                 <Icon name="sparkle" size={11} className="ic--sm" />
-                AA {metric.entry.intelligenceIndex.toFixed(1)}
-                {metric.valueRank ? ` · 性价比 #${metric.valueRank}` : ''}
+                AA {aaScore.toFixed(1)}
+                {metric?.valueRank ? ` · 性价比 #${metric.valueRank}` : ''}
               </span>
             ) : null}
             {capability && !hasAnyScore(capability) ? (

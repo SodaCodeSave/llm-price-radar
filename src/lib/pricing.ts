@@ -1,6 +1,5 @@
 import type {
   DisplayUnit,
-  ModelEntry,
   ModelGroup,
   ModelView,
   PriceTier,
@@ -125,8 +124,19 @@ function normalizeClockText(condition: string): string {
     .replace(/次日/g, '');
 }
 
+/** 分档条件 -> 时段规则，避免同一条条件在每次渲染里重复解析 */
+const TIME_RULE_CACHE = new Map<string, TimeRule | null>();
+
 /** 解析分档条件中的时段；纯长度/批量档位返回 null */
 function parseTimeRule(condition: string): TimeRule | null {
+  const cached = TIME_RULE_CACHE.get(condition);
+  if (cached !== undefined) return cached;
+  const rule = buildTimeRule(condition);
+  TIME_RULE_CACHE.set(condition, rule);
+  return rule;
+}
+
+function buildTimeRule(condition: string): TimeRule | null {
   if (!condition) return null;
   const text = normalizeClockText(condition);
   const marks = [...text.matchAll(/(\d{1,2}):(\d{2})/g)]
@@ -299,6 +309,12 @@ const VARIANT_WORDS = [
   '体验版',
 ];
 
+/** 预先编译后缀匹配，避免每次解析名称都新建 RegExp */
+const VARIANT_PATTERNS = VARIANT_WORDS.map((word) => ({
+  word,
+  pattern: new RegExp(`[\\s·\\-_/]*${word}\\s*$`),
+}));
+
 /**
  * 拆分名称中的版本描述
  * 例如「DeepSeek-V4.1-Flash经济版」→ 展示名「DeepSeek-V4.1-Flash」+ 标注「经济版」
@@ -308,8 +324,7 @@ export function splitVariantName(raw: string): { displayName: string; variants: 
   const variants: string[] = [];
   for (let matched = true; matched; ) {
     matched = false;
-    for (const word of VARIANT_WORDS) {
-      const pattern = new RegExp(`[\\s·\\-_/]*${word}\\s*$`);
+    for (const { word, pattern } of VARIANT_PATTERNS) {
       if (!pattern.test(base)) continue;
       const next = base.replace(pattern, '').trim();
       if (!next) continue;
@@ -346,6 +361,9 @@ const KEY_NOISE = [
   '即将下线',
 ];
 
+/** 修饰词剔除规则，全局实例在 replace 调用间复用 */
+const KEY_NOISE_PATTERN = new RegExp(`(^|-)(${KEY_NOISE.join('|')})(?=-|$)`, 'g');
+
 /**
  * 归一化模型名作为同款判定键
  * 去掉括号补充说明、路径前缀、日期快照后缀与修饰词后只保留字母数字，
@@ -369,7 +387,7 @@ export function normalizeModelKey(raw: string): string {
   // 空格、点、下划线等一律视为分隔符，便于识别被空格隔开的日期快照
   key = key.replace(/[^a-z0-9]+/g, '-');
   key = key.replace(/(^|-)(?:\d{4}|\d{6}|\d{8})(?=-|$)/g, '$1');
-  key = key.replace(new RegExp(`(^|-)(${KEY_NOISE.join('|')})(?=-|$)`, 'g'), '$1');
+  key = key.replace(KEY_NOISE_PATTERN, '$1');
   key = key.replace(/[^a-z0-9]/g, '');
   return key.length >= 3 ? key : '';
 }
@@ -530,6 +548,3 @@ export function singleGroup(view: ModelView): ModelGroup {
     maxBlended: view.blendedPerM,
   };
 }
-
-/** 未使用的类型占位导出，保证 ModelEntry 在本模块被引用 */
-export type { ModelEntry };

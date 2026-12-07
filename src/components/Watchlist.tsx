@@ -64,7 +64,7 @@ export function Watchlist({
                   </span>
                   {change ? (
                     <span
-                      className={`tag tag--delta tag--delta-${change.pct > 0 ? 'up' : 'down'}`}
+                      className={`tag tag--delta${change.kind === 'billing' ? '' : ` tag--delta-${change.pct > 0 ? 'up' : 'down'}`}`}
                       title={`最近一期${change.field}价变动`}
                     >
                       {change.kind === 'billing' ? '开始计费' : formatPct(change.pct)}

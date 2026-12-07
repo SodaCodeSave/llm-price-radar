@@ -262,3 +262,9 @@ export function formatUsd(value: number | null | undefined): string {
   if (value >= 1) return `$${value.toFixed(2)}`;
   return `$${value.toFixed(3)}`;
 }
+
+/** 取条目的 AA 智能指数，无匹配或无评分时返回 null */
+export function intelligenceOf(metric: AAMetric | null | undefined): number | null {
+  const value = metric?.entry.intelligenceIndex;
+  return value === null || value === undefined ? null : value;
+}

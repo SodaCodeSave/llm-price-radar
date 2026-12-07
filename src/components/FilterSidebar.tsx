@@ -1,6 +1,7 @@
 import { ChipBrand } from './ChipBrand';
 import { Icon } from './Icons';
 import { FilterChip, FilledButton, TextButton } from '../ui/controls';
+import { CATEGORY_OPTIONS } from '../lib/constants';
 import {
   ABILITY_BANDS,
   PRICE_BANDS,
@@ -10,7 +11,7 @@ import {
   toggleValue,
   type FilterSelection,
 } from '../lib/filters';
-import type { ModelCategory, Vendor } from '../types';
+import type { Vendor } from '../types';
 
 interface FilterSidebarProps {
   vendorGroups: { official: Vendor[]; platform: Vendor[] };
@@ -35,15 +36,6 @@ interface FilterSidebarProps {
   watchOnly?: boolean;
   onToggleWatchOnly?: () => void;
 }
-
-const CATEGORIES: { value: ModelCategory | 'all'; label: string }[] = [
-  { value: 'all', label: '全部类型' },
-  { value: 'chat', label: '对话' },
-  { value: 'reasoning', label: '推理' },
-  { value: 'multimodal', label: '多模态' },
-  { value: 'code', label: '代码' },
-  { value: 'vision', label: '视觉' },
-];
 
 /** 价格页与成本沙盘共用的筛选侧栏 */
 export function FilterSidebar({
@@ -115,15 +107,6 @@ export function FilterSidebar({
               fallbackColor={vendor.color}
               fallbackLabel={vendor.shortName}
             />
-            <ChipBrand
-              slot="selected-icon"
-              icon={vendor.icon}
-              vendorIcon={vendor.icon}
-              vendorName={vendor.name}
-              name={vendor.name}
-              fallbackColor={vendor.color}
-              fallbackLabel={vendor.shortName}
-            />
           </FilterChip>
         ))}
       </div>
@@ -173,7 +156,7 @@ export function FilterSidebar({
         <section className="filter-group" aria-label="模型类型">
           <h3 className="filter-group__title">类型</h3>
           <div className="filter-group__chips">
-            {CATEGORIES.map((item) => (
+            {CATEGORY_OPTIONS.map((item) => (
               <FilterChip
                 key={item.value}
                 label={item.label}
@@ -203,7 +186,6 @@ export function FilterSidebar({
                 onClick={() => toggleFamily(family)}
               >
                 <ChipBrand slot="icon" icon={family} name={family} fallbackLabel={family.slice(0, 2)} />
-                <ChipBrand slot="selected-icon" icon={family} name={family} fallbackLabel={family.slice(0, 2)} />
               </FilterChip>
             ))}
             {otherFamilies.length ? (

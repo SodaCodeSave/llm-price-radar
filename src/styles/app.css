@@ -1061,10 +1061,6 @@ a {
   line-height: 18px;
 }
 
-.notice__text {
-  flex: 1;
-}
-
 /* ============================================================
    模型卡片
    ============================================================ */
@@ -1225,12 +1221,6 @@ a {
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: 0.85;
-}
-
-.card__chevron {
-  color: var(--md-sys-color-on-surface-variant);
-  opacity: 0.6;
-  margin-top: 8px;
 }
 
 .card__prices {
@@ -1423,11 +1413,6 @@ button.tag:hover {
 .card__source:hover {
   color: var(--md-sys-color-primary);
   text-decoration: underline;
-}
-
-.card__more {
-  color: var(--md-sys-color-primary);
-  font-weight: 500;
 }
 
 /* ============================================================
@@ -2049,48 +2034,6 @@ button.tag:hover {
   gap: 8px;
 }
 
-.key-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-top: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.key-row__main {
-  flex: 1;
-  min-width: 0;
-}
-
-.key-row__name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.field-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.key-row .field {
-  width: 100%;
-}
-
-.key-row .field__box {
-  min-height: 40px;
-  padding: 0 12px;
-}
-
-.key-row .field__input {
-  height: 38px;
-  font-size: 13px;
-}
-
 .status-dot {
   display: inline-flex;
   align-items: center;
@@ -2106,14 +2049,6 @@ button.tag:hover {
   height: 6px;
   border-radius: 50%;
   background: var(--md-sys-color-outline);
-}
-
-.status-dot--on::before {
-  background: var(--app-success);
-}
-
-.status-dot--err::before {
-  background: var(--md-sys-color-error);
 }
 
 /* ============================================================
@@ -2306,28 +2241,6 @@ button.tag:hover {
   letter-spacing: 0.2px;
   line-height: 1;
   background: none;
-}
-
-.spin {
-  animation: spin 900ms linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 /* ============================================================
@@ -3310,8 +3223,8 @@ button.tag:hover {
   border-radius: 50%;
 }
 
-.card__actions .card__chevron {
-  margin-top: 0;
+.card__actions .card__cmp {
+  pointer-events: auto;
 }
 
 .card__open {
@@ -5069,5 +4982,66 @@ button.tag:hover {
 
   .integ__copy {
     margin-left: 0;
+  }
+}
+
+/* ============================================================
+   看板娘立绘：悬停时从卡片右侧淡化透出，头部锚在右上
+   ============================================================ */
+
+.mcard {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.mcard__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.mcard__moe {
+  position: absolute;
+  z-index: 0;
+  top: -2px;
+  right: -6px;
+  width: 200px;
+  height: 356px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--app-dur-long) var(--app-ease-standard);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 58%),
+    linear-gradient(to top, transparent 0%, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 58%),
+    linear-gradient(to top, transparent 0%, #000 34%);
+  mask-composite: intersect;
+}
+
+.mcard__moe img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  filter: grayscale(0.38) contrast(1.03);
+}
+
+.mcard__moe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--vendor);
+  mix-blend-mode: color;
+  opacity: 0.42;
+}
+
+.mcard:hover .mcard__moe,
+.mcard:focus-within .mcard__moe {
+  opacity: 0.34;
+}
+
+/* 触屏没有 hover，悬停态永远不触发，直接不渲染 */
+@media (hover: none) {
+  .mcard__moe {
+    display: none;
   }
 }

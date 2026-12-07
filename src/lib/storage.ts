@@ -1,4 +1,5 @@
 import type { DisplayUnit, ThemeMode } from '../types';
+import { MAX_COMPARE } from './constants';
 
 export const STORAGE_KEYS = {
   settings: 'llmradar.settings.v1',
@@ -41,6 +42,8 @@ export interface AppSettings {
   catalogView: 'card' | 'table' | 'icon';
   /** 对比清单中的模型 id */
   compareIds: string[];
+  /** 卡片悬停时是否透出 AI 娘看板娘 */
+  moeCards: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -54,6 +57,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   hideOverseas: true,
   catalogView: 'card',
   compareIds: [],
+  moeCards: false,
 };
 
 function read<T>(key: string): T | null {
@@ -97,8 +101,9 @@ export function loadSettings(): AppSettings {
     hideOverseas: typeof stored.hideOverseas === 'boolean' ? stored.hideOverseas : DEFAULT_SETTINGS.hideOverseas,
     catalogView:
       stored.catalogView === 'table' || stored.catalogView === 'icon' ? stored.catalogView : 'card',
+    moeCards: typeof stored.moeCards === 'boolean' ? stored.moeCards : DEFAULT_SETTINGS.moeCards,
     compareIds: Array.isArray(stored.compareIds)
-      ? stored.compareIds.filter((id): id is string => typeof id === 'string').slice(0, 6)
+      ? stored.compareIds.filter((id): id is string => typeof id === 'string').slice(0, MAX_COMPARE)
       : [],
   };
 }

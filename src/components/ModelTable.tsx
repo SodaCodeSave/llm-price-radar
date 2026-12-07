@@ -1,6 +1,8 @@
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
+import { intelligenceOf } from '../lib/aa';
 import { hasAnyScore } from '../lib/capabilities';
+import { compactName, unitShort as unitShortOf } from '../lib/constants';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
 import type { AAMetric, CapabilityScores, DisplayUnit, ModelGroup, SortKey } from '../types';
 
@@ -54,14 +56,13 @@ export function ModelTable({
   onOpen,
   onToggleCompare,
 }: ModelTableProps) {
-  const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
+  const unitShort = unitShortOf(unit);
   const price = (value: number | null) => (value === null ? '—' : formatPrice(fromPerMillion(value, unit)));
-  const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   /* 模型名与 model id 一致时只保留一行，避免表格里重复占位 */
   const showModelId = (group: ModelGroup, model: ModelGroup['display']) =>
     Boolean(model.modelId) &&
-    normalizeName(model.modelId) !== normalizeName(group.label) &&
-    normalizeName(model.modelId) !== normalizeName(model.name ?? '');
+    compactName(model.modelId) !== compactName(group.label) &&
+    compactName(model.modelId) !== compactName(model.name);
 
   return (
     <>
@@ -107,6 +108,8 @@ export function ModelTable({
           {groups.map((group) => {
             const model = group.display;
             const metric = metrics.get(group.primary.id);
+            const capability = capabilities?.get(group.primary.id);
+            const aaScore = intelligenceOf(metric);
             const inCompare = compareIds.includes(group.primary.id);
             return (
               <tr key={group.key} className="mtable__row">
@@ -143,13 +146,12 @@ export function ModelTable({
                 <td className="is-num">{model.contextLength ? formatContext(model.contextLength) : '—'}</td>
                 <td className="is-num mtable__col--params">{model.aiMeta?.params?.totalB ? `${model.aiMeta.params.totalB}B` : '—'}</td>
                 <td className="is-num">
-                  {metric?.entry.intelligenceIndex !== null && metric ? (
+                  {aaScore !== null ? (
                     <span className="mtable__aa">
-                      {metric.entry.intelligenceIndex.toFixed(1)}
-                      {metric.valueRank ? <small>性价比 #{metric.valueRank}</small> : null}
+                      {aaScore.toFixed(1)}
+                      {metric?.valueRank ? <small>性价比 #{metric.valueRank}</small> : null}
                     </span>
-                  ) : capabilities?.has(group.primary.id) &&
-                    !hasAnyScore(capabilities.get(group.primary.id)!) ? (
+                  ) : capability && !hasAnyScore(capability) ? (
                     <span title="当前收录的评测榜单均未覆盖该模型，不代表能力低">暂无评测</span>
                   ) : (
                     '—'
@@ -181,6 +183,7 @@ export function ModelTable({
           const model = group.display;
           const metric = metrics.get(group.primary.id);
           const inCompare = compareIds.includes(group.primary.id);
+          const aaScore = intelligenceOf(metric);
           return (
             <article
               key={group.key}
@@ -241,7 +244,7 @@ export function ModelTable({
                 <span className="tcard__stat">
                   <span>AA 智能</span>
                   <strong>
-                    {metric?.entry.intelligenceIndex !== null && metric ? metric.entry.intelligenceIndex.toFixed(1) : '—'}
+                    {aaScore !== null ? aaScore.toFixed(1) : '—'}
                     {metric?.valueRank ? <small>#{metric.valueRank}</small> : null}
                   </strong>
                 </span>

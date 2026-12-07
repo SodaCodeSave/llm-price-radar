@@ -384,3 +384,8 @@ export function inferBrandKey(text: string | null | undefined): string | null {
   }
   return null;
 }
+
+/** 名称能否解析出品牌图形 */
+export function hasBrandGlyph(text: string | null | undefined): boolean {
+  return Boolean(inferBrandKey(text) ?? resolveBrandKey(text));
+}

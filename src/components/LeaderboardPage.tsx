@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField } from '../ui/controls';
@@ -121,6 +121,57 @@ function hasAaScore(entry: AAEntry): boolean {
 /** 榜内同源名次，跨榜单不比较原始分 */
 function rankLabel(rank: number | null | undefined, total: number): string {
   return rank ? `同源第 ${rank} / ${total}` : '';
+}
+
+interface LbRowProps {
+  rank: number;
+  /** 点击行跳转详情；没有本地价格时整行不可交互 */
+  onOpen?: () => void;
+  ariaLabel?: string;
+  rankTitle?: string;
+  children: ReactNode;
+}
+
+/** 榜单行容器：统一序号列与「可点击跳转」的无障碍行为 */
+function LbRow({ rank, onOpen, ariaLabel, rankTitle, children }: LbRowProps) {
+  return (
+    <div
+      className={`lb__row ${onOpen ? 'lb__row--linked' : ''}`}
+      role={onOpen ? 'button' : undefined}
+      tabIndex={onOpen ? 0 : undefined}
+      aria-label={onOpen ? ariaLabel : undefined}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (!onOpen) return;
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        onOpen();
+      }}
+    >
+      <span className="lb__rank" title={rankTitle}>
+        {rank}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+/** 本地在售价格单元格，未收录时给出来源说明 */
+function LocalPriceCell({ local }: { local?: ModelView }) {
+  return (
+    <span className="lb__num">
+      {local ? (
+        <>
+          <span className="lb__local">
+            {formatPrice(local.inputPerM)} / {formatPrice(local.outputPerM)}
+          </span>
+          <span className="lb__local-unit">元/M · {local.vendor.name}</span>
+        </>
+      ) : (
+        <span className="lb__local-unit">未收录</span>
+      )}
+    </span>
+  );
 }
 
 export function LeaderboardPage({
@@ -444,21 +495,12 @@ export function LeaderboardPage({
             const local = matches.get(entry.id);
             const unscored = !hasAaScore(entry);
             return (
-              <div
-                className={`lb__row ${local ? 'lb__row--linked' : ''}`}
+              <LbRow
                 key={entry.id}
-                onClick={() => (local ? onOpenModel(local.model) : undefined)}
-                role={local ? 'button' : undefined}
-                tabIndex={local ? 0 : undefined}
-                aria-label={local ? `查看 ${entry.name} 的价格详情` : undefined}
-                onKeyDown={(event) => {
-                  if (local && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault();
-                    onOpenModel(local.model);
-                  }
-                }}
+                rank={index + 1}
+                onOpen={local ? () => onOpenModel(local.model) : undefined}
+                ariaLabel={`查看 ${entry.name} 的价格详情`}
               >
-                <span className="lb__rank">{index + 1}</span>
                 <span className="lb__model">
                   <BrandIcon
                     name={entry.name}
@@ -518,42 +560,21 @@ export function LeaderboardPage({
                 <span className="lb__num">
                   {formatUsd(entry.price1mInput)} / {formatUsd(entry.price1mOutput)}
                 </span>
-                <span className="lb__num">
-                  {local ? (
-                    <>
-                      <span className="lb__local">
-                        {formatPrice(local.model.inputPerM)} / {formatPrice(local.model.outputPerM)}
-                      </span>
-                      <span className="lb__local-unit">元/M · {local.model.vendor.name}</span>
-                    </>
-                  ) : (
-                    <span className="lb__local-unit">未收录</span>
-                  )}
-                </span>
-              </div>
+                <LocalPriceCell local={local?.model} />
+              </LbRow>
             );
           })
         ) : source === 'lmarena' ? (
           arenaRows.map((entry: LMArenaEntry, index) => {
             const local = localByKey.get(entry.key);
             return (
-              <div
-                className={`lb__row ${local ? 'lb__row--linked' : ''}`}
+              <LbRow
                 key={entry.key}
-                onClick={() => (local ? onOpenModel(local) : undefined)}
-                role={local ? 'button' : undefined}
-                tabIndex={local ? 0 : undefined}
-                aria-label={local ? `查看 ${entry.name} 的价格详情` : undefined}
-                onKeyDown={(event) => {
-                  if (local && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault();
-                    onOpenModel(local);
-                  }
-                }}
+                rank={index + 1}
+                rankTitle="按当前排序的序号"
+                onOpen={local ? () => onOpenModel(local) : undefined}
+                ariaLabel={`查看 ${entry.name} 的价格详情`}
               >
-                <span className="lb__rank" title="按当前排序的序号">
-                  {index + 1}
-                </span>
                 <span className="lb__model">
                   <BrandIcon
                     name={entry.name}
@@ -589,19 +610,8 @@ export function LeaderboardPage({
                 <span className="lb__num">
                   {local?.contextLength ? `${Math.round(local.contextLength / 1000)}K` : '—'}
                 </span>
-                <span className="lb__num">
-                  {local ? (
-                    <>
-                      <span className="lb__local">
-                        {formatPrice(local.inputPerM)} / {formatPrice(local.outputPerM)}
-                      </span>
-                      <span className="lb__local-unit">元/M · {local.vendor.name}</span>
-                    </>
-                  ) : (
-                    <span className="lb__local-unit">未收录</span>
-                  )}
-                </span>
-              </div>
+                <LocalPriceCell local={local} />
+              </LbRow>
             );
           })
         ) : (
@@ -613,23 +623,13 @@ export function LeaderboardPage({
                   .join(' · ')
               : '';
             return (
-              <div
-                className={`lb__row ${local ? 'lb__row--linked' : ''}`}
+              <LbRow
                 key={row.id}
-                onClick={() => (local ? onOpenModel(local) : undefined)}
-                role={local ? 'button' : undefined}
-                tabIndex={local ? 0 : undefined}
-                aria-label={local ? `查看 ${row.model} 的价格详情` : undefined}
-                onKeyDown={(event) => {
-                  if (local && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault();
-                    onOpenModel(local);
-                  }
-                }}
+                rank={index + 1}
+                rankTitle="按当前排序的序号"
+                onOpen={local ? () => onOpenModel(local) : undefined}
+                ariaLabel={`查看 ${row.model} 的价格详情`}
               >
-                <span className="lb__rank" title="按当前排序的序号">
-                  {index + 1}
-                </span>
                 <span className="lb__model">
                   <BrandIcon
                     name={row.model ?? row.label ?? ''}
@@ -667,19 +667,8 @@ export function LeaderboardPage({
                 <span className="lb__num lb__col--speed">
                   {row.agentSeconds == null ? '—' : formatDuration(row.agentSeconds)}
                 </span>
-                <span className="lb__num">
-                  {local ? (
-                    <>
-                      <span className="lb__local">
-                        {formatPrice(local.inputPerM)} / {formatPrice(local.outputPerM)}
-                      </span>
-                      <span className="lb__local-unit">元/M · {local.vendor.name}</span>
-                    </>
-                  ) : (
-                    <span className="lb__local-unit">未收录</span>
-                  )}
-                </span>
-              </div>
+                <LocalPriceCell local={local} />
+              </LbRow>
             );
           })
         )}

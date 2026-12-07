@@ -1,14 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { FilterSidebar } from './FilterSidebar';
 import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField, TextButton } from '../ui/controls';
+import { formatMoney, formatRatioPct } from '../lib/format';
 import { formatPrice } from '../lib/pricing';
 import { applyFilters, type FilterSelection } from '../lib/filters';
 import {
   costRows,
-  formatMoney,
-  formatPct,
   loadSandboxConfig,
   median,
   mergeCostRows,
@@ -78,29 +77,32 @@ export function CostSandboxPage({
   staleIds,
   onOpenModel,
 }: CostSandboxPageProps) {
-  const [config, setConfig] = useState<SandboxConfig>(() => loadSandboxConfig());
-  const [draft, setDraft] = useState(() => {
-    const { workload } = loadSandboxConfig();
-    return {
-      requests: String(workload.requests),
-      inputTokens: String(workload.inputTokens),
-      outputTokens: String(workload.outputTokens),
-    };
-  });
+  const [config, setConfig] = useState<SandboxConfig>(loadSandboxConfig);
+  const [draft, setDraft] = useState(() => ({
+    requests: String(config.workload.requests),
+    inputTokens: String(config.workload.inputTokens),
+    outputTokens: String(config.workload.outputTokens),
+  }));
   const [limit, setLimit] = useState(ROW_LIMIT);
   const [query, setQuery] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
 
+  /* 配置变化后写回本地，首次渲染不重复保存读到的旧值 */
+  const savedRef = useRef(false);
+  useEffect(() => {
+    if (!savedRef.current) {
+      savedRef.current = true;
+      return;
+    }
+    saveSandboxConfig(config);
+  }, [config]);
+
   function patch(next: Omit<Partial<SandboxConfig>, 'workload'> & { workload?: Partial<Workload> }) {
-    setConfig((prev) => {
-      const merged: SandboxConfig = {
-        ...prev,
-        ...next,
-        workload: { ...prev.workload, ...(next.workload ?? {}) },
-      };
-      saveSandboxConfig(merged);
-      return merged;
-    });
+    setConfig((prev) => ({
+      ...prev,
+      ...next,
+      workload: { ...prev.workload, ...(next.workload ?? {}) },
+    }));
     setLimit(ROW_LIMIT);
   }
 
@@ -359,8 +361,8 @@ export function CostSandboxPage({
           <span className="result-bar__hint">
             {cacheStat
               ? cacheStat.active
-                ? `缓存价覆盖 ${cacheStat.count} 个条目，当前命中率中位可省 ${formatPct(cacheStat.pct)}`
-                : `缓存价覆盖 ${cacheStat.count} 个条目，全命中最多可省 ${formatPct(cacheStat.pct)}`
+                ? `缓存价覆盖 ${cacheStat.count} 个条目，当前命中率中位可省 ${formatRatioPct(cacheStat.pct)}`
+                : `缓存价覆盖 ${cacheStat.count} 个条目，全命中最多可省 ${formatRatioPct(cacheStat.pct)}`
               : '没有条目提供缓存命中价'}
           </span>
         </div>
@@ -436,17 +438,17 @@ export function CostSandboxPage({
                     {row.hasCachePrice && row.cacheSaving > 0 ? (
                       <>
                         <strong className="sb__save">{formatMoney(row.cacheSaving)}</strong>
-                        <span className="sb__meta-sub">{formatPct(row.cacheSavingPct)}</span>
+                        <span className="sb__meta-sub">{formatRatioPct(row.cacheSavingPct)}</span>
                       </>
                     ) : row.cachePotentialPct > 0 ? (
-                      <span className="sb__meta-sub">最多省 {formatPct(row.cachePotentialPct)}</span>
+                      <span className="sb__meta-sub">最多省 {formatRatioPct(row.cachePotentialPct)}</span>
                     ) : (
                       <span className="sb__meta-sub">—</span>
                     )}
                   </span>
                   <span className="sb__num">
                     {row.hasTierPrice ? (
-                      <span className="sb__meta-sub">省 {formatPct(row.tierSavingPct)}</span>
+                      <span className="sb__meta-sub">省 {formatRatioPct(row.tierSavingPct)}</span>
                     ) : (
                       <span className="sb__meta-sub">—</span>
                     )}

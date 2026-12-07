@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TextButton } from '../ui/controls';
+import { intelligenceOf } from '../lib/aa';
 import { formatContext, formatPrice, fromPerMillion } from '../lib/pricing';
 import type { AAMetric, DisplayUnit, ModelGroup } from '../types';
 
@@ -205,13 +206,9 @@ export function CompareTray({ groups, unit, metrics, open, onOpen, onClose, onRe
                   <tr>
                     <th scope="row">AA 智能指数</th>
                     {columns.map((group) => {
-                      const metric = metrics.get(group.primary.id);
+                      const score = intelligenceOf(metrics.get(group.primary.id));
                       return (
-                        <td key={group.key}>
-                          {metric?.entry.intelligenceIndex !== null && metric
-                            ? metric.entry.intelligenceIndex.toFixed(1)
-                            : '—'}
-                        </td>
+                        <td key={group.key}>{score !== null ? score.toFixed(1) : '—'}</td>
                       );
                     })}
                   </tr>

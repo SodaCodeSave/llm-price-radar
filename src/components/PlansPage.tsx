@@ -1,8 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
+import { ChipBrand } from './ChipBrand';
 import { Icon } from './Icons';
 import { FilterChip, IconButton, OutlinedTextField, TextButton } from '../ui/controls';
 import { createWheelWirer } from '../lib/scroll';
+import { MAX_PLAN_SELECTION } from '../lib/constants';
+import { toggleValue } from '../lib/filters';
 import { formatDateTime } from '../lib/pricing';
 import type { PlanDataset, PlanEntry } from '../types';
 import planData from '../data/plans.json';
@@ -145,11 +148,6 @@ function displayPrice(plan: PlanEntry, showCny: boolean, rate: number) {
 /** 套餐内可搜索的文本集合 */
 function planText(plan: PlanEntry): string {
   return [...plan.models, ...plan.benefits, ...(plan.tools ?? [])].join(' ');
-}
-
-/** 切换多选筛选值 */
-function toggleValue(list: string[], value: string): string[] {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
 /** 价格档位筛选：按展示币种与展示月价落在区间内 */
@@ -300,7 +298,7 @@ export function PlansPage({
   const toggleSelected = (id: string) => {
     setSelected((prev) => {
       if (prev.includes(id)) return prev.filter((item) => item !== id);
-      if (prev.length >= 4) return [...prev.slice(1), id];
+      if (prev.length >= MAX_PLAN_SELECTION) return [...prev.slice(1), id];
       return [...prev, id];
     });
   };
@@ -389,17 +387,15 @@ export function PlansPage({
                     selected={vendorFilter.includes(vendor.id)}
                     onClick={() => setVendorFilter((prev) => toggleValue(prev, vendor.id))}
                   >
-                    <span slot="icon" className="chip-brand">
-                      <BrandIcon
-                        icon={vendor.icon}
-                        name={vendor.name}
-                        vendorIcon={vendor.icon}
-                        vendorName={vendor.name}
-                        size={18}
-                        fallbackColor={VENDOR_COLOR[vendor.id] ?? '#6750A4'}
-                        fallbackLabel={initials(vendor.name)}
-                      />
-                    </span>
+                    <ChipBrand
+                      slot="icon"
+                      icon={vendor.icon}
+                      name={vendor.name}
+                      vendorIcon={vendor.icon}
+                      vendorName={vendor.name}
+                      fallbackColor={VENDOR_COLOR[vendor.id] ?? '#6750A4'}
+                      fallbackLabel={initials(vendor.name)}
+                    />
                   </FilterChip>
                 ))}
               </div>

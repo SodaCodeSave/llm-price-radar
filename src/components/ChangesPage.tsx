@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Icon } from './Icons';
 import {
   CHANGE_PERIODS,
-  LATEST_CHANGES,
   formatPct,
   periodSummary,
 } from '../lib/changes';
@@ -160,7 +159,7 @@ export function ChangesPage({ onOpenModel }: ChangesPageProps) {
                           </span>
                         </td>
                         <td className={item.kind === 'billing' ? 'changes__pct' : up ? 'changes__pct changes__pct--up' : 'changes__pct changes__pct--down'}>
-                          {item.kind === 'billing' ? '开始计费' : `${up ? '↑' : '↓'} ${formatPct(item.pct)}`}
+                          {item.kind === 'billing' ? '开始计费' : formatPct(item.pct)}
                         </td>
                       </tr>
                     );
@@ -187,9 +186,4 @@ export function ChangesPage({ onOpenModel }: ChangesPageProps) {
       </div>
     </div>
   );
-}
-
-/** 卡片角标用：取该模型最近一次的变动 */
-export function changeOf(modelId: string) {
-  return LATEST_CHANGES.get(modelId) ?? null;
 }

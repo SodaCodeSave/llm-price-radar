@@ -4,6 +4,8 @@ import { CostEstimator } from './CostEstimator';
 import { Icon } from './Icons';
 import { FilledButton, IconButton, TonalButton } from '../ui/controls';
 import { useModelDetail } from '../lib/details';
+import { CATEGORY_LABEL_DETAIL, unitShort as unitShortOf } from '../lib/constants';
+import { hostOf } from '../lib/format';
 import {
   formatContext,
   formatDateTime,
@@ -36,14 +38,6 @@ interface ModelSheetProps {
   watched: boolean;
   onToggleWatch: (group: ModelGroup) => void;
 }
-
-const CATEGORY_LABEL: Record<string, string> = {
-  chat: '通用对话',
-  reasoning: '深度推理',
-  code: '代码生成',
-  vision: '视觉理解',
-  multimodal: '多模态',
-};
 
 const CONFIDENCE_LABEL: Record<string, string> = {
   high: '官方确认',
@@ -80,14 +74,6 @@ function collectSources(meta: AiMeta): string[] {
     Boolean,
   ) as MetaConfidence[];
   return [...new Set(fields.flatMap((field) => field.sources))].slice(0, 5);
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return url;
-  }
 }
 
 /** 模型详情面板：移动端底部抽屉，桌面端居中面板 */
@@ -164,9 +150,10 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onT
 
   const model = shown.display;
   const meta = detail?.aiMeta ?? model.aiMeta;
+  const metaSources = meta ? collectSources(meta) : [];
   const note = detail?.note ?? model.note;
   const official = isOfficialSupplier(model);
-  const unitShort = unit === 'per_1k_tokens' ? '元/K' : '元/M';
+  const unitShort = unitShortOf(unit);
   const timePriced = hasTimeTier(model);
   const standardInput = model.free ? 0 : toPerMillion(model.input, model.unit);
   const standardOutput = model.free ? 0 : toPerMillion(model.output, model.unit);
@@ -196,7 +183,7 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onT
   /* 免费条目在比价表里直接标「免费」，避免价格列出现 0 */
   const entryPrice = (entry: { free?: boolean }, value: number | null) => (entry.free ? '免费' : price(value));
   const saveRatio =
-    comparable && model.blendedPerM && shown.maxBlended
+    comparable && model.blendedPerM !== null && shown.maxBlended
       ? Math.round((1 - model.blendedPerM / shown.maxBlended) * 100)
       : 0;
 
@@ -542,10 +529,10 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onT
                         </>
                       ) : null}
                     </dl>
-                    {collectSources(meta).length ? (
+                    {metaSources.length ? (
                       <div className="ai-meta__sources">
                         <span>信息来源</span>
-                        {collectSources(meta).map((url) => (
+                        {metaSources.map((url) => (
                           <a key={url} href={url} target="_blank" rel="noreferrer noopener">
                             {hostOf(url)}
                           </a>
@@ -578,7 +565,7 @@ export function ModelSheet({ group, unit, onClose, onCopy, onShare, watched, onT
                   </>
                 ) : null}
                 <dt>分类</dt>
-                <dd>{model.category ? CATEGORY_LABEL[model.category] ?? model.category : '未标注'}</dd>
+                <dd>{model.category ? CATEGORY_LABEL_DETAIL[model.category] : '未标注'}</dd>
                 <dt>计价币种</dt>
                 <dd>人民币 CNY</dd>
                 <dt>当前价格来源</dt>

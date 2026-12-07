@@ -517,3 +517,13 @@ npm run android:build                     # APK / AAB
 - 标注日期为核对日期；厂商调价后重跑脚本或手动改 `pricing.json`
 - AA 只覆盖部分模型，本地价格库里只有一部分能匹配到评测数据，其余按价格排序
 - 未覆盖：生图 / 语音 / 视频的按次计费（数据结构已支持 `per_call`，可按需补充）
+
+## 看板娘立绘
+
+价格卡在鼠标悬停时会从右侧淡化透出一位 AI 娘，头部锚在卡片右上、身体被卡边裁掉。
+
+- 立绘来源：[蓝色大肥鱼](https://xn--pssy23gqgbz2d718b.com/) · [角色档案](https://xn--pssy23gqgbz2d718b.com/characters)，角色设计：[上善无形](https://space.bilibili.com/4456176)、[ZipZipPipe](https://space.bilibili.com/4168597)，版权归原作者，本项目只做外链引用
+- 默认关闭，需在「设置 → 外观与显示 → 看板娘立绘」里手动开启
+- 映射规则在 `src/lib/moe.ts`：先按模型名匹配（`deepseek` / `qwen` / `glm` / `claude` / `gpt` …），匹配不到再按平台兜底
+- 立绘**不预加载**：指针进入卡片时才挂 `src`，避免首屏上千个请求；单张 webp 近 1MB，首次悬停会有一次网络等待
+- 触屏设备无 hover，`@media (hover: none)` 下直接不渲染

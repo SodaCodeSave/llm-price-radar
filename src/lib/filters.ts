@@ -1,4 +1,4 @@
-import type { AAMetric, ModelCategory, ModelView } from '../types';
+import type { AAMetric, CapabilityScores, ModelCategory, ModelView } from '../types';
 import { capabilityOf, meetsAbilityFloor, type LMArenaIndex } from './capabilities';
 import { matchQuery } from './pricing';
 
@@ -79,6 +79,15 @@ export function matchTagGroup(view: ModelView, value: string): boolean {
   return tags.some((tag) => group.keywords.some((keyword) => tag.includes(keyword.toLowerCase())));
 }
 
+/** 档位值与判定函数的查找表，避免在逐个条目的筛选中线性搜索 */
+const PRICE_BAND_MAP = new Map(PRICE_BANDS.map((band) => [band.value, band.test]));
+const SIZE_BAND_MAP = new Map(SIZE_BANDS.map((band) => [band.value, band.test]));
+
+/** 多选档位命中任一即可；空选择视为不限制 */
+function hitsAnyBand(view: ModelView, values: string[], table: Map<string, (view: ModelView) => boolean>): boolean {
+  return values.some((value) => table.get(value)?.(view) ?? false);
+}
+
 /** 价格页与成本沙盘共用的筛选条件 */
 export interface FilterSelection {
   category: ModelCategory | 'all';
@@ -93,20 +102,6 @@ export interface FilterSelection {
   hideStale: boolean;
 }
 
-/** 空筛选条件，沙盘的默认值在此基础上调整 */
-export function emptyFilters(): FilterSelection {
-  return {
-    category: 'all',
-    vendorFilter: [],
-    familyFilter: [],
-    priceBands: [],
-    sizeBands: [],
-    tagFilter: [],
-    minAa: null,
-    hideStale: false,
-  };
-}
-
 /** 按条件筛选价格条目；family 与旧版本判定由调用方传入 */
 export function applyFilters(
   views: ModelView[],
@@ -116,11 +111,13 @@ export function applyFilters(
     staleIds: Set<string>;
     query: string;
     metrics?: Map<string, AAMetric>;
+    /** 已算好的能力分，命中时跳过重复匹配 */
+    capabilities?: Map<string, CapabilityScores>;
     arena?: LMArenaIndex;
     abilityDates?: { aa?: string | null; lmarena?: string | null };
   },
 ): ModelView[] {
-  const { familyMap, staleIds, query, metrics, arena, abilityDates } = context;
+  const { familyMap, staleIds, query, metrics, capabilities, arena, abilityDates } = context;
   return views.filter((view) => {
     if (filters.hideStale && staleIds.has(view.id)) return false;
     if (filters.vendorFilter.length && !filters.vendorFilter.includes(view.vendorId)) return false;
@@ -128,23 +125,14 @@ export function applyFilters(
     if (filters.familyFilter.length && !filters.familyFilter.includes(familyMap.get(view.id) ?? '')) {
       return false;
     }
-    if (
-      filters.priceBands.length &&
-      !filters.priceBands.some((value) => PRICE_BANDS.find((band) => band.value === value)?.test(view))
-    ) {
-      return false;
-    }
-    if (
-      filters.sizeBands.length &&
-      !filters.sizeBands.some((value) => SIZE_BANDS.find((band) => band.value === value)?.test(view))
-    ) {
-      return false;
-    }
+    if (filters.priceBands.length && !hitsAnyBand(view, filters.priceBands, PRICE_BAND_MAP)) return false;
+    if (filters.sizeBands.length && !hitsAnyBand(view, filters.sizeBands, SIZE_BAND_MAP)) return false;
     if (filters.tagFilter.length && !filters.tagFilter.some((value) => matchTagGroup(view, value))) {
       return false;
     }
-    if (filters.minAa && !meetsAbilityFloor(filters.minAa, capabilityOf(view, metrics, arena, abilityDates))) {
-      return false;
+    if (filters.minAa) {
+      const scores = capabilities?.get(view.id) ?? capabilityOf(view, metrics, arena, abilityDates);
+      if (!meetsAbilityFloor(filters.minAa, scores)) return false;
     }
     return matchQuery(view, query);
   });

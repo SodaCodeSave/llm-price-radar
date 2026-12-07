@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { FilledButton, FilterChip, OutlinedTextField } from '../ui/controls';
 import { formatDateTime, holidayRuleRange, hasHolidayRule, THEME_LABEL } from '../lib/pricing';
@@ -35,6 +35,23 @@ export function SettingsPage({
   const holidayRange = holidayRuleRange();
   const holidayCovered = hasHolidayRule();
   const currentYear = new Date().getFullYear();
+
+  /* 汇率输入保留用户正在键入的原文，允许中途出现「7.」这类未完成的值 */
+  const [rateDraft, setRateDraft] = useState(() => String(settings.usdCnyRate));
+  const pushedRate = useRef(settings.usdCnyRate);
+  useEffect(() => {
+    if (settings.usdCnyRate === pushedRate.current) return;
+    pushedRate.current = settings.usdCnyRate;
+    setRateDraft(String(settings.usdCnyRate));
+  }, [settings.usdCnyRate]);
+
+  const changeRate = (raw: string) => {
+    setRateDraft(raw);
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value <= 0) return;
+    pushedRate.current = value;
+    onPatch({ usdCnyRate: value });
+  };
 
   return (
     <div>
@@ -105,6 +122,25 @@ export function SettingsPage({
               : '当前数据没有标记为海外平台的厂商。'}
           </div>
         </div>
+        <div className="setting-block">
+          <div className="setting-block__label">看板娘立绘</div>
+          <div className="segmented-row">
+            <FilterChip
+              label="关闭"
+              selected={!settings.moeCards}
+              onClick={() => onPatch({ moeCards: false })}
+            />
+            <FilterChip
+              label="开启"
+              selected={settings.moeCards}
+              onClick={() => onPatch({ moeCards: true })}
+            />
+          </div>
+          <div className="setting-block__hint">
+            开启后鼠标悬停价格卡片，右侧会淡出该模型对应的 AI 娘，头部留在卡片右上、身体被卡边裁切。
+            立绘不预加载，首次悬停才开始下载（单张约 1MB）；触屏设备没有悬停，不显示。
+          </div>
+        </div>
       </section>
 
       {/* 币种换算 */}
@@ -117,11 +153,8 @@ export function SettingsPage({
           <div className="setting-block__label">美元汇率</div>
           <OutlinedTextField
             type="number"
-            value={String(settings.usdCnyRate)}
-            onInput={(event: Event) => {
-              const value = Number((event.target as HTMLInputElement).value);
-              if (value > 0) onPatch({ usdCnyRate: value });
-            }}
+            value={rateDraft}
+            onInput={(event: Event) => changeRate((event.target as HTMLInputElement).value)}
             label="1 美元 = 人民币"
             supportingText="排行榜与套餐页共用此汇率，只换算展示，不改动原始数据"
             style={{ width: 220 }}
@@ -219,6 +252,32 @@ export function SettingsPage({
           <div className="setting-block__hint" style={{ marginTop: 0 }}>
             编辑 <code>src/data/pricing.json</code>：在 <code>vendors</code> 里追加厂商（<code>icon</code> 填 LobeHub
             Icons 图标名），再在 <code>models</code> 里追加模型条目，界面、筛选与搜索会自动收录，无需改代码。
+          </div>
+        </div>
+        <div className="setting-block">
+          <div className="setting-block__label">看板娘立绘</div>
+          <div className="setting-block__hint" style={{ marginTop: 0 }}>
+            卡片上的 AI 娘立绘来源于{' '}
+            <a href="https://xn--pssy23gqgbz2d718b.com/" target="_blank" rel="noreferrer noopener">
+              蓝色大肥鱼
+            </a>
+            ，角色设计：
+            <a
+              href="https://space.bilibili.com/4456176"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              上善无形
+            </a>
+            {' '}与{' '}
+            <a
+              href="https://space.bilibili.com/4168597"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              ZipZipPipe
+            </a>
+            。版权归原作者所有，本项目仅作外链引用。
           </div>
         </div>
         <div className="setting-row">

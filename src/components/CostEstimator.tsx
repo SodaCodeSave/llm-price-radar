@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icons';
 import { FilterChip } from '../ui/controls';
+import { formatMoney } from '../lib/format';
 import type { ModelGroup, ModelView } from '../types';
 
 interface CostEstimatorProps {
@@ -15,16 +16,7 @@ const PRESETS = [
   { label: '重度', input: 3000, output: 1000 },
 ];
 
-/** 万元转成元，用于金额展示 */
-function formatMoney(value: number): string {
-  if (!Number.isFinite(value)) return '—';
-  if (value >= 100000) return `¥${(value / 10000).toFixed(1)} 万`;
-  if (value >= 1000) return `¥${value.toFixed(0)}`;
-  if (value >= 1) return `¥${value.toFixed(2)}`;
-  if (value > 0) return `¥${value.toFixed(3)}`;
-  return '¥0';
-}
-
+/** 按万 token 用量折算单条目月成本（元） */
 function costOf(entry: ModelView, inputWan: number, outputWan: number): number | null {
   if (entry.free) return 0;
   const input = entry.inputPerM;

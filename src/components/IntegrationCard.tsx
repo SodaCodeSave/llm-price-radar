@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Icon } from './Icons';
 import { TextButton } from '../ui/controls';
+import { hostOf } from '../lib/format';
 import { buildSnippets, type Snippets } from '../lib/snippets';
 import type { ApiCompat, ModelView } from '../types';
 
@@ -27,14 +28,6 @@ function isStale(date: string | undefined): boolean {
   if (!date) return false;
   const checked = Date.parse(date);
   return Number.isFinite(checked) && Date.now() - checked > 180 * 24 * 60 * 60 * 1000;
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return url;
-  }
 }
 
 /** 详情页接入信息：默认折叠，展开后展示基址与代码示例 */
