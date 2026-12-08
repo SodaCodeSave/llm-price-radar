@@ -34,6 +34,12 @@ on:
           - ucloud
           - scnet
           - openrouter
+          - opencode-zen
+          - together
+          - deepinfra
+          - baseten
+          - zhinao
+          - ksyun
           - aa
           - aa-agents
           - lmarena
@@ -176,6 +182,36 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'openrouter'
         continue-on-error: true
         run: npm run data:openrouter
+
+      - name: 抓 OpenCode Zen 精选模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'opencode-zen'
+        continue-on-error: true
+        run: npm run data:opencode-zen
+
+      - name: 抓 Together AI 模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'together'
+        continue-on-error: true
+        run: npm run data:together
+
+      - name: 抓 DeepInfra 模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'deepinfra'
+        continue-on-error: true
+        run: npm run data:deepinfra
+
+      - name: 抓 Baseten 模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'baseten'
+        continue-on-error: true
+        run: npm run data:baseten
+
+      - name: 抓 360 智脑模型广场价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'zhinao'
+        continue-on-error: true
+        run: npm run data:zhinao
+
+      - name: 抓金山云星流模型价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ksyun'
+        continue-on-error: true
+        run: npm run data:ksyun
 
       - name: 抓 Artificial Analysis 排行榜
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aa'

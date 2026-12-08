@@ -11,12 +11,13 @@
 - **排行榜**：AA 智能指数 ÷ 综合价 = 性价比，直接告诉你「谁更能打、谁更划算」
 - **套餐对比**：Coding Plan 订阅横评，只比价格与权益，列出可用模型
 
-当前收录 **1028 个模型 / 23 家平台**：
+当前收录 **1243 个模型 / 29 家平台**：
 
 | 平台 | 模型数 | 说明 |
 | --- | --- | --- |
 | OpenRouter | 455 | 海外模型聚合平台，官方 API 按美元/token 计价；按固定汇率 1 USD = 7.2 CNY 折算为元/百万 tokens，数据由抓取脚本生成 |
 | 七牛云 AI | 93 | 聚合平台，价格按元/千 tokens 公示并折算；含闲时（18:00–次日 08:00）价、批量推理与长度分档，数据由抓取脚本生成 |
+| DeepInfra | 89 | 海外推理平台，官方模型 API 按美元/百万 tokens 计价，折算后收录；跳过下线与私有模型，数据由抓取脚本生成 |
 | 硅基流动 SiliconCloud | 69 | 聚合平台，价格页按厂商折叠、含 2:00–8:00 错峰价，数据由抓取脚本生成 |
 | PPIO 派欧云 | 57 | 开源模型聚合平台，￥/百万 tokens，缓存写入单独计价，数据由抓取脚本生成 |
 | 阿里云百炼 · 千问 | 51 | 通义千问官方平台，按单次请求输入长度分档，只收录「全球」地域，数据由抓取脚本生成 |
@@ -24,13 +25,18 @@
 | 讯飞星火 | 37 | 讯飞星辰 MaaS 推理定价，含 Spark X2 系列与托管的 GLM / Kimi / DeepSeek，数据由抓取脚本生成 |
 | 腾讯云 TokenHub | 37 | 腾讯云 MaaS 聚合平台，一个 OpenAI 兼容端点调多家模型；广州地域刊例价，DeepSeek 分峰谷，数据由抓取脚本生成 |
 | 京东云 JoyBuilder | 37 | 京东云模型开发平台 2.0，官方价按元/千 token 公示，此处统一折算；含第三方供给模型，数据由抓取脚本生成 |
+| 金山云星流 | 35 | 星流模型服务，元/百万 tokens 刊例价，含输入长度分档、批量推理与显式缓存写入价，数据由抓取脚本生成 |
 | 智谱 BigModel | 34 | GLM 系列，32K 分档 + 缓存命中价，数据由抓取脚本生成 |
+| OpenCode Zen | 29 | 海外托管模型网关（官网现名 Console Models），官方价按美元/百万 tokens 刊例，折后价收录并按 1 USD = 7.2 CNY 折算，数据由抓取脚本生成 |
+| Together AI | 27 | 海外推理平台，Serverless 文本模型按美元/百万 tokens 计价，含缓存命中价，折算后收录，数据由抓取脚本生成 |
+| Baseten | 19 | 海外推理平台，Model APIs 按量计价，含缓存输入价，折算后收录，数据由抓取脚本生成 |
 | 百度千帆 · 文心 | 18 | ERNIE 系列 + 托管的 GLM / Kimi / Qwen3.5，官方按元/千 tokens 公示，数据由抓取脚本生成 |
 | 火山方舟 · 豆包 | 17 | 豆包 Seed 系列 + 托管的 GLM / Kimi / DeepSeek，含缓存存储费说明，数据由抓取脚本生成 |
+| 360智脑开放平台 | 16 | 模型广场统一接口调度多家供应商，人民币刊例价，数据由抓取脚本生成 |
 | 百川智能 | 12 | Baichuan-M / Baichuan4 / 3 / 2 系列，部分模型输入输出合并计价，数据由抓取脚本生成 |
 | 国家超算互联网 | 11 | 国家级算力平台，价格按元/百万 tokens 原价公示，部分模型标注限时优惠，数据由抓取脚本生成 |
-| 商汤日日新 | 8 | SenseNova V6 / V6.5 与 SenseChat 系列，元/千 tokens 折算，数据由抓取脚本生成 |
 | 阶跃星辰 | 11 | Step 系列 + 语音模型，缓存命中价约为输入价 1/10，数据由抓取脚本生成 |
+| 商汤日日新 | 8 | SenseNova V6 / V6.5 与 SenseChat 系列，元/千 tokens 折算，数据由抓取脚本生成 |
 | 腾讯混元 | 7 | 刊例价，HY 2.0 按 32K / 128K 分档；官方价格表为图片，暂为手工维护 |
 | 华为云 MaaS | 7 | ModelArts Studio 预置模型，价格页抓取；openPangu 3 个 + GLM 3 个 + DeepSeek 1 个，含忙闲时与 32K 分档 |
 | Kimi · 月之暗面 | 6 | K3 / K2 系列，1M 上下文，缓存写入按 TTL 单独计费；价格表由前端组件渲染，暂为手工维护 |
@@ -101,7 +107,7 @@
 - 数据更新：仓库 Actions 每周抓取并提交，推送即重新部署；页面本身零请求、零 Key
 - 隐私：没有登录、没有埋点、没有第三方脚本，偏好只写在 localStorage
 - 主题：浅色 / 深色 / 跟随系统，全量 MD3 token 覆盖
-- 海外平台：默认隐藏数据里标记为 `region: overseas` 的平台（当前为 OpenRouter），设置页可切回显示；隐藏时价格列表、筛选、统计与排行榜匹配统一排除
+- 海外平台：默认隐藏数据里标记为 `region: overseas` 的平台（当前为 OpenRouter、OpenCode Zen、Together AI、DeepInfra、Baseten），设置页可切回显示；隐藏时价格列表、筛选、统计与排行榜匹配统一排除
 
 ## 性价比怎么算
 
@@ -322,6 +328,12 @@ npm run data:qiniu                   # 只抓七牛云 AI 大模型广场（纯 
 npm run data:ucloud                  # 只抓优刻得优云智算 ModelVerse（纯 fetch）
 npm run data:scnet                   # 只抓国家超算互联网模型计费表（纯 fetch）
 npm run data:openrouter              # 只抓 OpenRouter 官方模型 API（纯 fetch）
+npm run data:opencode-zen            # 只抓 OpenCode Zen 精选模型价目表（纯 fetch）
+npm run data:together                # 只抓 Together AI Serverless 价目表（纯 fetch）
+npm run data:deepinfra               # 只抓 DeepInfra 公开模型 API（纯 fetch）
+npm run data:baseten                 # 只抓 Baseten Model APIs 价目表（纯 fetch）
+npm run data:zhinao                  # 只抓 360 智脑模型广场价目表（纯 fetch）
+npm run data:ksyun                   # 只抓金山云星流文本模型计费表（纯 fetch）
 npm run data:aa                      # 只刷 AA 快照
 npm run data:lmarena                 # 只刷 LMArena 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）

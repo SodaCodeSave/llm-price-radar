@@ -35,6 +35,10 @@ import Wenxin from '@lobehub/icons/es/Wenxin/components/Color';
 import Yi from '@lobehub/icons/es/Yi/components/Color';
 import Zhipu from '@lobehub/icons/es/Zhipu/components/Color';
 import OpenCode from '@lobehub/icons/es/OpenCode/components/Mono';
+import Together from '@lobehub/icons/es/Together/components/Color';
+import DeepInfra from '@lobehub/icons/es/DeepInfra/components/Color';
+import Baseten from '@lobehub/icons/es/Baseten/components/Mono';
+import Ai360 from '@lobehub/icons/es/Ai360/components/Color';
 import CommandCode from '@lobehub/icons/es/CommandCode/components/Color';
 import XiaomiMiMo from '@lobehub/icons/es/XiaomiMiMo/components/Mono';
 import Ai2 from '@lobehub/icons/es/Ai2/components/Color';
@@ -127,6 +131,10 @@ export const BRAND_GLYPHS: Record<string, ComponentType<BrandGlyphProps>> = {
   Yi,
   Zhipu,
   OpenCode,
+  Together,
+  DeepInfra,
+  Baseten,
+  Ai360,
   XiaomiMiMo,
   CommandCode,
   Ai2,
@@ -165,6 +173,7 @@ export const BRAND_TINT: Record<string, string> = {
   Moonshot: '#111111',
   OpenAI: '#111111',
   OpenCode: '#111111',
+  Baseten: '#19E76E',
   IBM: '#0F62FE',
   Inception: '#111111',
   Liquid: '#111111',
@@ -259,6 +268,14 @@ export const BRAND_ALIASES: Record<string, string> = {
   openrouter: 'OpenRouter',
   opencode: 'OpenCode',
   'open code': 'OpenCode',
+  together: 'Together',
+  'together ai': 'Together',
+  deepinfra: 'DeepInfra',
+  'deep infra': 'DeepInfra',
+  baseten: 'Baseten',
+  ai360: 'Ai360',
+  '360': 'Ai360',
+  '360智脑': 'Ai360',
   commandcode: 'CommandCode',
   'command code': 'CommandCode',
   anthropic: 'Anthropic',
@@ -316,6 +333,9 @@ export const BRAND_ALIASES: Record<string, string> = {
   qiniu: 'Qiniu',
   七牛: 'Qiniu',
   七牛云: 'Qiniu',
+  ksyun: 'Unbranded',
+  金山云: 'Unbranded',
+  金山云星流: 'Unbranded',
   ucloud: 'UCloud',
   优刻得: 'UCloud',
   优云智算: 'UCloud',
