@@ -96,10 +96,27 @@
 - 该 chip 带「测试版」标记：版本判定规则仍在验证，可能把低频在售型号误判为旧版
 - 跨平台命名差异（`Kimi K3.1 Pro` / `Kimi-K3.1-Pro`）归一到同一产品线
 
-**只读 API**
+**只读静态 REST API**
 
-- 构建时输出 `public/api/pricing.json`（全量价格）与 `public/api/meta.json`（规模、版本、榜单时间）
-- 纯静态产物，部署后可直接拉取，无需 Key；字段口径与 `src/data/pricing.json` 一致
+构建期生成 `public/api/`，部署后直接拉取，无需 Key。全部端点是静态 JSON，只读、不支持查询参数或写入；筛选由调用方在本地完成。先拉取 `index.json` 获取端点清单与生成时间：
+
+| 端点 | 内容 |
+| --- | --- |
+| `api/v1/index.json` | 端点清单、版本、生成时间 |
+| `api/v1/models.json` | 全量模型价格，字段口径与旧版 `pricing.json` 的 `models` 一致 |
+| `api/v1/vendors.json` | 平台列表，含 API Base、兼容协议、鉴权方式与 Key 申请链接 |
+| `api/v1/plans.json` | 订阅套餐档位、权益与可用模型 |
+| `api/v1/changes.json` | 按抓取期次组织的调价记录 |
+| `api/v1/history.json` | 按厂商与模型键索引的价格时序 |
+
+```bash
+curl -s https://sodacodesave.github.io/llm-price-radar/api/v1/models.json | jq '.models[0]'
+```
+
+每个集合端点都带 `count` 和 `generatedAt` / `updatedAt`，便于判断缓存是否过期。`index.json` 里 `vendors` 端点的 `fields` 列出全部接入字段：`apiBase`、`anthropicBase`、`chatPath` / `messagesPath`、`compat`、`authScheme`、`docsUrl`、`sdk`、`apiVerifiedAt`、`apiBaseNote`、`keyHint`、`apiKeysUrl`；源数据未提供的字段为 `null`。价格单位为元 / 百万 tokens，`unit` 字段标明原始计价单位。
+
+旧端点 `api/pricing.json`（全量价格）与 `api/meta.json`（规模、版本、榜单时间）保留兼容，字段口径不变，也不包含接入字段。站点使用相对 `base`，拼接路径时以页面所在目录为基准。
+
 - 对比清单可生成链接，`#/pricing?cmp=...&open=1` 打开即展开对比面板，托盘和面板里都有「复制链接」
 
 **其他**
@@ -169,6 +186,9 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 
 ```
 ├─ public/
+│  ├─ api/v1/                  # 构建期生成的静态 REST API（index / models / vendors / plans / changes / history）
+│  ├─ api/pricing.json         # 旧版全量价格，保留兼容
+│  ├─ api/meta.json            # 旧版规模与索引，保留兼容
 │  ├─ manifest.webmanifest     # 添加到主屏幕（无 Service Worker，不提供离线缓存）
 │  ├─ robots.txt / sitemap.xml # 抓取与收录
 │  └─ icon-192.png / icon-512.png
@@ -338,7 +358,7 @@ npm run data:aa                      # 只刷 AA 快照
 npm run data:lmarena                 # 只刷 LMArena 快照
 npm run data:meta                    # AI 补模型画像（需 API Key，只处理新模型）
 npm run data:page -- <url>           # 渲染任意客户端渲染页，导出表格 + 价格行
-npm run data:api                     # 生成 public/api 只读价格与索引
+npm run data:api                     # 生成 public/api 静态 REST API 与旧版兼容文件
 ```
 
 `data:siliconflow` 用无头浏览器打开价格页、逐个点开「展开更多」，再按行文本解析：
