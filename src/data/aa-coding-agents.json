@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Artificial Analysis Coding Agent Index",
   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
-  "fetchedAt": "2026-12-06T09:51:46.070Z",
+  "fetchedAt": "2026-12-14T08:23:20.332Z",
   "components": [
     {
       "key": "frontiercode-v2.0",
@@ -310,6 +310,38 @@
       }
     },
     {
+      "id": "5ed77e67e5fff5913148e72e3ae8da3f",
+      "agent": "codex",
+      "agentName": "Codex",
+      "provider": "openai",
+      "model": "GPT-6.3 Astra (Max)",
+      "label": "Codex - GPT-6.3 Astra (Max)",
+      "isRouter": false,
+      "index": 0.5529,
+      "costPerTask": 6.197,
+      "agentSeconds": 1360,
+      "tokensPerTask": 6577385,
+      "cacheHitRate": 0.224,
+      "safetyRefusalRate": 0.0081,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.4459
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.5511
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.6616
+        }
+      }
+    },
+    {
       "id": "e9150db5061429910b5341e4f8bdc7a1",
       "agent": "muse-code",
       "agentName": "Muse Code",
@@ -338,6 +370,102 @@
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
           "reward": 0.596
+        }
+      }
+    },
+    {
+      "id": "daf1acd838198b2c92621a77d40774ba",
+      "agent": "codex",
+      "agentName": "Codex",
+      "provider": "openai",
+      "model": "GPT-6.3 Astra (Xhigh)",
+      "label": "Codex - GPT-6.3 Astra (Xhigh)",
+      "isRouter": false,
+      "index": 0.5362,
+      "costPerTask": 3.348,
+      "agentSeconds": 862,
+      "tokensPerTask": 3492591,
+      "cacheHitRate": 0.337,
+      "safetyRefusalRate": 0.0081,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.4277
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.5242
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.6566
+        }
+      }
+    },
+    {
+      "id": "0e83808f70b1124acfd892d02c7ac3f2",
+      "agent": "codex",
+      "agentName": "Codex",
+      "provider": "openai",
+      "model": "GPT-6.3 Astra (High)",
+      "label": "Codex - GPT-6.3 Astra (High)",
+      "isRouter": false,
+      "index": 0.5358,
+      "costPerTask": 2.148,
+      "agentSeconds": 631,
+      "tokensPerTask": 2098358,
+      "cacheHitRate": 0.461,
+      "safetyRefusalRate": 0.0072,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.4383
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.4973
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.6717
+        }
+      }
+    },
+    {
+      "id": "00d00ed401f759e666d469a0f7e99133",
+      "agent": "copilot-cli",
+      "agentName": "GitHub Copilot CLI",
+      "provider": "azure_openai",
+      "model": "MAI Code 2.1 (Max)",
+      "label": "GitHub Copilot - MAI Code 2.1 (Max)",
+      "isRouter": false,
+      "index": 0.535,
+      "costPerTask": 0.521,
+      "agentSeconds": 2233,
+      "tokensPerTask": 10381845,
+      "cacheHitRate": 0.955,
+      "safetyRefusalRate": 0,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.3922
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.6774
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.5354
         }
       }
     },
@@ -598,6 +726,38 @@
       }
     },
     {
+      "id": "8c895278ebc286c44186261ca2b8ec96",
+      "agent": "codex",
+      "agentName": "Codex",
+      "provider": "openai",
+      "model": "GPT-6.3 Astra (Medium)",
+      "label": "Codex - GPT-6.3 Astra (Medium)",
+      "isRouter": false,
+      "index": 0.4996,
+      "costPerTask": 1.054,
+      "agentSeconds": 484,
+      "tokensPerTask": 897324,
+      "cacheHitRate": 0.662,
+      "safetyRefusalRate": 0.0054,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.3997
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.4677
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.6313
+        }
+      }
+    },
+    {
       "id": "2b66aa9f8afa482977259846d9b207ba",
       "agent": "codex",
       "agentName": "Codex",
@@ -818,6 +978,38 @@
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
           "reward": 0.5354
+        }
+      }
+    },
+    {
+      "id": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
+      "agent": "muse-code",
+      "agentName": "Muse Code",
+      "provider": "meta",
+      "model": "Muse Ember 1.1 (Max)",
+      "label": "Muse Code - Muse Ember 1.1 (Max)",
+      "isRouter": false,
+      "index": 0.4594,
+      "costPerTask": 0.077,
+      "agentSeconds": 1220,
+      "tokensPerTask": 12882225,
+      "cacheHitRate": 0.968,
+      "safetyRefusalRate": 0,
+      "components": {
+        "frontiercode-v2.0": {
+          "label": "FrontierCode 2.0",
+          "weight": 0.3333,
+          "reward": 0.2755
+        },
+        "swe-atlas-qna": {
+          "label": "SWE-Atlas-QnA",
+          "weight": 0.3333,
+          "reward": 0.6129
+        },
+        "terminal-bench-v4": {
+          "label": "Terminal-Bench v4",
+          "weight": 0.3333,
+          "reward": 0.4899
         }
       }
     },
@@ -1046,162 +1238,34 @@
       }
     },
     {
-      "id": "a4291647f76dc1a9477ff2298d9ed924",
-      "agent": "claude-code",
-      "agentName": "Claude Code",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Claude Code - GLM-5.3-Flash (Max)",
+      "id": "018a76df24f4269c568214cea47695e6",
+      "agent": "copilot-cli",
+      "agentName": "GitHub Copilot",
+      "provider": "azure_openai",
+      "model": "MAI Code 2",
+      "label": "GitHub Copilot - MAI Code 2",
       "isRouter": false,
-      "index": 0.3895,
-      "costPerTask": 0.585,
-      "agentSeconds": 4068,
-      "tokensPerTask": 14759466,
-      "cacheHitRate": 0.95,
+      "index": 0.3896,
+      "costPerTask": 0.501,
+      "agentSeconds": 2120,
+      "tokensPerTask": 10890867,
+      "cacheHitRate": 0.959,
       "safetyRefusalRate": 0,
       "components": {
         "frontiercode-v2.0": {
           "label": "FrontierCode 2.0",
           "weight": 0.3333,
-          "reward": 0.1877
+          "reward": 0.3368
         },
         "swe-atlas-qna": {
           "label": "SWE-Atlas-QnA",
           "weight": 0.3333,
-          "reward": 0.5565
+          "reward": 0.5645
         },
         "terminal-bench-v4": {
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
-          "reward": 0.4242
-        }
-      }
-    },
-    {
-      "id": "f45d850dff25dbb0c4d04ff33c2dd83a",
-      "agent": "opencode",
-      "agentName": "Opencode",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "OpenCode - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3853,
-      "costPerTask": 0.601,
-      "agentSeconds": 4355,
-      "tokensPerTask": 17161207,
-      "cacheHitRate": 0.95,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1931
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5538
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.4091
-        }
-      }
-    },
-    {
-      "id": "824e2e0e0a0c18bd6dd031ab569a8088",
-      "agent": "mini-swe-agent",
-      "agentName": "mini-swe-agent",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "mini-swe-agent - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3789,
-      "costPerTask": 0.646,
-      "agentSeconds": 5734,
-      "tokensPerTask": 18378083,
-      "cacheHitRate": 0.906,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1603
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5672
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.4091
-        }
-      }
-    },
-    {
-      "id": "028d3cd51f559101d7c9850e48d97c20",
-      "agent": "kimi-code-cli",
-      "agentName": "Kimi Code CLI",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Kimi Code CLI - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3746,
-      "costPerTask": 0.556,
-      "agentSeconds": 4469,
-      "tokensPerTask": 14561689,
-      "cacheHitRate": 0.95,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1857
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5591
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3788
-        }
-      }
-    },
-    {
-      "id": "c22f4fc2ed19f3839b073eee07189cb1",
-      "agent": "deepseek-harness",
-      "agentName": "DeepSeek Harness",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "DeepSeek Harness - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3738,
-      "costPerTask": 0.699,
-      "agentSeconds": 3850,
-      "tokensPerTask": 19811966,
-      "cacheHitRate": 0.948,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1802
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5726
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3687
+          "reward": 0.2677
         }
       }
     },
@@ -1302,38 +1366,6 @@
       }
     },
     {
-      "id": "53505a729c3f149f67bdea5edc344694",
-      "agent": "mistral-vibe",
-      "agentName": "Mistral Vibe",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Mistral Vibe - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.368,
-      "costPerTask": 0.381,
-      "agentSeconds": 6029,
-      "tokensPerTask": 9976236,
-      "cacheHitRate": 0.842,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1881
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5726
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3434
-        }
-      }
-    },
-    {
       "id": "8180f45e6f53fc70033de79909aa3b6c",
       "agent": "muse-code",
       "agentName": "Muse Code",
@@ -1362,38 +1394,6 @@
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
           "reward": 0.298
-        }
-      }
-    },
-    {
-      "id": "ccbc84fee48d3dad8838002184be5448",
-      "agent": "devin-cli",
-      "agentName": "Devin CLI",
-      "provider": "cognition",
-      "model": "GLM-5.3-Flash",
-      "label": "Devin CLI - GLM-5.3-Flash",
-      "isRouter": false,
-      "index": 0.3636,
-      "costPerTask": 0.906,
-      "agentSeconds": 2691,
-      "tokensPerTask": 25887696,
-      "cacheHitRate": 0.865,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1815
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5457
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3636
         }
       }
     },
@@ -1462,98 +1462,34 @@
       }
     },
     {
-      "id": "e95951bb3d47e678e458c095051a40b5",
-      "agent": "grok-build",
-      "agentName": "Grok Build",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Grok Build - GLM-5.3-Flash (Max)",
+      "id": "bfc98a2316b83cc166359582d5a49452",
+      "agent": "codex",
+      "agentName": "Codex",
+      "provider": "openai",
+      "model": "GPT-6.3 Astra (Low)",
+      "label": "Codex - GPT-6.3 Astra (Low)",
       "isRouter": false,
-      "index": 0.3543,
-      "costPerTask": 0.589,
-      "agentSeconds": 7135,
-      "tokensPerTask": 16455398,
-      "cacheHitRate": 0.91,
-      "safetyRefusalRate": 0,
+      "index": 0.3436,
+      "costPerTask": 0.52,
+      "agentSeconds": 364,
+      "tokensPerTask": 354656,
+      "cacheHitRate": 0.786,
+      "safetyRefusalRate": 0.0063,
       "components": {
         "frontiercode-v2.0": {
           "label": "FrontierCode 2.0",
           "weight": 0.3333,
-          "reward": 0.165
+          "reward": 0.2636
         },
         "swe-atlas-qna": {
           "label": "SWE-Atlas-QnA",
           "weight": 0.3333,
-          "reward": 0.5645
+          "reward": 0.328
         },
         "terminal-bench-v4": {
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
-          "reward": 0.3333
-        }
-      }
-    },
-    {
-      "id": "1a01cc82b1cc49d878a39abd10332271",
-      "agent": "copilot-cli",
-      "agentName": "Copilot CLI",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "GitHub Copilot - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3519,
-      "costPerTask": 0.469,
-      "agentSeconds": 4762,
-      "tokensPerTask": 13206330,
-      "cacheHitRate": 0.95,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1515
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5457
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3586
-        }
-      }
-    },
-    {
-      "id": "bee6601c0f98dfc96670b3f571896461",
-      "agent": "qwen-code",
-      "agentName": "Qwen Code",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Qwen Code - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3475,
-      "costPerTask": 0.543,
-      "agentSeconds": 5269,
-      "tokensPerTask": 15351990,
-      "cacheHitRate": 0.878,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1685
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5457
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.3283
+          "reward": 0.4394
         }
       }
     },
@@ -1586,70 +1522,6 @@
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
           "reward": 0.1717
-        }
-      }
-    },
-    {
-      "id": "0f1d2103f6d103bd8a53a5b62d0c7853",
-      "agent": "muse-code",
-      "agentName": "Muse Code",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Muse Code - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.3244,
-      "costPerTask": 0.802,
-      "agentSeconds": 5143,
-      "tokensPerTask": 22019473,
-      "cacheHitRate": 0.908,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1747
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.5108
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.2879
-        }
-      }
-    },
-    {
-      "id": "8af1e279b720966f0d7d0edb8de49b56",
-      "agent": "pi",
-      "agentName": "Pi",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Pi - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.2984,
-      "costPerTask": 0.411,
-      "agentSeconds": 3450,
-      "tokensPerTask": 11417700,
-      "cacheHitRate": 0.95,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1545
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.4731
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.2677
         }
       }
     },
@@ -1718,38 +1590,6 @@
       }
     },
     {
-      "id": "537f87161342041f30c641448bc50d80",
-      "agent": "codex",
-      "agentName": "Codex",
-      "provider": "artificialanalysis",
-      "model": "GLM-5.3-Flash (Max)",
-      "label": "Codex - GLM-5.3-Flash (Max)",
-      "isRouter": false,
-      "index": 0.2778,
-      "costPerTask": 0.592,
-      "agentSeconds": 5505,
-      "tokensPerTask": 17987498,
-      "cacheHitRate": 0.894,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1512
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.4651
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.2172
-        }
-      }
-    },
-    {
       "id": "44059b1749b7773326c3ee04acbfaba2",
       "agent": "codex",
       "agentName": "Codex",
@@ -1778,422 +1618,6 @@
           "label": "Terminal-Bench v4",
           "weight": 0.3333,
           "reward": 0.1515
-        }
-      }
-    },
-    {
-      "id": "b2557f69840e380290b64385d1fb71dd",
-      "agent": "mini-swe-agent",
-      "agentName": "mini-swe-agent",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "mini-swe-agent - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2505,
-      "costPerTask": 0.16,
-      "agentSeconds": 1434,
-      "tokensPerTask": 7925331,
-      "cacheHitRate": 0.939,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2392
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.371
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1414
-        }
-      }
-    },
-    {
-      "id": "580ca1c6ed3818b292db409a5422192b",
-      "agent": "grok-build",
-      "agentName": "Grok Build",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Grok Build - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2476,
-      "costPerTask": 0.278,
-      "agentSeconds": 1589,
-      "tokensPerTask": 13553016,
-      "cacheHitRate": 0.958,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.208
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3683
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1667
-        }
-      }
-    },
-    {
-      "id": "9f43d3f7d2b5d32942a5e3409b4e8a64",
-      "agent": "muse-code",
-      "agentName": "Muse Code",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Muse Code - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.232,
-      "costPerTask": 0.616,
-      "agentSeconds": 4238,
-      "tokensPerTask": 26939245,
-      "cacheHitRate": 0.908,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1747
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3952
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1263
-        }
-      }
-    },
-    {
-      "id": "9dcfa6581ac43bf4b2143d9fcaed8caa",
-      "agent": "opencode",
-      "agentName": "OpenCode",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "OpenCode - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2287,
-      "costPerTask": 0.164,
-      "agentSeconds": 1222,
-      "tokensPerTask": 7307253,
-      "cacheHitRate": 0.937,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2238
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.336
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1263
-        }
-      }
-    },
-    {
-      "id": "3a3258eaf545a337b6138a06e5e7f743",
-      "agent": "claude-code",
-      "agentName": "Claude Code",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Claude Code - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2222,
-      "costPerTask": 0.179,
-      "agentSeconds": 1381,
-      "tokensPerTask": 9203352,
-      "cacheHitRate": 0.947,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2214
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3441
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.101
-        }
-      }
-    },
-    {
-      "id": "3f41f2dc009ca8115d3ac2793a0aa4c5",
-      "agent": "deepseek-harness",
-      "agentName": "DeepSeek Harness",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "DeepSeek Harness - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2191,
-      "costPerTask": 0.355,
-      "agentSeconds": 1502,
-      "tokensPerTask": 18082676,
-      "cacheHitRate": 0.955,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2237
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3226
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1111
-        }
-      }
-    },
-    {
-      "id": "1c8122baf8cdaeecb765871a36701037",
-      "agent": "mistral-vibe",
-      "agentName": "Mistral Vibe",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Mistral Vibe - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2135,
-      "costPerTask": 0.226,
-      "agentSeconds": 1957,
-      "tokensPerTask": 10257674,
-      "cacheHitRate": 0.958,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1776
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3065
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1566
-        }
-      }
-    },
-    {
-      "id": "9a8c4acd21727620f6c6ce0a4d6bb514",
-      "agent": "pi",
-      "agentName": "Pi",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Pi - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2121,
-      "costPerTask": 0.114,
-      "agentSeconds": 1136,
-      "tokensPerTask": 5594172,
-      "cacheHitRate": 0.944,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1925
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3629
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.0808
-        }
-      }
-    },
-    {
-      "id": "dfd188afcae3249e8cbe71d4aa258568",
-      "agent": "copilot-cli",
-      "agentName": "GitHub Copilot CLI",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "GitHub Copilot - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2111,
-      "costPerTask": 0.157,
-      "agentSeconds": 1597,
-      "tokensPerTask": 7179606,
-      "cacheHitRate": 0.937,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2077
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3145
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1111
-        }
-      }
-    },
-    {
-      "id": "850219a44de5b013a6c14881408a5e46",
-      "agent": "zcode",
-      "agentName": "ZCode",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "ZCode - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.211,
-      "costPerTask": 0.97,
-      "agentSeconds": 4540,
-      "tokensPerTask": 37384594,
-      "cacheHitRate": 0.967,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2108
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.3414
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.0808
-        }
-      }
-    },
-    {
-      "id": "6c628b1c977e8577c72675a117254587",
-      "agent": "kimi-code-cli",
-      "agentName": "Kimi Code CLI",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Kimi Code CLI - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.2038,
-      "costPerTask": 0.336,
-      "agentSeconds": 2674,
-      "tokensPerTask": 14247707,
-      "cacheHitRate": 0.93,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2231
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.2419
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1465
-        }
-      }
-    },
-    {
-      "id": "8722627839efa6fb2bcdad00c61243aa",
-      "agent": "devin-cli",
-      "agentName": "Devin CLI",
-      "provider": "cognition",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Devin CLI - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.1799,
-      "costPerTask": 0.198,
-      "agentSeconds": 1335,
-      "tokensPerTask": 11042161,
-      "cacheHitRate": 0.947,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.2067
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.2016
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1313
-        }
-      }
-    },
-    {
-      "id": "9cb2ff4cbf2f3b86ad32c066a7ef0e86",
-      "agent": "qwen-code",
-      "agentName": "Qwen Code",
-      "provider": "openai",
-      "model": "GPT-6 Luna (Max)",
-      "label": "Qwen Code - GPT-6 Luna (Max)",
-      "isRouter": false,
-      "index": 0.1715,
-      "costPerTask": 0.169,
-      "agentSeconds": 1839,
-      "tokensPerTask": 7368000,
-      "cacheHitRate": 0.921,
-      "safetyRefusalRate": 0,
-      "components": {
-        "frontiercode-v2.0": {
-          "label": "FrontierCode 2.0",
-          "weight": 0.3333,
-          "reward": 0.1752
-        },
-        "swe-atlas-qna": {
-          "label": "SWE-Atlas-QnA",
-          "weight": 0.3333,
-          "reward": 0.2231
-        },
-        "terminal-bench-v4": {
-          "label": "Terminal-Bench v4",
-          "weight": 0.3333,
-          "reward": 0.1162
         }
       }
     },
