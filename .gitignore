@@ -11,8 +11,9 @@ src-tauri/target/
 src-tauri/gen/schemas/
 scripts/.cache/
 .workbuddy/
-# 由 scripts/gen-api.mjs 生成的只读 API
+# 由 scripts/gen-api.mjs 生成的只读 API 与文档索引
 public/api/
+src/data/api-docs.json
 # WorkBuddy 环境自动生成的 pnpm 桩文件，与 npm 工作流无关
 pnpm-lock.yaml
 pnpm-workspace.yaml

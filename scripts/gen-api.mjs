@@ -229,12 +229,155 @@ const v1Files = {
   },
 };
 
+const field = (name, type, description) => ({ name, type, description });
+
+/** 各资源的字段说明，字段名与接口实际输出一致 */
+const FIELD_DOCS = {
+  models: [
+    field('id', 'string', '模型唯一 id'),
+    field('vendorId', 'string', '所属平台 id，关联 vendors.json'),
+    field('name', 'string', '模型展示名'),
+    field('modelId', 'string', '厂商 API 里使用的 model id'),
+    field('aliases', 'string[]', '可用别名'),
+    field('category', 'string | null', 'chat / reasoning / code / vision / multimodal / embedding'),
+    field('contextLength', 'number | null', '上下文长度，未提供为 null'),
+    field('maxOutput', 'number | null', '最大输出 tokens，未提供为 null'),
+    field('input', 'number', '输入单价，单位由 unit 决定'),
+    field('cachedInput', 'number | null', '缓存命中单价，无则为 null'),
+    field('output', 'number', '输出单价，单位由 unit 决定'),
+    field('unit', 'string', 'per_1m_tokens / per_1k_tokens / per_call'),
+    field('free', 'boolean', '免费条目标记'),
+    field('tiers', 'object[]', '峰谷或长度分档，condition 为官方条件原文'),
+    field('tags', 'string[]', '模型标签'),
+    field('sourceUrl', 'string | null', '官方定价来源'),
+    field('updatedAt', 'string', '价格核对日期 YYYY-MM-DD'),
+  ],
+  vendors: [
+    field('id', 'string', '平台唯一 id'),
+    field('name', 'string', '平台名称'),
+    field('shortName', 'string', '平台简称'),
+    field('badge', 'string | null', '官方直营 / 聚合平台等标记'),
+    field('region', 'string | null', 'overseas 表示海外平台'),
+    field('homepage', 'string', '平台官网'),
+    field('pricingUrl', 'string', '官方定价页'),
+    field('apiBase', 'string | null', 'OpenAI 兼容 API 基址'),
+    field('anthropicBase', 'string | null', 'Anthropic 兼容 API 基址'),
+    field('chatPath', 'string | null', 'Chat Completions 路径'),
+    field('messagesPath', 'string | null', 'Messages 路径'),
+    field('compat', 'string[] | null', '兼容协议，如 openai / anthropic'),
+    field('authScheme', 'string | null', '鉴权方式'),
+    field('docsUrl', 'string | null', '官方 API 文档'),
+    field('sdk', 'string[] | null', '可用 SDK'),
+    field('apiVerifiedAt', 'string | null', '接入信息核对日期'),
+    field('apiBaseNote', 'string | null', '接入注意事项'),
+    field('keyHint', 'string | null', 'API Key 格式提示'),
+    field('apiKeysUrl', 'string | null', '申请 API Key 的地址'),
+  ],
+  plans: [
+    field('id', 'string', '套餐唯一 id'),
+    field('vendorId', 'string', '所属平台 id'),
+    field('vendorName', 'string', '平台与套餐系列名称'),
+    field('icon', 'string', '图标名'),
+    field('plan', 'string', '档位名'),
+    field('audience', 'string', '适用人群'),
+    field('currency', 'string', 'CNY 或 USD，不做汇率折算'),
+    field('monthly', 'number', '月付价'),
+    field('quarterlyMonthly', 'number | undefined', '季付折算月价'),
+    field('yearlyMonthly', 'number | undefined', '年付折算月价'),
+    field('benefits', 'string[]', '权益要点'),
+    field('models', 'string[]', '可用模型'),
+    field('tools', 'string[]', '支持的工具'),
+    field('note', 'string | undefined', '补充说明'),
+    field('sourceUrl', 'string', '官方定价页'),
+    field('updatedAt', 'string', '核对日期'),
+  ],
+  changes: [
+    field('schemaVersion', 'number', '数据结构版本'),
+    field('updatedAt', 'string', '最近一次生成日期'),
+    field('count', 'number', '调价期数'),
+    field('periods', 'object[]', '按抓取期次组织的调价记录'),
+    field('periods[].date', 'string', '本期抓取日期'),
+    field('periods[].from', 'string', '对比基线日期'),
+    field('periods[].total', 'number', '本期变动条数'),
+    field('periods[].items', 'object[]', '逐条价格变动'),
+    field('periods[].items[].modelId', 'string', '模型 id'),
+    field('periods[].items[].field', 'string', '变动字段：输入 / 输出 / 缓存命中'),
+    field('periods[].items[].from', 'number', '变动前单价'),
+    field('periods[].items[].to', 'number', '变动后单价'),
+    field('periods[].items[].pct', 'number', '涨跌百分比'),
+  ],
+  history: [
+    field('schemaVersion', 'number', '数据结构版本'),
+    field('updatedAt', 'string', '最近一次生成日期'),
+    field('retention', 'number', '每条序列最多保留的点数'),
+    field('seriesCount', 'number', '序列条数'),
+    field('series', 'object', '价格时序，键为「厂商 id:同款归一化名」'),
+    field('series[].d', 'string', '落点日期 YYYY-MM-DD，只在价格变化时记录'),
+    field('series[].in', 'number | null', '输入单价'),
+    field('series[].out', 'number | null', '输出单价'),
+    field('series[].cached', 'number | null', '缓存命中单价'),
+    field('series[].unit', 'string', '计价单位'),
+    field('series[].free', 'boolean', '免费标记'),
+    field('series[].tiers', 'string', '分档价签名，变化视为事件'),
+    field('series[].removed', 'boolean | undefined', '模型下架标记'),
+  ],
+};
+
+const DOC_TITLES = {
+  models: '模型价格',
+  vendors: '平台与接入信息',
+  plans: '订阅套餐',
+  changes: '调价记录',
+  history: '价格历史',
+};
+
+/** 从当前数据取一条示例，避免文档里出现编造的值 */
+function sampleOf(resource) {
+  if (resource === 'models') return models[0] ?? null;
+  if (resource === 'vendors') return v1Vendors[0] ?? null;
+  if (resource === 'plans') return plans[0] ?? null;
+  if (resource === 'changes') {
+    const first = periods[0];
+    return first ? { ...first, items: first.items.slice(0, 2) } : null;
+  }
+  if (resource === 'history') {
+    const key = Object.keys(series)[0];
+    return key ? { key, points: series[key].slice(0, 3) } : null;
+  }
+  return null;
+}
+
+const docEndpoints = endpoints.map((endpoint) => ({
+  path: endpoint.path,
+  method: 'GET',
+  resource: endpoint.resource,
+  key: endpoint.key,
+  count: endpoint.count,
+  title: DOC_TITLES[endpoint.resource],
+  description: endpoint.description,
+  fields: FIELD_DOCS[endpoint.resource],
+  integrationFields: endpoint.resource === 'vendors' ? integrationFields : undefined,
+  sample: sampleOf(endpoint.resource),
+}));
+
+const apiDocs = {
+  apiVersion: index.apiVersion,
+  generatedAt: index.generatedAt,
+  basePath: index.basePath,
+  currency: dataset.currency ?? 'CNY',
+  endpoints: docEndpoints,
+  legacy: index.legacy,
+  notes: index.notes,
+};
+
 await mkdir(v1Dir, { recursive: true });
 await writeJson(resolve(outDir, 'pricing.json'), pricingPayload);
 await writeJson(resolve(outDir, 'meta.json'), meta);
 for (const [name, value] of Object.entries(v1Files)) {
   await writeJson(resolve(v1Dir, name), value);
 }
+await writeJson(resolve(root, 'src/data/api-docs.json'), apiDocs);
 console.log(
   `[api] v1 ${Object.keys(v1Files).length} 个端点 · ${models.length} 模型 / ${vendors.length} 平台 / ${plans.length} 套餐 / ${Object.keys(series).length} 历史序列`,
 );
+console.log(`[api] 文档索引 → src/data/api-docs.json`);

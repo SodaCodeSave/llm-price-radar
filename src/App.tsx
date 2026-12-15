@@ -41,6 +41,9 @@ const ChangesPage = lazy(() =>
 const CostSandboxPage = lazy(() =>
   import('./components/CostSandboxPage').then((module) => ({ default: module.CostSandboxPage })),
 );
+const ApiDocsPage = lazy(() =>
+  import('./components/ApiDocsPage').then((module) => ({ default: module.ApiDocsPage })),
+);
 
 const PAGE_FALLBACK = (
   <div className="page-head">
@@ -685,6 +688,10 @@ export default function App() {
                 }}
                 onToast={toast}
               />
+            </Suspense>
+          ) : page === 'api' ? (
+            <Suspense fallback={PAGE_FALLBACK}>
+              <ApiDocsPage />
             </Suspense>
           ) : (
             <>
