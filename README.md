@@ -115,7 +115,7 @@
 curl -s https://sodacodesave.github.io/llm-price-radar/api/v1/models.json | jq '.models[0]'
 ```
 
-每个集合端点都带 `count` 和 `generatedAt` / `updatedAt`，便于判断缓存是否过期。`index.json` 里 `vendors` 端点的 `fields` 列出全部接入字段：`apiBase`、`anthropicBase`、`chatPath` / `messagesPath`、`compat`、`authScheme`、`docsUrl`、`sdk`、`apiVerifiedAt`、`apiBaseNote`、`keyHint`、`apiKeysUrl`；源数据未提供的字段为 `null`。价格单位为元 / 百万 tokens，`unit` 字段标明原始计价单位。
+集合响应使用 `generatedAt` 或 `updatedAt` 标记数据更新时间。`models.json`、`vendors.json`、`plans.json` 和 `changes.json` 用 `count` 表示条目数；`history.json` 用 `seriesCount` 表示历史序列数，不返回 `count`。`index.json` 里 `vendors` 端点的 `fields` 列出全部接入字段：`apiBase`、`anthropicBase`、`chatPath` / `messagesPath`、`compat`、`authScheme`、`docsUrl`、`sdk`、`apiVerifiedAt`、`apiBaseNote`、`keyHint`、`apiKeysUrl`；源数据未提供的字段为 `null`。价格单位为元 / 百万 tokens，`unit` 字段标明原始计价单位。
 
 旧端点 `api/pricing.json`（全量价格）与 `api/meta.json`（规模、版本、榜单时间）保留兼容，字段口径不变，也不包含接入字段。站点使用相对 `base`，拼接路径时以页面所在目录为基准。
 
