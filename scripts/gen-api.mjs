@@ -41,10 +41,15 @@ const vendors = dataset.vendors.map((vendor) => ({
 }));
 
 /** v1 平台对象包含接入信息，旧版文件只保留原有字段 */
+// These source brands render a generic icon, rather than a LobeHub logo.
+const genericVendorIcons = new Set(['UCloud', 'SCNet', 'Unbranded']);
 const v1Vendors = vendors.map((vendor, index) => {
   const source = dataset.vendors[index];
   return {
     ...vendor,
+    lobeIconId: typeof source.icon !== 'string' || !source.icon || genericVendorIcons.has(source.icon)
+      ? null
+      : source.icon === 'MiniMax' ? 'Minimax' : source.icon,
     apiBase: source.apiBase ?? null,
     anthropicBase: source.anthropicBase ?? null,
     chatPath: source.chatPath ?? null,
@@ -145,7 +150,7 @@ const endpoints = [
     resource: 'vendors',
     key: 'vendors',
     count: v1Vendors.length,
-    description: '平台列表，含官网、定价页、API Base、兼容协议、鉴权方式与 Key 申请链接',
+    description: '平台列表，含官网、定价页、API Base、兼容协议、鉴权方式、Key 申请链接与 LobeHub 图标 ID',
     fields: integrationFields,
   },
   {
@@ -259,6 +264,7 @@ const FIELD_DOCS = {
     field('badge', 'string | null', '官方直营 / 聚合平台等标记'),
     field('region', 'string | null', 'overseas 表示海外平台'),
     field('homepage', 'string', '平台官网'),
+    field('lobeIconId', 'string | null', 'LobeHub 图标组件 ID（区分大小写）；无对应品牌图标时为 null'),
     field('pricingUrl', 'string', '官方定价页'),
     field('apiBase', 'string | null', 'OpenAI 兼容 API 基址'),
     field('anthropicBase', 'string | null', 'Anthropic 兼容 API 基址'),
