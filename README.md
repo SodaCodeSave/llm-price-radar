@@ -100,13 +100,15 @@
 
 站内文档页 `#/api` 列出全部端点、字段说明、接入字段与数据示例；内容来自构建期生成的索引，页面本身不发请求，桌面侧栏可直接进入。
 
+`vendors.json` 的 `lobeIconId` 是区分大小写的 LobeHub 图标组件 ID（例如 `DeepSeek`）；没有对应图标时为 `null`，客户端应提供占位图标。旧版 `pricing.json` 的字段保持不变。
+
 构建期生成 `public/api/`，部署后直接拉取，无需 Key。全部端点是静态 JSON，只读、不支持查询参数或写入；筛选由调用方在本地完成。先拉取 `index.json` 获取端点清单与生成时间：
 
 | 端点 | 内容 |
 | --- | --- |
 | `api/v1/index.json` | 端点清单、版本、生成时间 |
 | `api/v1/models.json` | 全量模型价格，字段口径与旧版 `pricing.json` 的 `models` 一致 |
-| `api/v1/vendors.json` | 平台列表，含 API Base、兼容协议、鉴权方式与 Key 申请链接 |
+| `api/v1/vendors.json` | 平台列表，含 API Base、兼容协议、鉴权方式、Key 申请链接与 `lobeIconId` |
 | `api/v1/plans.json` | 订阅套餐档位、权益与可用模型 |
 | `api/v1/changes.json` | 按抓取期次组织的调价记录 |
 | `api/v1/history.json` | 按厂商与模型键索引的价格时序 |
