@@ -442,6 +442,19 @@ a {
   padding: 0 16px 112px;
 }
 
+.topbar__directory {
+  font-size: 12px;
+  padding: 6px 8px;
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.topbar__directory:hover, .topbar__directory:focus-visible {
+  background: var(--md-sys-color-surface-container-high);
+  text-decoration: underline;
+}
+
 /* 价格页内容与顶部标题同宽，不再居中收窄 */
 .content:has(.catalog-layout) {
   max-width: none;

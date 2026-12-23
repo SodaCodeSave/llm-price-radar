@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>国内大模型价格速查</title>
+    <title>国内大模型价格速查 · API 价格对比 | LLM Price Radar</title>
     <link rel="preconnect" href="https://img.xn--pssy23gqgbz2d718b.com" crossorigin />
-    <meta name="description" content="硅基流动、DeepSeek、千问、智谱等国内大模型 API 价格对比，支持搜索、筛选与官方来源核验。" />
+    <meta name="description" content="国内大模型 API 价格对比与速查，收录 DeepSeek、千问、智谱、Kimi 等模型及各大平台，提供输入、输出、缓存价格、排行榜和官方定价来源。" />
     <link rel="canonical" href="https://sodacodesave.github.io/llm-price-radar/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LLM Price Radar" />
@@ -30,14 +30,18 @@
         "alternateName": "LLM Price Radar",
         "url": "https://sodacodesave.github.io/llm-price-radar/",
         "description": "国内大模型 API 价格对比，含分档价、跨平台比价与 AA 排行榜。",
-        "inLanguage": "zh-CN",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://sodacodesave.github.io/llm-price-radar/#/pricing?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "inLanguage": "zh-CN"
       }
     </script>
+    <style>
+      .seo-fallback { max-width: 880px; margin: 32px auto; padding: 24px; font: 16px/1.65 system-ui, sans-serif; color: #1b1b21; }
+      .seo-fallback h1 { margin: 0 0 12px; }
+      .seo-fallback ul { columns: 2; padding-left: 1.5rem; }
+      .seo-fallback a { color: #4a50b8; }
+      html[data-theme="dark"] .seo-fallback { color: #e5e3ea; }
+      html[data-theme="dark"] .seo-fallback a { color: #bcc2ff; }
+      @media (max-width: 640px) { .seo-fallback ul { columns: 1; } }
+    </style>
     <script>
       // 首帧前确定主题，避免闪白
       (function () {
@@ -55,14 +59,7 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="max-width: 680px; margin: 48px auto; padding: 0 20px; font: 16px/1.7 system-ui, sans-serif">
-        <h1>国内大模型价格速查</h1>
-        <p>本站用 React 渲染交互界面，请启用 JavaScript 后访问。</p>
-        <p>
-          原始价格数据：
-          <a href="https://github.com/SodaCodeSave/llm-price-radar/blob/main/src/data/pricing.json">pricing.json</a>
-        </p>
-      </div>
+      <p style="max-width: 880px; margin: 0 auto; padding: 0 24px 24px">交互筛选需要 JavaScript，也可以直接浏览上面的静态价格目录。</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

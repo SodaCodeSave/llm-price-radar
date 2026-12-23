@@ -8,7 +8,7 @@
     "predev": "node scripts/split-data.mjs && node scripts/gen-api.mjs",
     "dev": "vite",
     "prebuild": "node scripts/split-data.mjs && node scripts/gen-api.mjs",
-    "build": "tsc -b && vite build && node scripts/gen-model-pages.mjs && node scripts/gen-rss.mjs && node scripts/gen-sw.mjs",
+    "build": "tsc -b && vite build && node scripts/gen-model-pages.mjs && node scripts/gen-rss.mjs && node scripts/gen-sw.mjs && node scripts/check-seo.mjs",
     "preview": "vite preview",
     "tauri": "npx --yes @tauri-apps/cli@2.13.0",
     "desktop:dev": "npx --yes @tauri-apps/cli@2.13.0 dev",

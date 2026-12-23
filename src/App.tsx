@@ -608,6 +608,9 @@ export default function App() {
             </span>
           </div>
           <div className="topbar__actions">
+            {page === 'pricing' && import.meta.env.PROD ? (
+              <a className="topbar__directory" href="./models/">模型目录</a>
+            ) : null}
             <IconButton
               aria-label="设置"
               onClick={() => setPage(page === 'settings' ? 'pricing' : 'settings')}
