@@ -313,7 +313,7 @@ npm run validate:data   # 校验数据规模、id 与价格合法性
 
 | 工作流 | 触发 | 做什么 |
 | --- | --- | --- |
-| `update-data.yml` | 每周一 03:00（UTC+8）+ 手动 | 抓各厂商全量价格、刷新 AA 快照与增量模型画像，提交 `src/data` 变更 |
+| `update-data.yml` | 每周一 03:00（UTC+8）+ 手动 | 先抓取、校验并提交价格和 AA 榜单，触发部署；再独立增量更新 AI 画像 |
 | `deploy.yml` | push 到 `main` + 手动 | `npm ci && npm run validate:data && npm run build`，产物发布到 GitHub Pages |
 
 ```
@@ -322,7 +322,7 @@ Actions 抓取 ──▶ src/data/*.json ──▶ dist/（打包进 bundle）�
 
 抓取步骤都加了 `continue-on-error`：某家站点改版导致解析失败时，用上一次的 JSON 继续发布，不会让站点挂掉。
 所有抓取脚本按内容比对写入：价格、榜单或画像没变时保留原时间戳、不碰数据文件，CI 也不会产生空提交。
-想立刻刷新就在 Actions 页手动跑一次 `update-data`，抓完自动触发部署。
+想立刻刷新就在 Actions 页手动跑一次 `update-data`，抓完自动触发部署。选择 `meta` 只运行 AI 画像，不重新抓价格。
 
 **首次发布**：仓库 Settings → Pages → Source 选「GitHub Actions」，push 到 `main` 即可。
 `vite.config.ts` 的 `base` 是相对路径（`./`），因此 Project Pages 的子路径 `/repo-name/` 也能直接跑，不用改配置。
@@ -416,6 +416,8 @@ DuckDuckGo（结果页 + lite 页双端点兜底）；也可用 `SEARCH_PROVIDER
 GitHub Actions 上把密钥配到仓库 Settings → Secrets and variables → Actions，定时任务会自动执行画像增强：
 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL` 必填，`TAVILY_API_KEY` 可选。三者任一缺失时工作流会跳过该步骤，
 价格抓取与发布不受影响。
+
+AI 画像任务默认最多运行 5 分钟；模型服务返回无效密钥、额度不足、模型不存在等错误，或者连续 6 个模型处理失败时提前停止。已成功的画像独立保存，剩余模型留待下一轮，不阻塞价格和榜单更新。可用 `--budget-ms` 调节时间预算（0 表示明确关闭时间限制）。
 
 受控词表与搜索源顺序在 `scripts/ai-meta.config.json`，`tags` 只从词表派生，旧的「支持思考 / 视觉 / Agent」
 等同义标签会被清理。社区来源可以填参数，但置信度标 `low`，详情面板里显示为「社区信息」。

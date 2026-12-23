@@ -56,6 +56,7 @@ concurrency:
 
 jobs:
   scrape:
+    if: github.event.inputs.target != 'meta'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -244,35 +245,6 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      # workflow 的 if 不能直接读 secrets，先落到 GITHUB_OUTPUT 再判断：配了 AI 密钥就自动跑
-      - name: 检查 AI 密钥
-        id: ai
-        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'meta'
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: |
-          if [ -n "$LLM_API_KEY" ] && [ -n "$LLM_BASE_URL" ] && [ -n "$LLM_MODEL" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "已检测到 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，执行 AI 画像增强"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "未配置 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，跳过 AI 画像增强"
-          fi
-
-      - name: AI 模型画像增量增强
-        if: steps.ai.outputs.enabled == 'true'
-        continue-on-error: true
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          # 搜索源：有 TAVILY_API_KEY 走 Tavily，否则自动回退到免密钥的 DuckDuckGo
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: npm run data:meta
-
       - name: 刷新节假日安排（影响峰谷价判定）
         continue-on-error: true
         run: npm run data:holidays
@@ -291,18 +263,97 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain)" ]; then
+          git add src/data
+          if git diff --cached --quiet; then
             echo "没有数据变化，跳过提交"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git add src/data
           git commit -m "chore(data): 自动更新价格与排行榜数据"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # 用 GITHUB_TOKEN 推送的提交不会自动触发 deploy 工作流，这里显式派发一次
       - name: 触发部署
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+
+  # 先提交并部署价格/排行榜，再尝试可选 AI 画像；慢速或故障的模型服务不会撤销主数据更新。
+  enrich:
+    needs: scrape
+    if: always() && (needs.scrape.result == 'success' || (needs.scrape.result == 'skipped' && github.event.inputs.target == 'meta')) && (github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'meta')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # scrape 已经推送了新价格，必须从分支最新提交开始，而不是触发时的 SHA。
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: 检查 AI 增强故障保护
+        run: node --test scripts/tests/enrich-meta.test.mjs
+
+      # workflow 的 if 不能直接读 secrets，先落到 GITHUB_OUTPUT 再判断：配了 AI 密钥就自动跑
+      - name: 检查 AI 密钥
+        id: ai
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          if [ -n "$LLM_API_KEY" ] && [ -n "$LLM_BASE_URL" ] && [ -n "$LLM_MODEL" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "已检测到 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，执行 AI 画像增强"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "未配置 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，跳过 AI 画像增强"
+          fi
+
+      - name: AI 模型画像增量增强
+        id: enrich
+        if: steps.ai.outputs.enabled == 'true'
+        continue-on-error: true
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          # 搜索源：有 TAVILY_API_KEY 走 Tavily，否则自动回退到免密钥的 DuckDuckGo
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        timeout-minutes: 8
+        run: npm run data:meta -- --budget-ms 300000
+
+      - name: 校验画像数据
+        if: steps.ai.outputs.enabled == 'true' && steps.enrich.outcome == 'success'
+        run: npm run validate:data
+
+      - name: 提交画像数据变更
+        id: commit
+        if: steps.ai.outputs.enabled == 'true' && steps.enrich.outcome == 'success'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/pricing.json src/data/model-meta.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(data): 增量更新模型画像"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 触发画像部署
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}

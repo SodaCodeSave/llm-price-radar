@@ -1,10 +1,11 @@
 /**
  * 用 Tavily / DuckDuckGo 搜索与可配置的 OpenAI 兼容模型补充模型元数据。
  *
- * 用法：node scripts/enrich-meta.mjs [--limit N] [--refresh] [--dry-run] [--only vendorId]
+ * 用法：node scripts/enrich-meta.mjs [--limit N] [--budget-ms N] [--refresh] [--dry-run] [--only vendorId]
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { signature, writeJsonIfChanged } from './lib/idempotent.mjs';
 
@@ -131,10 +132,35 @@ if (missing.length) {
   process.exit(0);
 }
 
+// Shared stop state: a failing provider must not exhaust the entire price update.
+// Protect standalone and bulk runs too; pass --budget-ms 0 for an explicit unlimited run.
+const budgetMs = Number(arg('budget-ms', '300000'));
+if (!Number.isSafeInteger(budgetMs) || budgetMs < 0 || budgetMs > 2_147_483_647) {
+  throw new Error('--budget-ms 必须是有效的非负毫秒数');
+}
+const stopController = new AbortController();
+let stopReason = '';
+function stop(reason) {
+  if (stopController.signal.aborted) return;
+  stopReason = reason;
+  console.warn(`[meta] 提前停止：${reason}；保留已成功的模型画像`);
+  stopController.abort();
+}
+const budgetTimer = budgetMs > 0 ? setTimeout(() => stop('达到时间预算'), budgetMs) : null;
+budgetTimer?.unref();
+function requestSignal() {
+  return AbortSignal.any([stopController.signal, AbortSignal.timeout(runtime.timeoutMs)]);
+}
+
 class HttpError extends Error {
   constructor(status, body) {
-    super(`HTTP ${status}: ${String(body).slice(0, 200)}`);
+    super(`HTTP ${status}`);
     this.status = status;
+    // Provider response bodies can contain configuration details; do not log them.
+    try {
+      const code = JSON.parse(body)?.error?.code;
+      if (typeof code === 'string' && /^[a-z0-9_-]{1,64}$/i.test(code)) this.code = code;
+    } catch {}
   }
 }
 
@@ -143,10 +169,17 @@ async function postJson(url, body, headers) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(runtime.timeoutMs),
+    signal: requestSignal(),
   });
   if (!response.ok) throw new HttpError(response.status, await response.text());
   return response.json();
+}
+
+function fatalLlmError(error) {
+  return error instanceof HttpError && (
+    [401, 402, 403, 404, 432].includes(error.status) ||
+    ['model_not_found', 'invalid_api_key', 'insufficient_quota', 'account_deactivated'].includes(error.code)
+  );
 }
 
 function isRetryable(error) {
@@ -157,12 +190,13 @@ function isRetryable(error) {
 async function withRetry(task) {
   let lastError;
   for (let attempt = 0; attempt <= runtime.retries; attempt += 1) {
+    stopController.signal.throwIfAborted();
     try {
       return await task();
     } catch (error) {
       lastError = error;
-      if (!isRetryable(error) || attempt === runtime.retries) break;
-      await new Promise((resolve) => setTimeout(resolve, runtime.retryDelayMs * (attempt + 1)));
+      if (stopController.signal.aborted || !isRetryable(error) || attempt === runtime.retries) break;
+      await delay(runtime.retryDelayMs * (attempt + 1), undefined, { signal: stopController.signal });
     }
   }
   throw lastError;
@@ -305,7 +339,7 @@ async function fetchDuckDuckGo(endpoint, query) {
       'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
     },
     body: form.toString(),
-    signal: AbortSignal.timeout(runtime.timeoutMs),
+    signal: requestSignal(),
   });
   if (!response.ok) throw new HttpError(response.status, await response.text());
   return response.text();
@@ -389,13 +423,21 @@ async function extractMeta(model, evidence) {
   };
   const headers = { Authorization: `Bearer ${llmCfg.apiKey}` };
   const endpoint = `${llmCfg.baseUrl.replace(/\/$/, '')}/chat/completions`;
+  const call = () => withRetry(async () => {
+    try {
+      return await postJson(endpoint, body, headers);
+    } catch (error) {
+      if (fatalLlmError(error)) stop(`模型服务不可用 (HTTP ${error.status}${error.code === 'model_not_found' ? ', model_not_found' : ''})`);
+      throw error;
+    }
+  });
   let data;
   try {
-    data = await withRetry(() => postJson(endpoint, body, headers));
+    data = await call();
   } catch (error) {
     if (!(error instanceof HttpError) || error.status !== 400) throw error;
     delete body.response_format;
-    data = await withRetry(() => postJson(endpoint, body, headers));
+    data = await call();
   }
   return parseJsonObject(data?.choices?.[0]?.message?.content);
 }
@@ -550,7 +592,7 @@ async function runPool(items, concurrency, worker, onDone) {
   const results = new Array(items.length);
   let cursor = 0;
   const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-    while (cursor < items.length) {
+    while (cursor < items.length && !stopController.signal.aborted) {
       const index = cursor;
       cursor += 1;
       const startedAt = Date.now();
@@ -602,17 +644,25 @@ console.log(
 let completed = 0;
 let succeeded = 0;
 let failed = 0;
+let consecutiveFailures = 0;
 const startedAt = Date.now();
 renderProgress(0, 0, 0, startedAt);
 
 const results = await runPool(candidates, runtime.concurrency, enrich, (task) => {
   completed += 1;
-  if (task.result?.error !== undefined || task.error !== null) failed += 1;
-  else succeeded += 1;
+  if (task.result?.error !== undefined || task.error !== null) {
+    failed += 1;
+    consecutiveFailures += 1;
+    if (consecutiveFailures >= 6) stop('连续 6 个模型增强失败');
+  } else {
+    succeeded += 1;
+    consecutiveFailures = 0;
+  }
   renderTaskLine(task);
   renderProgress(completed, succeeded, failed, startedAt);
 });
 
+clearTimeout(budgetTimer);
 for (const result of results) {
   if (!result || result.error) continue;
   cache.entries[result.key] = result;
@@ -625,5 +675,5 @@ writeJsonIfChanged(CACHE_PATH, cache, 'meta');
 applyCache();
 const usage = [...providerUsage.entries()].map(([name, count]) => `${name} ${count}`).join('，');
 console.log(
-  `[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条，耗时 ${formatDuration(Date.now() - startedAt)}${usage ? `，搜索源 ${usage}` : ''}`,
+  `[meta] 完成：成功 ${succeeded}，失败 ${failed}，缓存共 ${Object.keys(cache.entries).length} 条，耗时 ${formatDuration(Date.now() - startedAt)}${usage ? `，搜索源 ${usage}` : ''}${stopReason ? `，剩余 ${candidates.length - completed} 项留待下次` : ''}`,
 );
