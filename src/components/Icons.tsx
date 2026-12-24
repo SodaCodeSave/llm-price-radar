@@ -1,6 +1,8 @@
 import type { SVGProps } from 'react';
 
 export type IconName =
+  | 'more'
+  | 'media'
   | 'search'
   | 'close'
   | 'refresh'
@@ -32,6 +34,8 @@ export type IconName =
   | 'arrow-up-circle';
 
 const PATHS: Record<IconName, string> = {
+  more: 'M5 12h.1M12 12h.1M19 12h.1',
+  media: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8h.1',
   search: 'M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6Zm4.9-.2L20.5 21',
   close: 'M6 6l12 12M18 6L6 18',
   refresh: 'M19 12a7 7 0 1 1-2.1-5M19 4v4h-4',

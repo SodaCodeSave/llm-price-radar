@@ -77,6 +77,7 @@ interface TimeWindow {
 /** 一条分档条件解析出的时段规则 */
 interface TimeRule {
   windows: TimeWindow[];
+  beijingTime: boolean;
   /** 条件为「上述时段之外」时取反 */
   invert: boolean;
   /** 周末全天命中 */
@@ -149,6 +150,7 @@ function buildTimeRule(condition: string): TimeRule | null {
   }
   return {
     windows,
+    beijingTime: /北京时间/.test(condition),
     invert: /之外|以外/.test(condition),
     weekendAllDay: /周末全天/.test(condition),
     holidayAllDay: /法定节假日|节假日/.test(condition),
@@ -163,14 +165,21 @@ function inWindow(minutes: number, window: TimeWindow): boolean {
 }
 
 function timeRuleMatches(rule: TimeRule, now: Date): boolean {
-  const key = localDateKey(now);
-  const table = HOLIDAY_TABLE.get(String(now.getFullYear()));
+  // Explicit Beijing-time rates must not depend on the browser time zone.
+  const clock = rule.beijingTime ? new Date(now.getTime() + 8 * 3600_000) : now;
+  const year = rule.beijingTime ? clock.getUTCFullYear() : clock.getFullYear();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const key = rule.beijingTime
+    ? `${year}-${pad(clock.getUTCMonth() + 1)}-${pad(clock.getUTCDate())}`
+    : localDateKey(clock);
+  const table = HOLIDAY_TABLE.get(String(year));
   const holiday = table?.holidays.includes(key) ?? false;
   const makeupWorkday = table?.makeupWorkdays.includes(key) ?? false;
   if (rule.holidayAllDay && holiday) return true;
-  const weekend = now.getDay() === 0 || now.getDay() === 6;
+  const day = rule.beijingTime ? clock.getUTCDay() : clock.getDay();
+  const weekend = day === 0 || day === 6;
   if (rule.weekendAllDay && weekend && !makeupWorkday) return true;
-  const minutes = now.getHours() * 60 + now.getMinutes();
+  const minutes = rule.beijingTime ? clock.getUTCHours() * 60 + clock.getUTCMinutes() : clock.getHours() * 60 + clock.getMinutes();
   const inside = rule.windows.some((window) => inWindow(minutes, window));
   return rule.invert ? !inside : inside;
 }

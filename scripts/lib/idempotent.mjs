@@ -71,6 +71,12 @@ export function writeJsonIfChanged(file, value, label = 'write') {
  * 按厂商合并模型：未变模型沿用原对象，变化模型更新时间；有变化才更新数据集时间。
  */
 export function mergeVendorModels(dataset, vendorId, models, label = 'build') {
+  // Reject an ambiguous provider refresh before mutating the existing dataset.
+  const ids = new Set(dataset.models.filter(m => m.vendorId !== vendorId).map(m => m.id));
+  for (const model of models) {
+    if (ids.has(model.id)) throw new Error(`[${label}] 重复模型 ID：${model.id}，保留该平台上次数据`);
+    ids.add(model.id);
+  }
   const oldById = new Map(dataset.models.filter((m) => m.vendorId === vendorId).map((m) => [m.id, m]));
   const today = new Date().toISOString().slice(0, 10);
   let reused = 0;

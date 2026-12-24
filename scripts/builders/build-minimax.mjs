@@ -28,6 +28,10 @@ function num(text) {
 /** 「MiniMax-M3 ≤ 512k 输入 tokens 永久五折」拆出模型名与分档条件 */
 function splitName(text) {
   const raw = String(text ?? '').trim();
+  const period = raw.match(/^(.+?)\s*[（(]\s*(高峰|空闲)\s*[）)]$/);
+  if (period) return { name: period[1].trim(), condition: period[2] === '高峰'
+    ? '高峰'
+    : '空闲时段（北京时间工作日 09:00–12:00、14:00–18:00 之外，周末全天，中国法定节假日全天）' };
   const match = raw.match(/^(.+?)\s+(≤|>)\s*([0-9]+)\s*([kKmM])\s*输入\s*tokens/i);
   if (!match) return { name: raw, condition: '' };
   const size = Number(match[3]) * (/m/i.test(match[4]) ? 1_000_000 : 1000);
@@ -67,6 +71,13 @@ for (const rows of cache.tables ?? []) {
 const models = [];
 for (const group of groups.values()) {
   if (!group.base) continue;
+  // 峰谷价格同一模型，始终以高峰价为基准；即便供应商调整行顺序也成立。
+  const entries = [group.base, ...group.tiers];
+  const peak = entries.find(entry => entry.condition === '高峰');
+  if (peak) {
+    group.base = peak;
+    group.tiers = entries.filter(entry => entry !== peak);
+  }
   models.push({
     id: `minimax-${slug(group.name.replace(/^minimax-/i, ''))}`,
     vendorId: VENDOR_ID,
@@ -78,7 +89,9 @@ for (const group of groups.values()) {
     output: group.base.output,
     unit: 'per_1m_tokens',
     ...(group.tiers.length ? { tiers: group.tiers } : {}),
-    note: 'MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。',
+    note: peak
+      ? 'MiniMax 官方定价；北京时间工作日 09:00–12:00、14:00–18:00 为高峰，其余时段及周末、中国法定节假日全天为空闲。'
+      : 'MiniMax 官方定价；M3 系列为永久五折价，优先服务按标准价 1.5 倍计费（未并入）。',
     sourceUrl: SOURCE_URL,
   });
 }

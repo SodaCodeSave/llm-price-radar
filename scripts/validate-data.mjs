@@ -1,4 +1,5 @@
 // 部署与数据提交前的兜底校验：抓取异常时拦住坏数据，避免把空库或脏数据发布上线
+import { validateMedia } from './lib/media-pricing.mjs';
 import { readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -308,6 +309,9 @@ if (plans) {
     }
   }
 }
+
+const media = load('media-pricing.json');
+if (media) errors.push(...validateMedia(media,new Set(pricing?.vendors?.map(v=>v.id)??[])));
 
 if (errors.length) {
   console.error(`[validate] 发现 ${errors.length} 个问题：`);

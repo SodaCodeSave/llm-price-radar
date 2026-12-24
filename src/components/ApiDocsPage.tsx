@@ -52,7 +52,7 @@ export function ApiDocsPage() {
     <div className="api-docs">
       <div className="page-head">
         <p>
-          本站把价格、平台、套餐和调价历史发布为静态 JSON，任何语言都能直接读取。
+          本站把价格、多模态报价、平台、套餐和调价历史发布为静态 JSON，任何语言都能直接读取。
           不需要注册、不需要 Key，也不会因为调用量产生费用。
         </p>
       </div>
@@ -76,7 +76,7 @@ export function ApiDocsPage() {
         <div className="api-hero__item">
           <span className="api-hero__label">计价币种</span>
           <strong>{docs.currency}</strong>
-          <small>元 / 百万 tokens</small>
+          <small>按资源的 unit 计价</small>
         </div>
       </section>
 

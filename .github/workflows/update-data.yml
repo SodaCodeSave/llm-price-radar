@@ -23,6 +23,7 @@ on:
           - zhipu
           - stepfun
           - minimax
+          - media
           - baidu
           - aliyun
           - doubao
@@ -72,6 +73,9 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - run: npm ci
+
+      - name: 价格解析回归测试
+        run: node --test scripts/tests/media-pricing.test.mjs scripts/tests/minimax-pricing.test.mjs
 
       # 站点改版时抓取会失败，用 continue-on-error 保住上一次的数据继续发布
       # 手动触发时只跑 target 指定的平台；定时任务（没有 inputs）跑全部
@@ -136,6 +140,11 @@ jobs:
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aliyun'
         continue-on-error: true
         run: npm run data:aliyun
+
+      - name: 抓多模态价格
+        if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'media'
+        continue-on-error: true
+        run: npm run data:media
 
       - name: 抓火山方舟价格
         if: github.event.inputs.target == '' || github.event.inputs.target == 'all' || github.event.inputs.target == 'doubao'

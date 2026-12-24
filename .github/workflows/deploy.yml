@@ -28,6 +28,9 @@ jobs:
 
       - run: npm ci
 
+      - name: 价格解析回归测试
+        run: node --test scripts/tests/media-pricing.test.mjs scripts/tests/minimax-pricing.test.mjs
+
       - name: 校验数据
         run: npm run validate:data
 

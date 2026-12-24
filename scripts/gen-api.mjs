@@ -29,6 +29,7 @@ const leaderboard = await readJson(resolve(root, 'src/data/aa-leaderboard.json')
 const plansDataset = await readJson(resolve(root, 'src/data/plans.json'));
 const changes = await readJson(resolve(root, 'src/data/changes.json'));
 const history = await readJson(resolve(root, 'src/data/history.json'));
+const media = await readJson(resolve(root, 'src/data/media-pricing.json'));
 
 const vendors = dataset.vendors.map((vendor) => ({
   id: vendor.id,
@@ -146,6 +147,11 @@ const endpoints = [
     description: '全量模型价格，字段与旧版 pricing.json 的 models 一致',
   },
   {
+    path: 'media-pricing.json',
+    resource: 'media', key: 'quotes', count: media.quotes.length,
+    description: '图像、视频、语音和音频独立按量报价；按 unit、charge 和 condition 解释，不是 Token 价格',
+  },
+  {
     path: 'vendors.json',
     resource: 'vendors',
     key: 'vendors',
@@ -190,7 +196,7 @@ const index = {
   notes: [
     '所有端点都是构建期生成的静态 JSON，只读、无需 Key，不支持查询参数或写入。',
     '路径相对站点根目录；站点使用相对 base 部署时，请以页面所在目录为基准拼接。',
-    '价格为人民币元 / 百万 tokens，unit 字段标明原始计价单位。',
+    'models 的价格为人民币元 / 百万 tokens，media-pricing 使用自身 unit 与 charge 字段。',
     'vendors 的接入字段在源数据未提供时为 null；旧版 pricing.json 不包含接入字段。',
     'history 的序列键为「厂商 id:同款归一化名」；changes 按抓取期次记录调价，可能为空。',
     '推荐先拉取 index.json 获取端点清单，再按资源分别拉取。',
@@ -198,6 +204,7 @@ const index = {
 };
 
 const v1Files = {
+  'media-pricing.json': {...media, count: media.quotes.length},
   'index.json': index,
   'models.json': {
     schemaVersion: dataset.schemaVersion,
@@ -238,6 +245,13 @@ const field = (name, type, description) => ({ name, type, description });
 
 /** 各资源的字段说明，字段名与接口实际输出一致 */
 const FIELD_DOCS = {
+  media: [
+    field('id','string','报价唯一标识'), field('vendorId','string','平台 ID'), field('modelId','string','官方价目表中的模型名称或 ID（非必然可直接用于 API 调用）'),
+    field('category','string','image / video / tts / asr / audio'), field('charge','string','input / output / combined / service'),
+    field('unit','string','image / second / minute / hour / 1k_characters / 10k_characters / call / video / voice / song'),
+    field('price','number','人民币元 / 指定 unit；不同计费项不能直接相比'), field('condition','string','地域、规格或计费条件'),
+    field('sourceUrl','string','官方计价来源'), field('checkedAt','string','该报价核对日期 YYYY-MM-DD'),
+  ],
   models: [
     field('id', 'string', '模型唯一 id'),
     field('vendorId', 'string', '所属平台 id，关联 vendors.json'),
@@ -330,6 +344,7 @@ const FIELD_DOCS = {
 };
 
 const DOC_TITLES = {
+  media: '多模态报价',
   models: '模型价格',
   vendors: '平台与接入信息',
   plans: '订阅套餐',
@@ -339,6 +354,7 @@ const DOC_TITLES = {
 
 /** 从当前数据取一条示例，避免文档里出现编造的值 */
 function sampleOf(resource) {
+  if (resource === 'media') return media.quotes[0] ?? null;
   if (resource === 'models') return models[0] ?? null;
   if (resource === 'vendors') return v1Vendors[0] ?? null;
   if (resource === 'plans') return plans[0] ?? null;

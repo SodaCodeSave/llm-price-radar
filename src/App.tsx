@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MobileNavigation } from './components/MobileNavigation';
 import { FilterSidebar } from './components/FilterSidebar';
 import { hasBrandGlyph } from './components/BrandAvatars';
 import { CompareTray } from './components/CompareTray';
@@ -19,13 +20,14 @@ import { HAS_CHANGES } from './lib/changes';
 import { unitShort } from './lib/constants';
 import { MAX_COMPARE } from './lib/constants';
 import { familyStatsOf } from './lib/family';
-import { PAGE_META, RAIL_PAGES, TAB_PAGES, type Page } from './lib/pages';
+import { PAGE_META, RAIL_PAGES, type Page } from './lib/pages';
 import { SORT_OPTIONS, readRoute, shareUrlOf, type RouteState } from './lib/route';
 import { compareModels } from './lib/sort';
-import { FilledButton, IconButton, NavigationBar, NavigationTab, OutlinedTextField, TextButton } from './ui/controls';
+import { FilledButton, IconButton, OutlinedTextField, TextButton } from './ui/controls';
 import type { ModelCategory, ModelGroup, ModelView, SortKey } from './types';
 
 /* 非首屏页面按需加载，避免首包带上排行榜与套餐页代码 */
+const MediaPricingPage = lazy(() => import('./components/MediaPricingPage').then(module => ({ default: module.MediaPricingPage })));
 const LeaderboardPage = lazy(() =>
   import('./components/LeaderboardPage').then((module) => ({ default: module.LeaderboardPage })),
 );
@@ -604,7 +606,7 @@ export default function App() {
           <div className="topbar__title">
             <h1>{PAGE_META[page].title}</h1>
             <span>
-              价格数据更新于 {formatDateTime(dataset.generatedAt).slice(0, 10)} · 每周自动抓取
+              {page === 'media' ? '按量计费 · 每周独立刷新' : `价格数据更新于 ${formatDateTime(dataset.generatedAt).slice(0, 10)} · 每周自动抓取`}
             </span>
           </div>
           <div className="topbar__actions">
@@ -630,7 +632,11 @@ export default function App() {
         ) : null}
 
         <div className="content">
-          {page === 'leaderboard' ? (
+          {page === 'media' ? (
+            <Suspense fallback={PAGE_FALLBACK}>
+              <MediaPricingPage vendors={dataset.vendors} hideOverseas={settings.hideOverseas} />
+            </Suspense>
+          ) : page === 'leaderboard' ? (
             <Suspense fallback={PAGE_FALLBACK}>
               <LeaderboardPage
                 aa={aa}
@@ -908,22 +914,7 @@ export default function App() {
         </div>
       </div>
 
-      <div className="mnav">
-        <NavigationBar
-          activeIndex={TAB_PAGES.indexOf(page)}
-          onNavigationBarActivated={(event: Event) => {
-            const index = (event as CustomEvent<{ activeIndex: number }>).detail.activeIndex;
-            setPage(TAB_PAGES[index] ?? 'pricing');
-          }}
-        >
-          {TAB_PAGES.map((id) => (
-            <NavigationTab key={id} label={PAGE_META[id].tabLabel}>
-              <Icon slot="inactive-icon" name={PAGE_META[id].icon} size={22} />
-              <Icon slot="active-icon" name={PAGE_META[id].icon} size={22} />
-            </NavigationTab>
-          ))}
-        </NavigationBar>
-      </div>
+      <MobileNavigation page={page} onNavigate={setPage} />
 
       <CompareTray
         groups={compareGroups}
